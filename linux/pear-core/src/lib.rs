@@ -153,6 +153,12 @@ pub struct Config {
     pub folders_first: bool,
     /// Animations of the desktop itself (the genie, the snap preview).
     pub window_animations: bool,
+    /// Trackpad: a tap counts as a click.
+    pub tap_to_click: bool,
+    /// Trackpad: the page follows the fingers, as on a Mac.
+    pub natural_scroll: bool,
+    /// Trackpad: three and four finger swipes and pinches.
+    pub trackpad_gestures: bool,
     /// "Fixed" (the chosen wallpaper), "Dynamic" (a day picture and a night picture) or "Slideshow" (a folder, one after another).
     pub wallpaper_mode: String,
     pub wallpaper_day: Option<PathBuf>,
@@ -248,6 +254,9 @@ impl Default for Config {
             search_files: true,
             folders_first: false,
             window_animations: true,
+            tap_to_click: true,
+            natural_scroll: true,
+            trackpad_gestures: true,
             wallpaper_mode: "Fixed".into(),
             wallpaper_day: None,
             wallpaper_night: None,
@@ -355,6 +364,9 @@ impl Config {
                 "search_files" => c.search_files = flag(value, c.search_files),
                 "folders_first" => c.folders_first = flag(value, c.folders_first),
                 "window_animations" => c.window_animations = flag(value, c.window_animations),
+                "tap_to_click" => c.tap_to_click = flag(value, c.tap_to_click),
+                "natural_scroll" => c.natural_scroll = flag(value, c.natural_scroll),
+                "trackpad_gestures" => c.trackpad_gestures = flag(value, c.trackpad_gestures),
                 "wallpaper_mode" if matches!(value, "Fixed" | "Dynamic" | "Slideshow") => c.wallpaper_mode = value.to_string(),
                 "wallpaper_day" if !value.is_empty() => c.wallpaper_day = Some(expand_home(value)),
                 "wallpaper_night" if !value.is_empty() => c.wallpaper_night = Some(expand_home(value)),
@@ -409,9 +421,9 @@ impl Config {
         t.push_str(&format!("terminal_opacity = {}\nterminal_shell = {}\n\n", self.terminal_opacity, self.terminal_shell));
         t.push_str(&format!("dock_icon_size = {}\ndock_magnification = {}\ndock_magnified_size = {}\ndock_corner_radius = {}\ndock_show_all_apps = {}\ndock_running_dots = {}\ndock_autohide = {}\nstage_manager = {}\naccent = {}\nfrosted_glass = {}\nefficiency_mode = {}\nshelf_enabled = {}\nwidgets_enabled = {}\nshelf_edge_tab = {}\nnotification_banners = {}\nfocus_mode = {}\nfocus_until = {}\nhot_corner_tl = {}\nhot_corner_tr = {}\nhot_corner_bl = {}\nhot_corner_br = {}\nlanguage = {}\nwelcome_done = {}\n", self.dock_icon_size, b(self.dock_magnification), self.dock_magnified_size, self.dock_corner_radius, b(self.dock_show_all_apps), b(self.dock_running_dots), b(self.dock_autohide), b(self.stage_manager), self.accent, b(self.frosted_glass), self.efficiency_mode, b(self.shelf_enabled), b(self.widgets_enabled), b(self.shelf_edge_tab), b(self.notification_banners), b(self.focus_mode), self.focus_until, self.hot_corners[0], self.hot_corners[1], self.hot_corners[2], self.hot_corners[3], self.language, b(self.welcome_done)));
         t.push_str(&format!(
-            "bar_show_wifi = {}\nbar_show_bluetooth = {}\nbar_show_sound = {}\nbar_show_disks = {}\nbar_show_input = {}\nbar_show_privacy = {}\nsearch_files = {}\nfolders_first = {}\nwindow_animations = {}\nwallpaper_mode = {}\nslideshow_minutes = {}\nweather_city = {}\nweather_units = {}\nwindow_buttons = {}\n",
+            "bar_show_wifi = {}\nbar_show_bluetooth = {}\nbar_show_sound = {}\nbar_show_disks = {}\nbar_show_input = {}\nbar_show_privacy = {}\nsearch_files = {}\nfolders_first = {}\nwindow_animations = {}\nwallpaper_mode = {}\nslideshow_minutes = {}\nweather_city = {}\nweather_units = {}\nwindow_buttons = {}\ntap_to_click = {}\nnatural_scroll = {}\ntrackpad_gestures = {}\n",
             b(self.bar_show_wifi), b(self.bar_show_bluetooth), b(self.bar_show_sound), b(self.bar_show_disks), b(self.bar_show_input), b(self.bar_show_privacy),
-            b(self.search_files), b(self.folders_first), b(self.window_animations), self.wallpaper_mode, self.slideshow_minutes, self.weather_city, self.weather_units, self.window_buttons
+            b(self.search_files), b(self.folders_first), b(self.window_animations), self.wallpaper_mode, self.slideshow_minutes, self.weather_city, self.weather_units, self.window_buttons, b(self.tap_to_click), b(self.natural_scroll), b(self.trackpad_gestures)
         ));
         for (key, value) in [("wallpaper_day", &self.wallpaper_day), ("wallpaper_night", &self.wallpaper_night), ("slideshow_folder", &self.slideshow_folder)] {
             if let Some(p) = value {

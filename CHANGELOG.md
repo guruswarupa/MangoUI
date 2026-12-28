@@ -5,6 +5,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 ## [Unreleased]
 
 ### Added
+- **Linux: trackpad tap to click, natural scrolling and gestures.** Three or four fingers: up for Mission Control, down for the desktop, sideways to change desktop; pinch with four for All Apps. Settings, Bluetooth & devices, Trackpad. PearUI now runs on `sway` for this, with `cage` as the fallback.
 - **Linux: the package brings the login screen and boot animation**, the install instructions turn them on, and `pearui-boot-setup` now handles `systemd-boot`.
 - **Linux: X11 programs such as Steam now run.** Their windows are ordinary PearUI windows, with title bars and Dock icons. Needs `xwayland-satellite`, which the Arch and Fedora packages now bring in.
 - **Linux: programs can share graphics buffers with the compositor** (`linux-dmabuf`), so games and video can use the graphics chip.

@@ -216,6 +216,13 @@ impl PearWm {
         if self.locked {
             return;
         }
+        // `gesture mission-control`: a trackpad swipe or pinch, seen by the compositor under us.
+        if let Some(action) = cmd.trim().strip_prefix("gesture ") {
+            if pear_core::Config::load().trackpad_gestures {
+                self.run_binding(&crate::keys::Binding { ctrl: false, alt: false, shift: false, logo: false, sym: smithay::input::keyboard::Keysym::NoSymbol, action: action.into(), arg: String::new() });
+            }
+            return;
+        }
         // `thumb 12 14`: write a small picture of each of those windows for the Dock's previews.
         if let Some(ids) = cmd.trim().strip_prefix("thumb ") {
             use smithay::reexports::wayland_server::Resource;

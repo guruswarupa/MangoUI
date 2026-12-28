@@ -1,8 +1,8 @@
 #!/bin/sh
 # Starts the PearUI desktop. Choose "PearUI" at the login screen, or run `pearui-session` from a text console.
-# (PearUI's compositor runs on top of `cage`, a small Wayland compositor that talks to the screen, until it has a
-# display backend of its own.) Set PEARUI_SOFTWARE_RENDERING=1 in ~/.config/pear/session.env for machines without a GPU
-# driver (a virtual machine, say).
+# (PearUI's compositor runs on top of `sway`, or of `cage` without it, which talks to the screen, until it has a display
+# backend of its own.) Set PEARUI_SOFTWARE_RENDERING=1 in ~/.config/pear/session.env for machines without a GPU driver
+# (a virtual machine, say).
 
 # No text on the console between the login screen and the desktop: black on black until the compositor draws.
 TERM=linux setterm --foreground black --background black --cursor off --clear all >/dev/tty1 </dev/tty1 2>/dev/null || true
@@ -33,4 +33,63 @@ fi
 
 log_dir="${XDG_STATE_HOME:-$HOME/.local/state}"
 mkdir -p "$log_dir"
-exec cage -- pear-wm -c /usr/lib/pearui/session-inner > "$log_dir/pearui.log" 2>&1
+log="$log_dir/pearui.log"
+: > "$log" # one login, one log: cage adds to it below
+
+# PearUI's compositor runs inside another one that talks to the screen and the input devices. `sway` is used when it is
+# there, because it can be told about the trackpad (tap to click, natural scrolling, gestures) and `cage` cannot.
+# PEARUI_HOST=cage in session.env skips it.
+run_in_sway() {
+    command -v sway >/dev/null 2>&1 || return 1
+    dir="${XDG_RUNTIME_DIR:?}/pearui"
+    mkdir -p "$dir" || return 1
+    rm -f "$dir/started"
+
+    # A setting from PearUI's own file, as sway spells it. On unless it was turned off.
+    setting() {
+        if grep -Eq "^$1 *= *false" "$HOME/.config/pear/config" 2>/dev/null; then echo disabled; else echo enabled; fi
+    }
+
+    cat > "$dir/start" <<EOF
+touch "$dir/started"
+pear-wm -c /usr/lib/pearui/session-inner
+swaymsg exit
+EOF
+    cat > "$dir/gesture" <<'EOF'
+mkdir -p "$XDG_RUNTIME_DIR/pear" && echo "gesture $1" > "$XDG_RUNTIME_DIR/pear/cmd"
+EOF
+    {
+        echo "xwayland disable"
+        echo "default_border none"
+        echo "default_floating_border none"
+        echo "input type:touchpad {"
+        echo "    tap $(setting tap_to_click)"
+        echo "    natural_scroll $(setting natural_scroll)"
+        echo "    tap_button_map lrm"
+        echo "    dwt enabled"
+        echo "}"
+        for fingers in 3 4; do
+            echo "bindgesture swipe:$fingers:up exec sh $dir/gesture mission-control"
+            echo "bindgesture swipe:$fingers:down exec sh $dir/gesture desktop"
+            echo "bindgesture swipe:$fingers:left exec sh $dir/gesture desktop-next"
+            echo "bindgesture swipe:$fingers:right exec sh $dir/gesture desktop-prev"
+        done
+        echo "bindgesture pinch:4:inward exec sh $dir/gesture allapps"
+        echo "bindgesture pinch:4:outward exec sh $dir/gesture desktop"
+        echo "exec sh $dir/start"
+    } > "$dir/sway.conf"
+
+    # NVIDIA's own driver needs to be asked for by name.
+    if [ -e /proc/driver/nvidia/version ]; then
+        sway --unsupported-gpu -c "$dir/sway.conf" > "$log" 2>&1
+    else
+        sway -c "$dir/sway.conf" > "$log" 2>&1
+    fi
+    # Did it get as far as starting PearUI? If not, cage takes over.
+    [ -e "$dir/started" ]
+}
+
+if [ "${PEARUI_HOST:-sway}" = sway ] && run_in_sway; then
+    exit 0
+fi
+exec cage -- pear-wm -c /usr/lib/pearui/session-inner >> "$log" 2>&1

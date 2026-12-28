@@ -618,6 +618,9 @@ fn system_page() -> gtk::Widget {
 
 fn bluetooth_page() -> gtk::Widget {
     let mut out: Vec<gtk::Widget> = vec![title("Bluetooth & devices").upcast()];
+    out.push(section("Trackpad").upcast());
+    out.push(trackpad_group().upcast());
+    out.push(section("Bluetooth").upcast());
     let show = run("bluetoothctl", &["show"], 2);
     if show.is_empty() {
         out.push(group(&[row("bluetooth-disabled-symbolic", "Bluetooth", "No Bluetooth adapter was found (or the Bluetooth service is not running)", None)]).upcast());
@@ -649,6 +652,27 @@ fn bluetooth_page() -> gtk::Widget {
     }
     out.push(list.upcast());
     page_of(out).upcast()
+}
+
+/// Tap to click, scrolling direction and gestures. The session reads them at login; under sway they also change at once.
+fn trackpad_group() -> gtk::Box {
+    fn toggle(on: bool, set: fn(&mut pear_core::Config, bool), sway_option: Option<&'static str>) -> gtk::Widget {
+        switch(on, move |state| {
+            let mut config = pear_core::Config::load();
+            set(&mut config, state);
+            let _ = config.save();
+            if let Some(option) = sway_option.filter(|_| std::env::var_os("SWAYSOCK").is_some()) {
+                fire("swaymsg", &["input", "type:touchpad", option, if state { "enabled" } else { "disabled" }]);
+            }
+        })
+        .upcast()
+    }
+    let c = pear_core::Config::load();
+    group(&[
+        row("input-touchpad-symbolic", "Tap to click", "A tap with one finger clicks, two fingers right-click", Some(&toggle(c.tap_to_click, |c, v| c.tap_to_click = v, Some("tap")))),
+        row("input-touchpad-symbolic", "Natural scrolling", "The page follows your fingers", Some(&toggle(c.natural_scroll, |c, v| c.natural_scroll = v, Some("natural_scroll")))),
+        row("input-touchpad-symbolic", "Gestures", "Three or four fingers: up for Mission Control, sideways to change desktop, pinch for All Apps", Some(&toggle(c.trackpad_gestures, |c, v| c.trackpad_gestures = v, None))),
+    ])
 }
 
 fn network_page(window: gtk::Window) -> gtk::Widget {
