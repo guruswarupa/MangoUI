@@ -8,6 +8,9 @@
 //! dock = org.pearui.terminal.desktop, firefox.desktop, org.gnome.Nautilus.desktop
 //! ```
 
+/// PearUI's version, such as `1.7.4`.
+pub const VERSION: &str = env!("PEARUI_VERSION");
+
 pub mod calc;
 pub mod sysinfo;
 pub mod clipboard;

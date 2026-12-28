@@ -688,7 +688,7 @@ fn about_page() -> gtk::Box {
         &p,
         "",
         &card(vec![
-            row("Version", "", Some(gtk::Label::new(Some(env!("CARGO_PKG_VERSION"))).upcast_ref())),
+            row("Version", "", Some(gtk::Label::new(Some(pear_core::VERSION)).upcast_ref())),
             row("System", "", Some(gtk::Label::new(Some(&info.os)).upcast_ref())),
             row("Kernel", "", Some(gtk::Label::new(Some(&info.kernel)).upcast_ref())),
             row("Memory", "", Some(gtk::Label::new(Some(&info.memory)).upcast_ref())),

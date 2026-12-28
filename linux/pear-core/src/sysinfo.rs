@@ -226,7 +226,7 @@ pub fn gather(display: Option<String>, dark: bool, width: usize) -> Report {
         apps: installed_apps(),
         shell: shell_name(&shell),
         display,
-        desktop: format!("PearUI {}", env!("CARGO_PKG_VERSION")),
+        desktop: format!("PearUI {}", crate::VERSION),
         theme: if dark { "Dark" } else { "Light" }.into(),
         terminal: "PearUI Terminal".into(),
         cpu: if threads > 0 { format!("{} \x1b[90m({threads} threads)\x1b[0m", clean_cpu(&cpu_name)) } else { clean_cpu(&cpu_name) },

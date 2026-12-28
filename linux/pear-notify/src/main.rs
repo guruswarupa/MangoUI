@@ -328,7 +328,7 @@ fn main() -> glib::ExitCode {
                             invocation.return_value(Some(&(vec!["body", "body-markup", "actions", "icon-static", "persistence"],).to_variant()));
                         }
                         "GetServerInformation" => {
-                            invocation.return_value(Some(&("PearUI", "PearUI", env!("CARGO_PKG_VERSION"), "1.2").to_variant()));
+                            invocation.return_value(Some(&("PearUI", "PearUI", pear_core::VERSION, "1.2").to_variant()));
                         }
                         other => invocation.return_dbus_error("org.freedesktop.DBus.Error.UnknownMethod", &format!("no method {other}")),
                     })

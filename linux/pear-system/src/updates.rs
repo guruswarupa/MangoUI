@@ -34,7 +34,7 @@ pub fn show(app: &gtk::Application) {
     let title = gtk::Label::new(Some("Checking for updates\u{2026}"));
     title.add_css_class("sys-title");
     title.set_wrap(true);
-    let detail = gtk::Label::new(Some(&format!("PearUI {}", env!("CARGO_PKG_VERSION"))));
+    let detail = gtk::Label::new(Some(&format!("PearUI {}", pear_core::VERSION)));
     detail.add_css_class("sys-sub");
     detail.set_wrap(true);
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 10);
@@ -65,7 +65,7 @@ pub fn show(app: &gtk::Application) {
         .await
         .ok()
         .flatten();
-        let current = env!("CARGO_PKG_VERSION");
+        let current = pear_core::VERSION;
         match json {
             None => {
                 title.set_text("Could not check for updates");
