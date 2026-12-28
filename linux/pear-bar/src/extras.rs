@@ -39,7 +39,7 @@ pub fn disks(app: &gtk::Application) -> gtk::Button {
                     if let Some(w) = s2.borrow_mut().take() {
                         w.close();
                     }
-                    let _ = std::process::Command::new("gio").args(["mount", "-e"]).arg(&eject).spawn();
+                    let _ = pear_core::spawn_reaped(std::process::Command::new("gio").args(["mount", "-e"]).arg(&eject));
                 }));
             }
             *slot.borrow_mut() = Some(actions::panel_under_pub(&app, b, "pear-disks", &content));

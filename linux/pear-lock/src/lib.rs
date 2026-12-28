@@ -186,7 +186,7 @@ fn power_button(icon: &str, text: &str, command: &'static [&'static str]) -> gtk
     b.add_css_class("lg-power");
     b.set_focusable(false);
     b.connect_clicked(move |_| {
-        let _ = Command::new("systemctl").args(command).spawn();
+        let _ = pear_core::spawn_reaped(Command::new("systemctl").args(command));
     });
     b
 }

@@ -56,7 +56,7 @@ pub fn clock(seconds: f64) -> String {
 }
 
 fn control(args: &[&str]) {
-    let _ = Command::new("playerctl").args(args).spawn();
+    let _ = pear_core::spawn_reaped(Command::new("playerctl").args(args));
 }
 
 /// The cover picture as a local file: `file://` as it is, web addresses downloaded once.

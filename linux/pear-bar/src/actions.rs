@@ -20,7 +20,7 @@ fn run(program: &str, args: &[&str]) -> Option<String> {
 }
 
 fn spawn(program: &str, args: &[&str]) {
-    if let Err(e) = Command::new(program).args(args).spawn() {
+    if let Err(e) = pear_core::spawn_reaped(Command::new(program).args(args)) {
         eprintln!("pear-bar: could not run {program}: {e}");
     }
 }
@@ -314,7 +314,8 @@ fn wifi_state() -> Radio {
 }
 
 fn wifi_network() -> Option<String> {
-    let out = run("nmcli", &["-t", "-f", "ACTIVE,SSID", "dev", "wifi"])?;
+    // The list NetworkManager already has: a scan takes seconds, and the bar would freeze for all of it.
+    let out = run("nmcli", &["-t", "-f", "ACTIVE,SSID", "dev", "wifi", "list", "--rescan", "no"])?;
     out.lines().find_map(|l| l.strip_prefix("yes:").map(str::to_string))
 }
 
@@ -763,7 +764,9 @@ pub fn wifi(app: &gtk::Application, button: &gtk::Button) {
     let state = wifi_state();
     let mut rows: Vec<gtk::Widget> = Vec::new();
     if state == Radio::On {
-        if let Some(out) = run("nmcli", &["-t", "-f", "ACTIVE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list"]) {
+        // Show what is known at once, and look for new networks behind the panel's back.
+        spawn("nmcli", &["dev", "wifi", "rescan"]);
+        if let Some(out) = run("nmcli", &["-t", "-f", "ACTIVE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list", "--rescan", "no"]) {
             let mut seen = std::collections::HashSet::new();
             for line in out.lines() {
                 let mut f = line.splitn(4, ':');

@@ -22,6 +22,10 @@ if [ -n "$PEARUI_SOFTWARE_RENDERING" ]; then
     export WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1 GSK_RENDERER=cairo
 fi
 
+# GTK's OpenGL renderer. Its default (Vulkan) loads every graphics driver there is each time a program starts, which makes
+# each window and panel slow to appear, most of all on laptops with a second graphics chip asleep.
+export GSK_RENDERER="${GSK_RENDERER:-ngl}"
+
 # The notification service, the clipboard and the rest need a session bus.
 if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-run-session >/dev/null 2>&1; then
     exec dbus-run-session -- "$0" "$@"

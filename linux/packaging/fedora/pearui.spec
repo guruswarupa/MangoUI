@@ -88,6 +88,7 @@ sh linux/packaging/stage.sh %{buildroot}
 %{_datadir}/pearui/
 %{_datadir}/fonts/pearui/
 %{_datadir}/wayland-sessions/pearui.desktop
+%{_datadir}/applications/org.pearui.terminal.desktop
 %{_datadir}/doc/pearui/
 
 %changelog

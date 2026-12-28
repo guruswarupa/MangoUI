@@ -2,6 +2,17 @@
 
 All notable changes to PearUI are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- **Linux: a more Mac-like Dock.** Frosted glass, the same magnification as the Windows Dock, name bubbles with a pointer, one running dot per app, and a divider before apps that are open but not pinned.
+
+### Fixed
+- **Linux: All Apps, Settings and the Wi-Fi panel were slow to open.** A large wallpaper is shrunk once instead of on every open, the panels no longer wait for a Wi-Fi scan, the graphics hardware is listed once per login, and PearUI uses GTK's OpenGL renderer.
+- **Linux: some open windows had no Dock icon**, so a minimized one could not be brought back.
+- **Linux: closed PearUI programs stayed behind as `<defunct>` processes.**
+- **Linux: the pinned Terminal was missing from the Dock on a clean install** until it had been opened once.
+
 ## [1.7.4] - 2026-12-24
 
 ### Added

@@ -27,6 +27,8 @@ const TIP_ROOM: f64 = 420.0; // room above the icons for the window preview card
 const SIDE: f64 = 9.0; // plate padding left and right of the icons
 const WAVE_RANGE: f64 = 3.1; // wave span, in base icon widths
 const SEPARATOR_W: f64 = 1.0;
+const WAVE_PASSES: usize = 3;
+const TIP_ARROW: (i32, i32) = (14, 7);
 
 fn gap() -> f64 {
     (icon() * 0.14).round()
@@ -68,13 +70,14 @@ fn plate_h() -> f64 {
 const CSS: &str = "
 window.pear-dock, window.pear-edge { background: transparent; }
 .dock-plate {
-    background-image: linear-gradient(to bottom, @pear_dock_top, @pear_dock_bottom);
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
     border: 1px solid @pear_dock_border;
     border-radius: 18px;
-    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.16);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.28), 0 6px 24px rgba(0, 0, 0, 0.26);
 }
 .dock-separator { background: @pear_separator; }
 .dock-dot { background: @pear_text; border-radius: 2px; min-width: 4px; min-height: 4px; opacity: 0.8; }
+.dock-tip { min-height: 0; }
 .dock-card {
     background: @pear_tooltip;
     color: @pear_text;
@@ -162,10 +165,17 @@ fn match_keys(id: &str, info: Option<&gio::DesktopAppInfo>) -> Vec<String> {
     keys
 }
 
-/// The desktop file for a window's app id, if there is one.
+/// The desktop file for a window's app id, if there is one: by file name first, then by the WM class it declares.
 fn desktop_id_for(app_id: &str) -> Option<String> {
-    let candidates = [format!("{app_id}.desktop"), format!("{}.desktop", app_id.to_lowercase())];
-    candidates.into_iter().find(|c| gio::DesktopAppInfo::new(c).is_some())
+    let lower = app_id.to_lowercase();
+    let candidates = [format!("{app_id}.desktop"), format!("{lower}.desktop")];
+    candidates.into_iter().find(|c| gio::DesktopAppInfo::new(c).is_some()).or_else(|| {
+        gio::AppInfo::all().into_iter().filter_map(|a| a.id()).find(|id| {
+            let info = gio::DesktopAppInfo::new(id);
+            match_keys(id, info.as_ref()).contains(&lower)
+        })
+        .map(|id| id.to_string())
+    })
 }
 
 thread_local! {
@@ -205,8 +215,8 @@ thread_local! {
 struct Item {
     keys: Vec<String>,
     wins: Vec<Win>,
-    dots: Option<gtk::Box>,
-    dots_placed: (i32, i32),
+    dot: Option<gtk::Box>,
+    dot_placed: (i32, i32),
     kind: Kind,
     name: String,
     launch: Option<Box<dyn Fn()>>,
@@ -215,6 +225,7 @@ struct Item {
     /// What a built-in item is: "finder", "downloads" or "trash" (they take dropped files and have their own menus).
     role: &'static str,
     size: f64, // current animated size
+    velocity: f64, // of the spring that drives `size`
     px: i32,   // size last applied to the widget
     x: f64,
     top: f64,
@@ -223,13 +234,58 @@ struct Item {
 
 impl Item {
     fn new(kind: Kind, name: &str, launch: Option<Box<dyn Fn()>>, size: f64) -> Self {
-        Item { keys: Vec::new(), wins: Vec::new(), dots: None, dots_placed: (i32::MIN, i32::MIN), kind, name: name.to_string(), launch, desktop: None, role: "", size, px: 0, x: 0.0, top: 0.0, placed: (i32::MIN, i32::MIN) }
+        Item { keys: Vec::new(), wins: Vec::new(), dot: None, dot_placed: (i32::MIN, i32::MIN), kind, name: name.to_string(), launch, desktop: None, role: "", size, velocity: 0.0, px: 0, x: 0.0, top: 0.0, placed: (i32::MIN, i32::MIN) }
     }
     fn base_width(&self) -> f64 {
         match self.kind {
             Kind::Separator { .. } => SEPARATOR_W,
             Kind::Icon { .. } => icon(),
         }
+    }
+}
+
+/// The name bubble above an icon, with the small pointer under it that macOS draws.
+#[derive(Clone)]
+struct Tip {
+    widget: gtk::Box,
+    label: gtk::Label,
+}
+
+impl Tip {
+    fn new() -> Self {
+        let label = gtk::Label::new(None);
+        label.add_css_class("dock-tip");
+        let arrow = gtk::DrawingArea::new();
+        arrow.set_size_request(TIP_ARROW.0, TIP_ARROW.1);
+        arrow.set_halign(gtk::Align::Center);
+        // Covers the bubble's bottom border, so the two read as one shape.
+        arrow.set_margin_top(-1);
+        arrow.set_draw_func(|_, cr, w, h| {
+            let (w, h) = (w as f64, h as f64);
+            let (shade, alpha) = if pear_ui::is_dark() { ((58.0, 58.0, 60.0), 0.94) } else { ((236.0, 236.0, 236.0), 0.94) };
+            cr.set_source_rgba(shade.0 / 255.0, shade.1 / 255.0, shade.2 / 255.0, alpha);
+            cr.move_to(0.0, 0.0);
+            cr.line_to(w, 0.0);
+            cr.line_to(w / 2.0, h);
+            cr.close_path();
+            let _ = cr.fill();
+        });
+        let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        widget.append(&label);
+        widget.append(&arrow);
+        widget.set_visible(false);
+        Tip { widget, label }
+    }
+    fn set_text(&self, text: &str) {
+        self.label.set_text(text);
+    }
+    fn set_visible(&self, on: bool) {
+        self.widget.set_visible(on);
+    }
+    fn size(&self) -> (f64, f64) {
+        let (_, w, _, _) = self.widget.measure(gtk::Orientation::Horizontal, -1);
+        let (_, h, _, _) = self.widget.measure(gtk::Orientation::Vertical, -1);
+        (w as f64, h as f64)
     }
 }
 
@@ -279,56 +335,90 @@ fn push_icon_keys(items: &mut Vec<Item>, fixed: &gtk::Fixed, built: IconWidget, 
     fixed.put(&widget, 0.0, 0.0);
     let mut item = Item::new(Kind::Icon { widget, resize }, name, launch, icon());
     if !keys.is_empty() {
-        let dots = gtk::Box::new(gtk::Orientation::Horizontal, 3);
-        for _ in 0..3 {
-            let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-            dot.add_css_class("dock-dot");
-            dots.append(&dot);
-        }
-        dots.set_visible(false);
-        fixed.put(&dots, 0.0, 0.0);
-        item.dots = Some(dots);
+        let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        dot.add_css_class("dock-dot");
+        dot.set_visible(false);
+        fixed.put(&dot, 0.0, 0.0);
+        item.dot = Some(dot);
     }
     item.keys = keys;
     items.push(item);
 }
 
-/// Hands the open windows to the items: sets their dots. Returns the app ids of windows that no item claims.
-fn apply_windows(items: &mut [Item], wins: &[Win]) -> Vec<String> {
-    let mut claimed = vec![false; wins.len()];
+/// Hands the open windows to the items and sets their running dots.
+fn apply_windows(items: &mut [Item], wins: &[Win]) {
     for item in items.iter_mut() {
-        item.wins = wins
-            .iter()
-            .enumerate()
-            .filter(|(_, w)| !w.app_id.is_empty() && item.keys.iter().any(|k| *k == w.app_id.to_lowercase()))
-            .map(|(i, w)| {
-                claimed[i] = true;
-                w.clone()
-            })
-            .collect();
-        if let Some(dots) = &item.dots {
-            let n = item.wins.len().min(3);
-            dots.set_visible(n > 0 && RUNNING_DOTS.with(|d| d.get()));
-            let mut child = dots.first_child();
-            let mut i = 0;
-            while let Some(c) = child {
-                c.set_visible(i < n);
-                child = c.next_sibling();
-                i += 1;
-            }
+        item.wins = wins.iter().filter(|w| !w.app_id.is_empty() && item.keys.iter().any(|k| *k == w.app_id.to_lowercase())).cloned().collect();
+        if let Some(dot) = &item.dot {
+            dot.set_visible(!item.wins.is_empty() && RUNNING_DOTS.with(|d| d.get()));
         }
     }
-    let mut unclaimed: Vec<String> = Vec::new();
-    for (w, taken) in wins.iter().zip(claimed) {
-        if !taken && !w.app_id.is_empty() && !unclaimed.contains(&w.app_id) {
-            unclaimed.push(w.app_id.clone());
-        }
-    }
-    unclaimed
 }
 
-/// Windows Dock order: Files, All Apps, pinned apps | Downloads, Trash.
-fn build_items(fixed: &gtk::Fixed, dock: &[String], show_all_apps: bool) -> Vec<Item> {
+/// The apps to show after the pinned ones: every app with an open window that no pinned icon stands for. Each is its desktop
+/// file name, or the bare window app id when it has none, so that no window is ever without an icon to bring it back.
+/// Apps that were already there keep their places.
+fn extra_apps(wins: &[Win], claimed: &[String], previous: &[String], resolve: impl Fn(&str) -> Option<String>) -> Vec<String> {
+    let mut wanted: Vec<String> = Vec::new();
+    for w in wins {
+        let app = w.app_id.to_lowercase();
+        if app.is_empty() || claimed.contains(&app) {
+            continue;
+        }
+        let id = resolve(&w.app_id).unwrap_or_else(|| w.app_id.clone());
+        if !wanted.contains(&id) {
+            wanted.push(id);
+        }
+    }
+    let mut ordered: Vec<String> = previous.iter().filter(|p| wanted.contains(p)).cloned().collect();
+    ordered.extend(wanted.into_iter().filter(|w| !previous.contains(w)));
+    ordered
+}
+
+/// Name and icon for windows that come with no desktop file.
+fn unlisted_app(app_id: &str) -> (String, String) {
+    match app_id {
+        "org.pearui.system" => ("System Settings".into(), "preferences-system".into()),
+        "org.pearui.activity" => ("Activity Monitor".into(), "utilities-system-monitor".into()),
+        _ => {
+            let short = app_id.rsplit('.').next().unwrap_or(app_id);
+            let mut name = short.to_string();
+            if let Some(first) = name.get(..1).map(str::to_uppercase) {
+                name.replace_range(..1, &first);
+            }
+            (name, app_id.to_string())
+        }
+    }
+}
+
+/// Adds the app with this desktop file name; false when there is no such file.
+fn push_app(items: &mut Vec<Item>, fixed: &gtk::Fixed, id: &str) -> bool {
+    let Some(info) = gio::DesktopAppInfo::new(id) else { return false };
+    let info_for_keys = info.clone();
+    let name = info.name().to_string();
+    let icon = dock_icon(pear_ui::app_icon(info.upcast_ref()), "application-x-executable", icon() as i32);
+    let launch: Box<dyn Fn()> = Box::new(move || {
+        if let Err(e) = info.launch(&[], None::<&gio::AppLaunchContext>) {
+            eprintln!("pear-dock: could not launch {}: {e}", info.name());
+        }
+    });
+    push_icon_keys(items, fixed, icon, &name, Some(launch), match_keys(id, Some(&info_for_keys)));
+    if let Some(last) = items.last_mut() {
+        last.desktop = Some(id.to_string());
+    }
+    true
+}
+
+fn push_separator(items: &mut Vec<Item>, fixed: &gtk::Fixed) {
+    let line = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    line.add_css_class("dock-separator");
+    line.set_size_request(SEPARATOR_W as i32, (icon() * 0.78) as i32);
+    fixed.put(&line, 0.0, 0.0);
+    items.push(Item::new(Kind::Separator { line }, "", None, SEPARATOR_W));
+}
+
+/// Windows Dock order: Files, All Apps, pinned apps | open apps | Downloads, Trash.
+fn build_items(fixed: &gtk::Fixed, dock: &[String], open: &[String], show_all_apps: bool) -> Vec<Item> {
     let mut items = Vec::new();
 
     // Finder: its own file browser. A click opens it, or hides it when it is the window in front.
@@ -354,27 +444,21 @@ fn build_items(fixed: &gtk::Fixed, dock: &[String], show_all_apps: bool) -> Vec<
     }
 
     for id in dock {
-        let Some(info) = gio::DesktopAppInfo::new(id) else { continue };
-        let info_for_keys = info.clone();
-        let name = info.name().to_string();
-        let icon = dock_icon(pear_ui::app_icon(info.upcast_ref()), "application-x-executable", icon() as i32);
-        let launch: Box<dyn Fn()> = Box::new(move || {
-            if let Err(e) = info.launch(&[], None::<&gio::AppLaunchContext>) {
-                eprintln!("pear-dock: could not launch {}: {e}", info.name());
+        push_app(&mut items, fixed, id);
+    }
+
+    if !open.is_empty() {
+        push_separator(&mut items, fixed);
+        for id in open {
+            if !push_app(&mut items, fixed, id) {
+                let (name, icon_name) = unlisted_app(id);
+                let icon = dock_icon(Some(gio::ThemedIcon::from_names(&[&icon_name, "application-x-executable"]).upcast()), "application-x-executable", icon() as i32);
+                push_icon_keys(&mut items, fixed, icon, &name, None, vec![id.to_lowercase()]);
             }
-        });
-        let keys = match_keys(id, Some(&info_for_keys));
-        push_icon_keys(&mut items, fixed, icon, &name, Some(launch), keys);
-        if let Some(last) = items.last_mut() {
-            last.desktop = Some(id.clone());
         }
     }
 
-    let line = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    line.add_css_class("dock-separator");
-    line.set_size_request(SEPARATOR_W as i32, (icon() * 0.78) as i32);
-    fixed.put(&line, 0.0, 0.0);
-    items.push(Item::new(Kind::Separator { line }, "", None, SEPARATOR_W));
+    push_separator(&mut items, fixed);
 
     push_icon(&mut items, fixed, picture_icon("downloads.png", "folder-download"), "Downloads", Some(Box::new(|| STACK_TOGGLE.with(|t| t.set(true)))));
     if let Some(last) = items.last_mut() {
@@ -416,17 +500,21 @@ fn build(app: &gtk::Application) {
     let fixed = gtk::Fixed::new();
     fixed.set_height_request(WINDOW_H as i32);
 
-    let plate = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    plate.add_css_class("dock-plate");
+    // The plate is frosted glass with a lit rim on top.
+    let plate_radius = Rc::new(Cell::new(18.0));
+    let glass = pear_ui::frost_dock(plate_radius.clone());
+    let rim = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    rim.add_css_class("dock-plate");
+    let plate = gtk::Overlay::new();
+    plate.set_child(Some(&glass));
+    plate.add_overlay(&rim);
     fixed.put(&plate, 0.0, 0.0);
 
     let items: Rc<RefCell<Vec<Item>>> = Rc::new(RefCell::new(Vec::new()));
     let last_width = Rc::new(RefCell::new(0));
 
-    let tip = gtk::Label::new(None);
-    tip.add_css_class("dock-tip");
-    tip.set_visible(false);
-    fixed.put(&tip, 0.0, 0.0);
+    let tip = Tip::new();
+    fixed.put(&tip.widget, 0.0, 0.0);
 
     // The card that lists an app's open windows when the pointer is over its icon.
     let card = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -532,7 +620,13 @@ fn build(app: &gtk::Application) {
                 }
                 _ => {}
             }
-            let Some(id) = items[i].desktop.clone() else { return };
+            let Some(id) = items[i].desktop.clone() else {
+                if !items[i].wins.is_empty() {
+                    let ids: Vec<String> = items[i].wins.iter().map(|w| w.id.to_string()).collect();
+                    pear_ui::simple_menu(&app, vec![("Quit".into(), Box::new(move || send_command(format!("close {}", ids.join(" ")))))]);
+                }
+                return;
+            };
             let mut extra: Vec<(String, Box<dyn Fn()>)> = Vec::new();
             let open_id = id.clone();
             extra.push((
@@ -591,7 +685,8 @@ fn build(app: &gtk::Application) {
             if dy < -REMOVE_DRAG {
                 tip.set_text("Remove");
                 tip.set_visible(true);
-                fixed.move_(&tip, (items[i].x + items[i].size / 2.0 - 24.0 + dx).max(4.0), (items[i].top + dy - 30.0).max(2.0));
+                let (w, h) = tip.size();
+                fixed.move_(&tip.widget, (items[i].x + items[i].size / 2.0 - w / 2.0 + dx).max(4.0).round(), (items[i].top + dy - h - 2.0).max(2.0).round());
             } else {
                 tip.set_visible(false);
             }
@@ -630,17 +725,14 @@ fn build(app: &gtk::Application) {
                     Kind::Icon { widget, .. } => fixed.remove(widget),
                     Kind::Separator { line } => fixed.remove(line),
                 }
-                if let Some(dots) = &old.dots {
-                    fixed.remove(dots);
+                if let Some(dot) = &old.dot {
+                    fixed.remove(dot);
                 }
             }
             let config = config_now.borrow();
             RUNNING_DOTS.with(|d| d.set(config.dock_running_dots));
             AUTOHIDE.with(|d| d.set(config.dock_autohide));
-            let mut list = config.dock.clone();
-            let more: Vec<String> = extras.borrow().iter().filter(|e| !list.contains(e)).cloned().collect();
-            list.extend(more);
-            let mut built = build_items(&fixed, &list, config.dock_show_all_apps);
+            let mut built = build_items(&fixed, &config.dock, &extras.borrow(), config.dock_show_all_apps);
             apply_windows(&mut built, &windows.borrow());
             *items.borrow_mut() = built;
             *last_width.borrow_mut() = 0; // recompute the input region
@@ -657,6 +749,8 @@ fn build(app: &gtk::Application) {
             let big = if config.dock_magnification { config.dock_magnified_size.min(MAX_MAGNIFIED) } else { rest };
             PARAMS.with(|p| p.set((rest, big.max(rest))));
             radius.load_from_string(&format!(".dock-plate {{ border-radius: {}px; }}", config.dock_corner_radius));
+            plate_radius.set(config.dock_corner_radius);
+            glass.queue_draw();
             *config_now.borrow_mut() = config;
             rebuild();
         });
@@ -673,17 +767,11 @@ fn build(app: &gtk::Application) {
                 return;
             }
             *windows.borrow_mut() = wins.clone();
-            let unclaimed = apply_windows(&mut items.borrow_mut(), &wins);
-            // Open apps that are not pinned: their own icon, found from the window's app id.
+            apply_windows(&mut items.borrow_mut(), &wins);
+            // Open apps that are not pinned get their own icon. What the pinned and built-in icons already stand for:
             let pinned = config_now.borrow().dock.clone();
-            let mut wanted: Vec<String> = unclaimed.iter().filter_map(|a| desktop_id_for(a)).filter(|d| !pinned.contains(d)).collect();
-            // An icon that is already there for a window keeps its place (its window now counts as claimed by it).
-            for e in extras.borrow().iter() {
-                let stem = e.trim_end_matches(".desktop").to_lowercase();
-                if !wanted.contains(e) && wins.iter().any(|w| w.app_id.to_lowercase() == stem) {
-                    wanted.push(e.clone());
-                }
-            }
+            let claimed: Vec<String> = items.borrow().iter().filter(|i| i.role == "finder" || i.desktop.as_ref().is_some_and(|d| pinned.contains(d))).flat_map(|i| i.keys.clone()).collect();
+            let wanted = extra_apps(&wins, &claimed, &extras.borrow(), desktop_id_for);
             if *extras.borrow() != wanted {
                 *extras.borrow_mut() = wanted;
                 rebuild();
@@ -755,9 +843,9 @@ fn build(app: &gtk::Application) {
                             _ => format!("Open with {}", items[i].name),
                         };
                         tip.set_text(&text);
-                        let (_, w, _, _) = tip.measure(gtk::Orientation::Horizontal, -1);
-                        fixed.move_(&tip, (items[i].x + items[i].size / 2.0 - w as f64 / 2.0).max(4.0).round(), (items[i].top - 38.0).max(2.0).round());
                         tip.set_visible(true);
+                        let (w, h) = tip.size();
+                        fixed.move_(&tip.widget, (items[i].x + items[i].size / 2.0 - w / 2.0).max(4.0).round(), (items[i].top - h - 6.0).max(2.0).round());
                     }
                     None => tip.set_visible(false),
                 }
@@ -953,12 +1041,56 @@ fn hovered(items: &[Item], x: f64, y: f64) -> Option<usize> {
     None
 }
 
+/// The size every item should grow to with the pointer at `mouse_x`: the Windows Dock's cosine wave. It is solved over a few
+/// passes against the *magnified* row, so the icon right under the pointer reaches full size even near the ends.
+fn wave_sizes(separators: &[bool], mouse_x: Option<f64>, width: f64) -> Vec<f64> {
+    let (base, big, gap) = (icon(), magnified(), gap());
+    let mut sizes: Vec<f64> = separators.iter().map(|sep| if *sep { SEPARATOR_W } else { base }).collect();
+    let Some(mouse) = mouse_x.filter(|_| big > base) else { return sizes };
+    for _ in 0..WAVE_PASSES {
+        let row: Vec<(f64, bool)> = sizes.iter().copied().zip(separators.iter().copied()).collect();
+        let mut x = (width - row_width(&row)) / 2.0;
+        let centers: Vec<f64> = row
+            .iter()
+            .map(|(size, sep)| {
+                let center = x + size / 2.0;
+                x += size + if *sep { gap } else { gap_for(*size) };
+                center
+            })
+            .collect();
+        for ((size, sep), center) in sizes.iter_mut().zip(separators).zip(centers) {
+            if *sep {
+                continue;
+            }
+            let d = (mouse - center).abs() / (base + gap);
+            *size = if d < WAVE_RANGE { base + (big - base) * (0.5 * (1.0 + (std::f64::consts::PI * d / WAVE_RANGE).cos())).powf(1.15) } else { base };
+        }
+    }
+    sizes
+}
+
+/// One step of a critically damped spring: starts and stops smoothly, yet reacts fast. Returns (value, velocity).
+fn spring(value: f64, velocity: f64, target: f64, smooth: f64, dt: f64) -> (f64, f64) {
+    let omega = 2.0 / smooth;
+    let k = omega * dt;
+    let decay = 1.0 / (1.0 + k + 0.48 * k * k + 0.235 * k * k * k);
+    let change = value - target;
+    let temp = (velocity + omega * change) * dt;
+    let velocity = (velocity - omega * temp) * decay;
+    let next = target + (change + temp) * decay;
+    if (target - next).abs() < 0.08 && velocity.abs() < 0.6 {
+        (target, 0.0)
+    } else {
+        (next, velocity)
+    }
+}
+
 fn layout(
     fixed: &gtk::Fixed,
     items: &Rc<RefCell<Vec<Item>>>,
     pointer: &Rc<RefCell<Pointer>>,
-    plate: &gtk::Box,
-    tip: &gtk::Label,
+    plate: &gtk::Overlay,
+    tip: &Tip,
     card: &gtk::Box,
     width: f64,
     dt_ms: f64,
@@ -996,7 +1128,7 @@ fn layout(
     // The surface itself slides down off the screen (a negative bottom margin); the layout inside stays put.
     SLIDE.with(|d| d.set(hidden * slide_max()));
 
-    // Resting layout, to measure distance from the pointer to each icon's home position.
+    // Resting layout.
     let rest: Vec<(f64, bool)> = items.iter().map(|it| (it.base_width(), matches!(it.kind, Kind::Separator { .. }))).collect();
     let rest_total = row_width(&rest);
     let mut cx = (width - rest_total) / 2.0;
@@ -1024,22 +1156,14 @@ fn layout(
         }
     }
 
-    // Ease each icon towards its target size.
-    for (i, it) in items.iter_mut().enumerate() {
-        let target = match (&it.kind, mouse_x) {
-            (Kind::Icon { .. }, Some(mx)) => {
-                let d = (mx - centers[i]).abs() / (icon() * WAVE_RANGE);
-                let wave = if d >= 1.0 { 0.0 } else { 0.5 * (1.0 + (std::f64::consts::PI * d).cos()) };
-                icon() + (magnified() - icon()) * wave
-            }
-            (Kind::Icon { .. }, None) => icon(),
-            (Kind::Separator { .. }, _) => SEPARATOR_W,
-        };
-        // 0.35 per 16.7 ms frame, however long the frame took
-        let ease = 1.0 - (-dt_ms / 38.8).exp();
-        it.size += (target - it.size) * ease;
-        if (target - it.size).abs() < 0.2 {
-            it.size = target;
+    // Spring each icon towards its size under the pointer.
+    let separators: Vec<bool> = items.iter().map(|it| matches!(it.kind, Kind::Separator { .. })).collect();
+    // No magnification while an icon is being dragged out.
+    let targets = wave_sizes(&separators, mouse_x.filter(|_| DRAG.with(|d| d.borrow().is_none())), width);
+    let smooth = if mouse_x.is_some() { 0.032 } else { 0.055 }; // crisp tracking while hovering, soft settle on leave
+    for (it, target) in items.iter_mut().zip(targets) {
+        if matches!(it.kind, Kind::Icon { .. }) {
+            (it.size, it.velocity) = spring(it.size, it.velocity, target, smooth, dt_ms.min(50.0) / 1000.0);
         }
     }
 
@@ -1082,13 +1206,11 @@ fn layout(
                     fixed.move_(widget, at.0 as f64, at.1 as f64);
                     it.placed = at;
                 }
-                if let Some(dots) = &it.dots {
-                    let n = it.wins.len().min(3) as f64;
-                    let w = n * 4.0 + (n - 1.0).max(0.0) * 3.0;
-                    let dot_at = ((it.x + it.size / 2.0 - w / 2.0).round() as i32, (plate_bottom - PAD - DOT_SPACE + 3.0).round() as i32);
-                    if dot_at != it.dots_placed {
-                        fixed.move_(dots, dot_at.0 as f64, dot_at.1 as f64);
-                        it.dots_placed = dot_at;
+                if let Some(dot) = &it.dot {
+                    let dot_at = ((it.x + it.size / 2.0 - 2.0).round() as i32, (plate_bottom - PAD - DOT_SPACE + 3.0).round() as i32);
+                    if dot_at != it.dot_placed {
+                        fixed.move_(dot, dot_at.0 as f64, dot_at.1 as f64);
+                        it.dot_placed = dot_at;
                     }
                 }
                 x += it.size + gap_for(it.size);
@@ -1111,6 +1233,10 @@ fn layout(
     if LAST_PLATE.with(|p| p.replace(plate_at)) != plate_at {
         plate.set_size_request(plate_w, plate_h() as i32);
         fixed.move_(plate, plate_at.0 as f64, plate_at.1 as f64);
+        // The glass shows the wallpaper behind wherever it now is.
+        if let Some(glass) = plate.child() {
+            glass.queue_draw();
+        }
     }
 
     // Above the hovered icon: its name, or a card listing its open windows.
@@ -1158,11 +1284,10 @@ fn layout(
             let wanted = Some((items[i].name.clone(), center as i32, items[i].top.round() as i32, String::new()));
             if LAST_TIP.with(|t| t.replace(wanted.clone())) != wanted {
                 tip.set_text(&items[i].name);
-                let (_, nat, _, _) = tip.measure(gtk::Orientation::Horizontal, -1);
-                let (_, nat_h, _, _) = tip.measure(gtk::Orientation::Vertical, -1);
-                let tx = (center - nat as f64 / 2.0).clamp(4.0, width - nat as f64 - 4.0);
-                fixed.move_(tip, tx.round(), (items[i].top - nat_h as f64 - 8.0).round());
                 tip.set_visible(true);
+                let (w, h) = tip.size();
+                let tx = (center - w / 2.0).clamp(4.0, width - w - 4.0);
+                fixed.move_(&tip.widget, tx.round(), (items[i].top - h - 6.0).round());
             }
         }
         _ => {
@@ -1321,4 +1446,35 @@ fn main() -> glib::ExitCode {
     });
     app.connect_activate(build);
     app.run()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn win(app_id: &str) -> Win {
+        Win { id: 1, app_id: app_id.into(), minimized: false, focused: false, title: String::new() }
+    }
+
+    #[test]
+    fn every_open_app_gets_an_icon_and_keeps_its_place() {
+        let wins = [win("org.pearui.system"), win("Brave-browser"), win("code"), win("code")];
+        let claimed = vec!["brave-browser".to_string()];
+        let resolve = |a: &str| (a == "code").then(|| "code.desktop".to_string());
+        let got = extra_apps(&wins, &claimed, &["code.desktop".into(), "gone.desktop".into()], resolve);
+        assert_eq!(got, ["code.desktop", "org.pearui.system"]);
+    }
+
+    #[test]
+    fn the_icon_under_the_pointer_reaches_full_size_even_at_the_end() {
+        PARAMS.with(|p| p.set((48.0, 80.0)));
+        let separators = [false, false, false, false, false, true, false];
+        let width = 1280.0;
+        let rest: Vec<(f64, bool)> = separators.iter().map(|s| (if *s { SEPARATOR_W } else { 48.0 }, *s)).collect();
+        let first_center = (width - row_width(&rest)) / 2.0 + 24.0;
+        let sizes = wave_sizes(&separators, Some(first_center - 20.0), width);
+        assert!(sizes[0] > 79.0, "{sizes:?}");
+        assert_eq!(sizes[6], 48.0);
+        assert_eq!(wave_sizes(&separators, None, width)[0], 48.0);
+    }
 }

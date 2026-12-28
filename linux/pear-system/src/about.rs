@@ -120,7 +120,7 @@ fn gather() -> Info {
         }
     }
     let wifi = {
-        let ssid = run("nmcli", &["-t", "-f", "active,ssid", "dev", "wifi"]).lines().find_map(|l| l.strip_prefix("yes:").map(str::to_string)).unwrap_or_default();
+        let ssid = run("nmcli", &["-t", "-f", "active,ssid", "dev", "wifi", "list", "--rescan", "no"]).lines().find_map(|l| l.strip_prefix("yes:").map(str::to_string)).unwrap_or_default();
         if ssid.is_empty() { String::new() } else { format!("Connected to {ssid}") }
     };
     let bluetooth = {
@@ -238,7 +238,8 @@ fn overview(info: &Info, window: &gtk::ApplicationWindow) -> gtk::Widget {
     }
     circle.add_css_class("sys-circle-art");
     if let Some(path) = config.wallpaper.filter(|p| p.is_file()) {
-        let picture = gtk::Picture::for_filename(path);
+        let picture = gtk::Picture::new();
+        picture.set_paintable(pear_ui::small_picture(&path, 512).map(|p| gdk::Texture::for_pixbuf(&p)).as_ref());
         picture.set_content_fit(gtk::ContentFit::Cover);
         picture.set_size_request(180, 180);
         circle.append(&picture);

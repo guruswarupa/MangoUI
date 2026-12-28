@@ -46,7 +46,7 @@ impl Action {
 
     fn run(self) {
         let ctl = |args: &[&str]| {
-            let _ = Command::new("systemctl").args(args).spawn();
+            let _ = pear_core::spawn_reaped(Command::new("systemctl").args(args));
         };
         match self {
             Action::Sleep => ctl(&["suspend"]),

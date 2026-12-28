@@ -19,6 +19,8 @@ install -m644 "$linux"/assets/fonts/*.ttf "$dest/usr/share/fonts/pearui/"
 install -m755 "$here/common/pearui-session" "$dest/usr/bin/pearui-session"
 install -m755 "$here/common/pearui-session-inner" "$dest/usr/lib/pearui/session-inner"
 install -m644 "$here/common/pearui.desktop" "$dest/usr/share/wayland-sessions/pearui.desktop"
+# The Terminal is pinned to the Dock from the first start, so its menu entry cannot wait until it has been run once.
+install -D -m644 "$here/common/org.pearui.terminal.desktop" "$dest/usr/share/applications/org.pearui.terminal.desktop"
 # The boot animation (Plymouth) and the login screen (greetd): installed, and turned on with `pearui-boot-setup`.
 install -d "$dest/usr/share/plymouth/themes/pearui"
 install -m644 "$here"/plymouth/pearui/* "$dest/usr/share/plymouth/themes/pearui/"

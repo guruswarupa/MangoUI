@@ -25,7 +25,7 @@ fn id_of(w: &WindowElement) -> u32 {
 
 /// Runs a shell command without waiting for it.
 fn shell(command: &str) {
-    if let Err(e) = std::process::Command::new("sh").arg("-c").arg(command).spawn() {
+    if let Err(e) = crate::actions::spawn_reaped(std::process::Command::new("sh").arg("-c").arg(command)) {
         tracing::warn!("failed to run {command}: {e}");
     }
 }
@@ -365,4 +365,13 @@ impl PearWm {
         self.needs_redraw = true;
         self.refresh_pointer_focus();
     }
+}
+
+/// Starts a program and collects it when it exits, so it does not stay behind as a `<defunct>` process.
+pub fn spawn_reaped(command: &mut std::process::Command) -> std::io::Result<()> {
+    let mut child = command.spawn()?;
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
+    Ok(())
 }

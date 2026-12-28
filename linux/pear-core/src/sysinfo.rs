@@ -156,6 +156,23 @@ fn run(program: &str, args: &[&str]) -> Option<String> {
     out.status.success().then(|| String::from_utf8_lossy(&out.stdout).into_owned())
 }
 
+/// `lspci -mm`, asked once per login. Listing the devices wakes a sleeping graphics chip, which takes over half a second, and
+/// the hardware does not change while the session runs.
+fn pci_devices() -> Option<String> {
+    let kept = std::env::var_os("XDG_RUNTIME_DIR").map(|d| std::path::Path::new(&d).join("pear").join("lspci"));
+    if let Some(text) = kept.as_ref().and_then(|k| fs::read_to_string(k).ok()).filter(|t| !t.is_empty()) {
+        return Some(text);
+    }
+    let text = run("lspci", &["-mm"])?;
+    if let Some(kept) = kept {
+        if let Some(dir) = kept.parent() {
+            let _ = fs::create_dir_all(dir);
+        }
+        let _ = fs::write(kept, &text);
+    }
+    Some(text)
+}
+
 fn installed_apps() -> Option<String> {
     let count = |program: &str, args: &[&str]| run(program, args).map(|o| o.lines().filter(|l| !l.trim().is_empty()).count());
     if let Some(n) = count("pacman", &["-Qq"]) {
@@ -213,7 +230,7 @@ pub fn gather(display: Option<String>, dark: bool, width: usize) -> Report {
         theme: if dark { "Dark" } else { "Light" }.into(),
         terminal: "PearUI Terminal".into(),
         cpu: if threads > 0 { format!("{} \x1b[90m({threads} threads)\x1b[0m", clean_cpu(&cpu_name)) } else { clean_cpu(&cpu_name) },
-        gpu: run("lspci", &["-mm"]).and_then(|o| gpus(&o)),
+        gpu: pci_devices().and_then(|o| gpus(&o)),
         memory: memory(&read("/proc/meminfo")),
         disk: run("df", &["-B1", "/"]).and_then(|o| disk(&o)),
         battery: battery(),

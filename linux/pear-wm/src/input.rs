@@ -401,7 +401,7 @@ impl PearWm {
         });
         match action {
             Action::Spawn(cmd) => {
-                if let Err(e) = std::process::Command::new(cmd).spawn() {
+                if let Err(e) = crate::actions::spawn_reaped(&mut std::process::Command::new(cmd)) {
                     tracing::warn!("failed to start {cmd}: {e}");
                 }
             }

@@ -255,7 +255,7 @@ impl Ui {
         self.background.load_from_string("window.pear-terminal { background: transparent; }");
         let wanted = self.config.borrow().wallpaper.clone().filter(|p| p.is_file());
         // A tiny copy, scaled up smoothly when drawn: that is the blur.
-        *self.wallpaper.borrow_mut() = wanted.and_then(|p| gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(p, 40, 40, true).ok());
+        *self.wallpaper.borrow_mut() = wanted.and_then(|p| pear_ui::small_picture(&p, 40));
         self.frost.queue_draw();
         for t in self.terminals() {
             apply_look(&t, pear_ui::is_dark());

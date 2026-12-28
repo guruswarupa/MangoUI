@@ -30,7 +30,7 @@ fn have(program: &str) -> bool {
 }
 
 fn fire(program: &str, args: &[&str]) {
-    let _ = Command::new(program).args(args).spawn();
+    let _ = pear_core::spawn_reaped(Command::new(program).args(args));
 }
 
 // ---- parsers (tested) ---------------------------------------------------------------------------
@@ -449,7 +449,7 @@ fn home(go: Rc<dyn Fn(&str)>) -> gtk::Widget {
         b
     };
 
-    let wifi = run("nmcli", &["-t", "-f", "ACTIVE,SSID", "dev", "wifi"], 2).lines().find_map(|l| l.strip_prefix("yes:").map(str::to_string));
+    let wifi = run("nmcli", &["-t", "-f", "ACTIVE,SSID", "dev", "wifi", "list", "--rescan", "no"], 2).lines().find_map(|l| l.strip_prefix("yes:").map(str::to_string));
     let network = match (&wifi, report.network.is_some()) {
         (Some(ssid), _) => ssid.clone(),
         (None, true) => "Connected".into(),

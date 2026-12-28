@@ -508,12 +508,22 @@ pub fn asset(relative: impl AsRef<Path>) -> Option<PathBuf> {
     roots.into_iter().map(|r| r.join(relative)).find(|p| p.exists())
 }
 
+/// Starts a program and collects it when it exits. A child nobody waits for stays behind as a `<defunct>` process for as long
+/// as its parent runs, and the Dock, the bar and the compositor run for the whole session.
+pub fn spawn_reaped(command: &mut std::process::Command) -> std::io::Result<()> {
+    let mut child = command.spawn()?;
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
+    Ok(())
+}
+
 /// Starts another PearUI program (`pear-launcher`, ...) from next to the running executable,
 /// falling back to `$PATH`. Failures are logged, never fatal.
 pub fn spawn_sibling(name: &str) {
     let sibling = std::env::current_exe().ok().map(|exe| exe.with_file_name(name)).filter(|p| p.exists());
     let program = sibling.unwrap_or_else(|| PathBuf::from(name));
-    if let Err(e) = std::process::Command::new(&program).spawn() {
+    if let Err(e) = spawn_reaped(&mut std::process::Command::new(&program)) {
         eprintln!("pear: could not start {}: {e}", program.display());
     }
 }
@@ -522,7 +532,7 @@ pub fn spawn_sibling(name: &str) {
 pub fn spawn_sibling_with(name: &str, args: &[&str]) {
     let sibling = std::env::current_exe().ok().map(|exe| exe.with_file_name(name)).filter(|p| p.exists());
     let program = sibling.unwrap_or_else(|| PathBuf::from(name));
-    if let Err(e) = std::process::Command::new(&program).args(args).spawn() {
+    if let Err(e) = spawn_reaped(std::process::Command::new(&program).args(args)) {
         eprintln!("pear: could not start {}: {e}", program.display());
     }
 }

@@ -808,11 +808,39 @@ fn frost_source() -> Option<gtk::gdk_pixbuf::Pixbuf> {
         s.borrow_mut()
             .get_or_insert_with(|| {
                 let path = pear_core::Config::load().wallpaper.filter(|p| p.is_file())?;
-                let small = gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(path, 192, 192, true).ok()?;
+                let small = small_picture(&path, 192)?;
                 Some(box_blur(&small, 7, 3))
             })
             .clone()
     })
+}
+
+/// A small copy of a large picture, at most `size` pixels each way. Decoding a 6K wallpaper takes around half a second and
+/// every program that draws glass needs one, so the copy is kept in the cache folder and only the first has to make it.
+pub fn small_picture(path: &std::path::Path, size: i32) -> Option<gtk::gdk_pixbuf::Pixbuf> {
+    use gtk::gdk_pixbuf::Pixbuf;
+    let kept = small_picture_cache(path, size, &glib::user_cache_dir().join("pear"));
+    if let Some(found) = kept.as_ref().and_then(|k| Pixbuf::from_file(k).ok()) {
+        return Some(found);
+    }
+    let small = Pixbuf::from_file_at_scale(path, size, size, true).ok()?;
+    if let Some(kept) = kept {
+        // Written aside and renamed, so another program never reads half a file.
+        let part = kept.with_extension(format!("part{}", std::process::id()));
+        if kept.parent().is_some_and(|d| std::fs::create_dir_all(d).is_ok()) && small.savev(&part, "png", &[]).is_ok() {
+            let _ = std::fs::rename(&part, &kept);
+        }
+    }
+    Some(small)
+}
+
+/// Where the small copy of `path` is kept. The name changes with the file's size and date, so a replaced picture gets a new copy.
+fn small_picture_cache(path: &std::path::Path, size: i32, cache: &std::path::Path) -> Option<std::path::PathBuf> {
+    use std::hash::{Hash, Hasher};
+    let meta = std::fs::metadata(path).ok()?;
+    let mut hash = std::collections::hash_map::DefaultHasher::new();
+    (path, meta.len(), meta.modified().ok()).hash(&mut hash);
+    Some(cache.join(format!("small-{:016x}-{size}.png", hash.finish())))
 }
 
 /// A smooth blur (repeated box blur) of a small picture, so that stretching it to the screen shows no blocks or streaks.
@@ -926,6 +954,11 @@ pub fn frost_bottom(radius: f64) -> gtk::DrawingArea {
     frost_with(radius, 0.60, 0.64, 1.0)
 }
 
+/// The Dock's plate: more see-through than other glass, with a corner radius that follows Settings.
+pub fn frost_dock(radius: Rc<Cell<f64>>) -> gtk::DrawingArea {
+    frost_live(radius, 0.42, 0.36, 0.5, 1.0)
+}
+
 /// For banners in the top right corner of the screen.
 pub fn frost_top_right(radius: f64) -> gtk::DrawingArea {
     frost_at(radius, 0.70, 0.74, 1.0, 0.0)
@@ -944,6 +977,10 @@ fn frost_with(radius: f64, dark: f64, light: f64, anchor: f64) -> gtk::DrawingAr
 
 /// Like `frost_with`, for a surface that is also not in the middle from left to right (`anchor_x`: 0 left, 1 right).
 fn frost_at(radius: f64, dark: f64, light: f64, anchor_x: f64, anchor: f64) -> gtk::DrawingArea {
+    frost_live(Rc::new(Cell::new(radius)), dark, light, anchor_x, anchor)
+}
+
+fn frost_live(radius: Rc<Cell<f64>>, dark: f64, light: f64, anchor_x: f64, anchor: f64) -> gtk::DrawingArea {
     let area = gtk::DrawingArea::new();
     area.set_hexpand(true);
     area.set_vexpand(true);
@@ -953,6 +990,7 @@ fn frost_at(radius: f64, dark: f64, light: f64, anchor_x: f64, anchor: f64) -> g
         let Some(root) = area.root().map(|r| r.upcast::<gtk::Widget>()) else { return };
         let Some(bounds) = area.compute_bounds(&root) else { return };
         let (w, h) = (w as f64, h as f64);
+        let radius = radius.get().min(h / 2.0).min(w / 2.0);
         use std::f64::consts::{FRAC_PI_2, PI};
         cr.new_sub_path();
         cr.arc(w - radius, radius, radius, -FRAC_PI_2, 0.0);

@@ -148,7 +148,7 @@ fn settings_hits(query: &str) -> Vec<Hit> {
                 if let Ok(exe) = std::env::current_exe() {
                     let sibling = exe.with_file_name("pear-settings");
                     let program = if sibling.exists() { sibling } else { PathBuf::from("pear-settings") };
-                    let _ = std::process::Command::new(program).args(["--page", &page]).spawn();
+                    let _ = pear_core::spawn_reaped(std::process::Command::new(program).args(["--page", &page]));
                 }
             }),
         });
@@ -168,7 +168,7 @@ fn command_hit(raw: &str) -> Option<Hit> {
         icon: Icon::Glyph(g::TERMINAL),
         score: 300.0,
         action: Rc::new(move || {
-            let _ = std::process::Command::new("sh").args(["-c", &command]).spawn();
+            let _ = pear_core::spawn_reaped(std::process::Command::new("sh").args(["-c", &command]));
         }),
     })
 }
