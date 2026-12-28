@@ -4,9 +4,16 @@
 use std::{cell::RefCell, time::Duration};
 
 use smithay::{
+    backend::allocator::Fourcc,
     backend::renderer::{
-        element::{AsRenderElements, Kind, memory::MemoryRenderBufferRenderElement, surface::WaylandSurfaceRenderElement},
-        gles::GlesRenderer,
+        Bind, Color32F, ExportMem, Frame, Offscreen, Renderer,
+        element::{
+            AsRenderElements, Kind,
+            memory::MemoryRenderBufferRenderElement,
+            surface::{WaylandSurfaceRenderElement, render_elements_from_surface_tree},
+        },
+        gles::{GlesRenderer, GlesTexture},
+        utils::draw_render_elements,
     },
     desktop::{Window, WindowSurfaceType, space::SpaceElement},
     output::Output,
@@ -16,7 +23,7 @@ use smithay::{
         wayland_server::protocol::wl_surface::WlSurface,
     },
     render_elements,
-    utils::{IsAlive, Logical, Physical, Point, Rectangle, Scale, Size},
+    utils::{IsAlive, Logical, Physical, Point, Rectangle, Scale, Size, Transform},
     wayland::{
         compositor::{SurfaceData, with_states},
         shell::xdg::{ToplevelSurface, XdgToplevelSurfaceData},
@@ -62,72 +69,34 @@ impl WindowElement {
 
     /// A small picture of the window's contents (its visible frame, without the title bar), as RGB bytes, for the
     /// Dock's hover previews. Every surface of the window is composed (apps such as Firefox draw into a child
-    /// surface). Only surfaces that hand over their pixels through shared memory can be read this way.
-    pub fn thumbnail(&self, max_w: usize, max_h: usize) -> Option<(usize, usize, Vec<u8>)> {
-        use smithay::backend::renderer::utils::RendererSurfaceStateUserData;
-        use smithay::reexports::wayland_server::protocol::wl_shm::Format;
-        use smithay::wayland::compositor::{TraversalAction, with_surface_tree_downward};
+    /// A small picture of the window's content (RGB), for the Dock's previews, Mission Control and the minimize animation.
+    /// The graphics chip draws it: a program's picture is often in its memory, where the processor cannot read it.
+    pub fn thumbnail(&self, renderer: &mut GlesRenderer, max_w: usize, max_h: usize) -> Option<(usize, usize, Vec<u8>)> {
         let frame = SpaceElement::geometry(&self.0);
         let surface = self.0.toplevel()?.wl_surface().clone();
         let (fw, fh) = (frame.size.w.max(1) as f64, frame.size.h.max(1) as f64);
-        let scale = (fw / max_w as f64).max(fh / max_h as f64).max(1.0);
-        let (ow, oh) = (((fw / scale) as usize).max(1), ((fh / scale) as usize).max(1));
-        let mut rgb = vec![40u8; ow * oh * 3];
-        let mut drew = false;
-
-        with_surface_tree_downward(
-            &surface,
-            Point::<i32, Logical>::from((0, 0)),
-            |_, states, parent| {
-                let mut loc = *parent;
-                let Some(data) = states.data_map.get::<RendererSurfaceStateUserData>() else { return TraversalAction::SkipChildren };
-                let state = data.lock().unwrap();
-                let Some(view) = state.view() else { return TraversalAction::SkipChildren };
-                loc += view.offset;
-                if let Some(buffer) = state.buffer() {
-                    let done = smithay::wayland::shm::with_buffer_contents(buffer, |ptr, len, bd| {
-                        if !matches!(bd.format, Format::Argb8888 | Format::Xrgb8888) {
-                            return false;
-                        }
-                        let has_alpha = bd.format == Format::Argb8888;
-                        let (bw, bh, stride, offset) = (bd.width as i64, bd.height as i64, bd.stride as i64, bd.offset as i64);
-                        let (dw, dh) = (view.dst.w.max(1) as f64, view.dst.h.max(1) as f64);
-                        for oy in 0..oh {
-                            for ox in 0..ow {
-                                // Where this thumbnail pixel is in the surface, then in the buffer.
-                                let lx = frame.loc.x as f64 + (ox as f64 + 0.5) * scale - loc.x as f64;
-                                let ly = frame.loc.y as f64 + (oy as f64 + 0.5) * scale - loc.y as f64;
-                                if lx < 0.0 || ly < 0.0 || lx >= dw || ly >= dh {
-                                    continue;
-                                }
-                                let (bx, by) = (((lx * bw as f64 / dw) as i64).min(bw - 1), ((ly * bh as f64 / dh) as i64).min(bh - 1));
-                                let at = offset + by * stride + bx * 4;
-                                if at < 0 || at as usize + 3 >= len {
-                                    continue;
-                                }
-                                // SAFETY: `at + 3 < len`, inside the pool this buffer lives in.
-                                let px = unsafe { std::slice::from_raw_parts(ptr.add(at as usize), 4) };
-                                let a = if has_alpha { px[3] as u32 } else { 255 };
-                                if a == 0 {
-                                    continue;
-                                }
-                                let out = &mut rgb[(oy * ow + ox) * 3..(oy * ow + ox) * 3 + 3];
-                                // Colours are premultiplied: source + what shows through.
-                                for (o, c) in out.iter_mut().zip([px[2], px[1], px[0]]) {
-                                    *o = (c as u32 + *o as u32 * (255 - a) / 255).min(255) as u8;
-                                }
-                            }
-                        }
-                        true
-                    });
-                    drew |= done.unwrap_or(false);
-                }
-                TraversalAction::DoChildren(loc)
-            },
-            |_, _, _| {},
-            |_, _, _| true,
-        );
-        drew.then_some((ow, oh, rgb))
+        let shrink = (fw / max_w as f64).max(fh / max_h as f64).max(1.0);
+        let (ow, oh) = (((fw / shrink) as i32).max(1), ((fh / shrink) as i32).max(1));
+        // What the program draws outside its window (a shadow) falls outside the picture.
+        let at: Point<i32, Physical> = ((-frame.loc.x as f64 / shrink).round() as i32, (-frame.loc.y as f64 / shrink).round() as i32).into();
+        let elements: Vec<WaylandSurfaceRenderElement<GlesRenderer>> = render_elements_from_surface_tree(renderer, &surface, at, 1.0 / shrink, 1.0, Kind::Unspecified);
+        if elements.is_empty() {
+            return None;
+        }
+        let whole = Rectangle::<i32, Physical>::from_size((ow, oh).into());
+        let mut texture: GlesTexture = renderer.create_buffer(Fourcc::Abgr8888, (ow, oh).into()).ok()?;
+        let mut target = renderer.bind(&mut texture).ok()?;
+        {
+            let mut paint = renderer.render(&mut target, (ow, oh).into(), Transform::Normal).ok()?;
+            let grey = 40.0 / 255.0;
+            paint.clear(Color32F::new(grey, grey, grey, 1.0), &[whole]).ok()?;
+            draw_render_elements(&mut paint, 1.0 / shrink, &elements, &[whole]).ok()?;
+            let _ = paint.finish().ok()?;
+        }
+        let mapping = renderer.copy_framebuffer(&target, Rectangle::from_size((ow, oh).into()), Fourcc::Abgr8888).ok()?;
+        let pixels = renderer.map_texture(&mapping).ok()?;
+        let rgb = pixels.chunks_exact(4).flat_map(|p| [p[0], p[1], p[2]]).collect();
+        Some((ow as usize, oh as usize, rgb))
     }
 
     /// A point given relative to the window's surface origin, as relative to the title bar's top left corner.

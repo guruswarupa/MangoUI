@@ -225,7 +225,7 @@ impl PearWm {
                 for id in ids.split_whitespace().filter_map(|n| n.parse::<u32>().ok()) {
                     let hit = |w: &WindowElement| w.toplevel().is_some_and(|t| crate::input::win_id(t.wl_surface()) == id);
                     let found = self.space.elements().find(|w| hit(w)).cloned().or_else(|| self.minimized.iter().find(|(w, _)| hit(w)).map(|(w, _)| w.clone()));
-                    let Some((w, h, rgb)) = found.and_then(|window| window.thumbnail(280, 180)) else { continue };
+                    let Some((w, h, rgb)) = found.and_then(|window| self.window_picture(&window, 280, 180)) else { continue };
                     let mut file = format!("P6\n{w} {h}\n255\n").into_bytes();
                     file.extend_from_slice(&rgb);
                     let tmp = dir.join(format!("{id}.tmp"));

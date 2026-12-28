@@ -49,6 +49,8 @@ pub struct PearWm {
     pub loop_signal: LoopSignal,
     /// Set whenever something visible may have changed; the render loop draws only when it is set.
     pub needs_redraw: bool,
+    /// The graphics backend, here so that pictures of windows can be drawn (`window_picture`). Out while a frame is drawn.
+    pub backend: Option<smithay::backend::winit::WinitGraphicsBackend<smithay::backend::renderer::gles::GlesRenderer>>,
     /// Set when a window or panel went away or appeared; the render loop then re-checks what is under the pointer.
     pub focus_dirty: bool,
     /// Last focused-app line written for the bar.
@@ -153,6 +155,7 @@ impl PearWm {
             socket_name,
             loop_signal: event_loop.get_signal(),
             needs_redraw: true,
+            backend: None,
             focus_dirty: false,
             published_focus: String::from("\u{0}"),
             dnd_icon: None,

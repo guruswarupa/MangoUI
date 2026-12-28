@@ -15,6 +15,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 ### Fixed
 - **Linux: the boot animation never appeared.** Its pictures were damaged in the repository by a line-ending rule.
 - **Linux: the start-up screen showed Arch's logo** on machines that boot a unified kernel image. It is now the PearUI pear, from the boot loader on.
+- **Linux: Dock previews, Mission Control pictures and the minimize animation** work again for programs that draw with the graphics chip.
 - **Linux: All Apps, Settings and the Wi-Fi panel were slow to open.** A large wallpaper is shrunk once instead of on every open, the panels no longer wait for a Wi-Fi scan, the graphics hardware is listed once per login, and PearUI uses GTK's OpenGL renderer.
 - **Linux: some open windows had no Dock icon**, so a minimized one could not be brought back.
 - **Linux: closed PearUI programs stayed behind as `<defunct>` processes.**

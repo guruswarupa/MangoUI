@@ -36,13 +36,18 @@ fn app_id_of(w: &WindowElement) -> String {
 }
 
 impl PearWm {
+    /// A picture of a window's content, no bigger than asked.
+    pub fn window_picture(&mut self, window: &WindowElement, max_w: usize, max_h: usize) -> Option<(usize, usize, Vec<u8>)> {
+        window.thumbnail(self.backend.as_mut()?.renderer(), max_w, max_h)
+    }
+
     /// Writes the picture of the window (title bar included) and the request for the animation.
     fn genie_request(&mut self, window: &WindowElement, at: Point<i32, Logical>, mode: &str) -> bool {
         let Some(dir) = run_dir() else { return false };
         if std::env::var_os("PEAR_NO_GENIE").is_some() || !self.window_animations {
             return false;
         }
-        let Some((cw, ch, rgb)) = window.thumbnail(8000, 8000) else { return false };
+        let Some((cw, ch, rgb)) = self.window_picture(window, 8000, 8000) else { return false };
         let (w, h) = (cw, ch + TITLE_H as usize);
         let dark = crate::state::dark_theme();
         let bar = if dark { [0x2A, 0x2A, 0x2E] } else { [0xE9, 0xE9, 0xEB] };

@@ -64,6 +64,8 @@ pub fn init(event_loop: &mut EventLoop<PearWm>, state: &mut PearWm) -> Result<()
     let mut frames_drawn: u32 = 0;
     let mut boot_pic: Option<((i32, i32), smithay::backend::renderer::element::memory::MemoryRenderBuffer)> = None;
 
+    state.backend = Some(backend);
+
     event_loop.handle().insert_source(winit, move |event, _, state| match event {
         WinitEvent::Resized { size, .. } => {
             output.change_current_state(Some(Mode { size, refresh: 60_000 }), None, None, None);
@@ -74,6 +76,7 @@ pub fn init(event_loop: &mut EventLoop<PearWm>, state: &mut PearWm) -> Result<()
             state.refresh_theme();
             state.hot_corner_tick();
             state.genie_tick();
+            let Some(mut backend) = state.backend.take() else { return };
             for (dmabuf, notifier) in std::mem::take(&mut state.dmabuf_pending) {
                 if backend.renderer().import_dmabuf(&dmabuf, None).is_ok() {
                     let _ = notifier.successful::<PearWm>();
@@ -86,6 +89,7 @@ pub fn init(event_loop: &mut EventLoop<PearWm>, state: &mut PearWm) -> Result<()
                 // Efficiency mode: the idle loop naps longer (the bar's and Dock's checks are spaced out the same way).
                 std::thread::sleep(Duration::from_millis(if pear_core::efficiency::active() { 30 } else { 8 }));
                 backend.window().request_redraw();
+                state.backend = Some(backend);
                 return;
             }
             state.needs_redraw = false;
@@ -216,12 +220,13 @@ pub fn init(event_loop: &mut EventLoop<PearWm>, state: &mut PearWm) -> Result<()
                 state.refresh_pointer_focus();
             }
             state.popups.cleanup();
+            backend.window().request_redraw();
+            state.backend = Some(backend);
             state.run_commands();
             state.publish_focus();
             state.publish_windows();
             state.publish_desktops();
             let _ = state.display_handle.flush_clients();
-            backend.window().request_redraw();
         }
         WinitEvent::CloseRequested => state.loop_signal.stop(),
         _ => {}
