@@ -150,6 +150,10 @@ pub struct Config {
     pub bar_show_disks: bool,
     pub bar_show_input: bool,
     pub bar_show_privacy: bool,
+    /// The order of the status icons, left to right (names from [`BAR_ITEMS`]); empty is the usual order.
+    pub bar_order: Vec<String>,
+    /// Status icons hidden with "Hide in Menu Bar"; they are listed behind the arrow on the bar.
+    pub bar_hidden: Vec<String>,
     /// Search also looks for files and folders.
     pub search_files: bool,
     /// All Apps lists its folders before the apps.
@@ -254,6 +258,8 @@ impl Default for Config {
             bar_show_disks: true,
             bar_show_input: false,
             bar_show_privacy: true,
+            bar_order: Vec::new(),
+            bar_hidden: Vec::new(),
             search_files: true,
             folders_first: false,
             window_animations: true,
@@ -330,7 +336,7 @@ impl Config {
                     c.app_icons.insert(k["appicon.".len()..].to_string(), expand_home(value));
                 }
                 "dock" => {
-                    c.dock = value.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect();
+                    c.dock = list(value);
                     dock_set = true;
                 }
                 "clock_seconds" => c.clock_seconds = flag(value, c.clock_seconds),
@@ -364,6 +370,8 @@ impl Config {
                 "bar_show_disks" => c.bar_show_disks = flag(value, c.bar_show_disks),
                 "bar_show_input" => c.bar_show_input = flag(value, c.bar_show_input),
                 "bar_show_privacy" => c.bar_show_privacy = flag(value, c.bar_show_privacy),
+                "bar_order" => c.bar_order = list(value),
+                "bar_hidden" => c.bar_hidden = list(value),
                 "search_files" => c.search_files = flag(value, c.search_files),
                 "folders_first" => c.folders_first = flag(value, c.folders_first),
                 "window_animations" => c.window_animations = flag(value, c.window_animations),
@@ -420,6 +428,7 @@ impl Config {
         t.push_str(&format!("dock = {}\n\n", self.dock.join(", ")));
         t.push_str(&format!("clock_seconds = {}\nclock_date = {}\nclock_24h = {}\nclock_centered = {}\n", b(self.clock_seconds), b(self.clock_date), b(self.clock_24h), b(self.clock_centered)));
         t.push_str(&format!("battery_percent = {}\nshow_brightness = {}\nshow_notifications = {}\nshow_clipboard = {}\nbar_autohide = {}\n\n", b(self.battery_percent), b(self.show_brightness), b(self.show_notifications), b(self.show_clipboard), b(self.bar_autohide)));
+        t.push_str(&format!("bar_order = {}\nbar_hidden = {}\n\n", self.bar_order.join(", "), self.bar_hidden.join(", ")));
         t.push_str(&format!("clipboard_history = {}\nclipboard_images = {}\n\n", b(self.clipboard_history), b(self.clipboard_images)));
         t.push_str(&format!("terminal_opacity = {}\nterminal_shell = {}\n\n", self.terminal_opacity, self.terminal_shell));
         t.push_str(&format!("dock_icon_size = {}\ndock_magnification = {}\ndock_magnified_size = {}\ndock_corner_radius = {}\ndock_show_all_apps = {}\ndock_running_dots = {}\ndock_autohide = {}\nstage_manager = {}\naccent = {}\nfrosted_glass = {}\nefficiency_mode = {}\nshelf_enabled = {}\nwidgets_enabled = {}\nshelf_edge_tab = {}\nnotification_banners = {}\nfocus_mode = {}\nfocus_until = {}\nhot_corner_tl = {}\nhot_corner_tr = {}\nhot_corner_bl = {}\nhot_corner_br = {}\nlanguage = {}\nwelcome_done = {}\n", self.dock_icon_size, b(self.dock_magnification), self.dock_magnified_size, self.dock_corner_radius, b(self.dock_show_all_apps), b(self.dock_running_dots), b(self.dock_autohide), b(self.stage_manager), self.accent, b(self.frosted_glass), self.efficiency_mode, b(self.shelf_enabled), b(self.widgets_enabled), b(self.shelf_edge_tab), b(self.notification_banners), b(self.focus_mode), self.focus_until, self.hot_corners[0], self.hot_corners[1], self.hot_corners[2], self.hot_corners[3], self.language, b(self.welcome_done)));
@@ -713,6 +722,66 @@ mod tests {
         let c = Config::parse("clock_seconds = maybe\ndock_icon_size = big\n");
         assert_eq!(c.clock_seconds, Config::default().clock_seconds);
         assert_eq!(c.dock_icon_size, 48.0);
+    }
+}
+
+fn list(value: &str) -> Vec<String> {
+    value.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect()
+}
+
+/// The status icons that can be moved and hidden, in their usual order, with the names shown for them.
+pub const BAR_ITEMS: [(&str, &str); 13] = [
+    ("clipboard", "Clipboard history"),
+    ("media", "Now playing"),
+    ("privacy", "Privacy indicators"),
+    ("disks", "Disks"),
+    ("input", "Input source"),
+    ("brightness", "Brightness"),
+    ("battery", "Battery"),
+    ("wifi", "Wi-Fi"),
+    ("bluetooth", "Bluetooth"),
+    ("volume", "Sound"),
+    ("notifications", "Notifications"),
+    ("search", "Search"),
+    ("controlcenter", "Control Center"),
+];
+
+/// Every name of [`BAR_ITEMS`] in the saved order; the ones the saved order does not mention follow, in the usual order.
+pub fn bar_order(saved: &[String]) -> Vec<&'static str> {
+    let mut all: Vec<&'static str> = BAR_ITEMS.iter().map(|(key, _)| *key).collect();
+    all.sort_by_key(|key| saved.iter().position(|s| s == key).unwrap_or(usize::MAX));
+    all
+}
+
+/// Moves `key` one place left (`-1`) or right (`1`), past the icons that are not on the bar just now.
+pub fn move_bar_item(saved: &[String], key: &str, delta: i32, shown: impl Fn(&str) -> bool) -> Vec<String> {
+    let mut order = bar_order(saved);
+    if let Some(from) = order.iter().position(|k| *k == key) {
+        let to = if delta < 0 {
+            (0..from).rev().find(|i| shown(order[*i]))
+        } else {
+            (from + 1..order.len()).find(|i| shown(order[*i]))
+        };
+        if let Some(to) = to {
+            let item = order.remove(from);
+            order.insert(to, item);
+        }
+    }
+    order.into_iter().map(String::from).collect()
+}
+
+#[cfg(test)]
+mod bar_tests {
+    use super::*;
+
+    #[test]
+    fn icons_move_past_the_ones_not_shown() {
+        let shown = |key: &str| !matches!(key, "media" | "privacy");
+        let order = move_bar_item(&[], "disks", -1, shown);
+        assert_eq!(order[..3], ["disks", "clipboard", "media"]);
+        assert_eq!(move_bar_item(&order, "disks", 1, shown)[..2], ["clipboard", "disks"]);
+        assert_eq!(move_bar_item(&[], "clipboard", -1, shown), bar_order(&[]));
+        assert_eq!(bar_order(&["wifi".into(), "gone".into()])[..2], ["wifi", "clipboard"]);
     }
 }
 

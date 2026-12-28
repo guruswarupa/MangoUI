@@ -7,7 +7,7 @@ use std::{process::Command, rc::Rc, time::Duration};
 
 use gtk4::{self as gtk, glib, prelude::*};
 use pear_core::{Config, Theme};
-use pear_ui::{g, glyph, menu_item, show_popup};
+use pear_ui::{g, glyph, menu_row, show_popup};
 
 const BAR: i32 = 34; // the bar is 28 px tall; panels start a few pixels below it
 
@@ -203,30 +203,7 @@ fn mute_button() -> gtk::Button {
 
 /// One row of the Pear menu: its name on the left, its shortcut (if any) on the right. Choosing it closes the menu.
 fn pear_entry(text: &str, shortcut: &str, close: &std::rc::Rc<dyn Fn()>, action: impl Fn() + 'static) -> gtk::Button {
-    let line = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    // The Windows menu keeps an 18 px column in front of the names for a check mark.
-    let gutter = gtk::Label::new(None);
-    gutter.set_width_request(18);
-    line.append(&gutter);
-    let label = gtk::Label::new(Some(text));
-    label.set_xalign(0.0);
-    label.set_hexpand(true);
-    line.append(&label);
-    if !shortcut.is_empty() {
-        let keys = gtk::Label::new(Some(shortcut));
-        keys.add_css_class("menu-shortcut");
-        line.append(&keys);
-    }
-    let button = gtk::Button::new();
-    button.add_css_class("menu-item");
-    button.set_focusable(false);
-    button.set_child(Some(&line));
-    let close = close.clone();
-    button.connect_clicked(move |_| {
-        close();
-        action();
-    });
-    button
+    menu_row(text, shortcut, false, close, action)
 }
 
 /// The menu under the pear: the same entries, in the same order, as the Windows build's logo menu.
@@ -242,7 +219,7 @@ pub fn pear_menu(app: &gtk::Application) {
     };
     let content = vbox(0);
     content.add_css_class("menu");
-    content.set_width_request(250);
+    content.set_width_request(220);
     let sep = || gtk::Separator::new(gtk::Orientation::Horizontal);
     let system = |args: &'static [&'static str]| move || pear_core::spawn_sibling_with("pear-system", args);
     let user = std::env::var("USER").unwrap_or_else(|_| "user".into());
@@ -650,7 +627,7 @@ fn empty_note(msg: &str) -> gtk::Label {
 
 pub fn volume(app: &gtk::Application, button: &gtk::Button) {
     let content = vbox(4);
-    content.set_width_request(340);
+    content.set_width_request(320);
 
     content.append(&text("Sound", "section-title"));
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
@@ -705,66 +682,50 @@ pub fn brightness(app: &gtk::Application, button: &gtk::Button) {
 
 // ---- Wi-Fi, Bluetooth ---------------------------------------------------------------------------
 
-/// A panel with a title, an on/off switch and a list below it.
-fn radio_panel(
-    app: &gtk::Application,
-    button: &gtk::Button,
-    name: &str,
-    title: &str,
-    state: Radio,
-    toggle: fn(bool),
-    list: Vec<gtk::Widget>,
-    empty: &str,
-) {
-    let content = vbox(4);
-    content.set_width_request(280);
-
-    let head = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    let t = title_label(title);
-    t.set_hexpand(true);
-    head.append(&t);
-    let sw = gtk::Switch::new();
-    sw.set_valign(gtk::Align::Center);
-    sw.set_margin_end(8);
-    sw.set_active(state == Radio::On);
-    sw.set_sensitive(state != Radio::Unavailable);
-    sw.connect_state_set(move |_, on| {
-        toggle(on);
-        glib::Propagation::Proceed
-    });
-    head.append(&sw);
-    content.append(&head);
-
-    if state == Radio::Unavailable {
-        content.append(&info_label(&format!("{title} isn't available on this device.")));
-    } else if state == Radio::Off {
-        content.append(&info_label(&format!("{title} is off.")));
-    } else if list.is_empty() {
-        content.append(&info_label(empty));
-    } else {
-        content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        for row in list {
-            content.append(&row);
+/// The Wi-Fi and Bluetooth items open a menu, the same small one as on Windows: what there is to connect to, then
+/// the radio's switch and its page in Settings.
+fn radio_menu(app: &gtk::Application, button: &gtk::Button, name: &str, title: &str, state: Radio, toggle: fn(bool), rows: Vec<(String, String, bool, Box<dyn Fn()>)>, empty: &str, page: &'static str) {
+    let slot: std::rc::Rc<std::cell::RefCell<Option<gtk::ApplicationWindow>>> = Default::default();
+    let close: std::rc::Rc<dyn Fn()> = {
+        let slot = slot.clone();
+        std::rc::Rc::new(move || {
+            if let Some(w) = slot.borrow_mut().take() {
+                w.close();
+            }
+        })
+    };
+    let content = vbox(0);
+    content.add_css_class("menu");
+    content.set_width_request(220);
+    let note = |text: String| {
+        let entry = pear_entry(&text, "", &close, || {});
+        entry.set_sensitive(false);
+        entry
+    };
+    match state {
+        Radio::Unavailable => content.append(&note(format!("No {title} adapter found"))),
+        Radio::Off => content.append(&note(format!("{title} is turned off"))),
+        Radio::On if rows.is_empty() => content.append(&note(empty.to_string())),
+        Radio::On => {
+            for (text, detail, checked, action) in rows {
+                content.append(&menu_row(&text, &detail, checked, &close, action));
+            }
         }
     }
-    panel_under(app, button, name, &content);
-}
-
-fn network_row(ssid: &str, signal: &str, active: bool, secured: bool) -> gtk::Widget {
-    let label = format!("{}{}", if active { "\u{2713}  " } else { "     " }, ssid);
-    let b = menu_item(&label, {
-        let ssid = ssid.to_string();
-        move || spawn("nmcli", &["dev", "wifi", "connect", &ssid])
-    });
-    b.set_tooltip_text(Some(&format!("Signal {signal}%{}", if secured { ", secured" } else { "" })));
-    b.upcast()
+    content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+    if state != Radio::Unavailable {
+        let on = state == Radio::On;
+        content.append(&pear_entry(&format!("Turn {title} {}", if on { "Off" } else { "On" }), "", &close, move || toggle(!on)));
+    }
+    content.append(&pear_entry(&format!("{title} Settings\u{2026}"), "", &close, move || pear_core::spawn_sibling_with("pear-system", &["settings", page])));
+    *slot.borrow_mut() = Some(panel_under(app, button, name, &content));
 }
 
 pub fn wifi(app: &gtk::Application, button: &gtk::Button) {
     let state = wifi_state();
-    let mut rows: Vec<gtk::Widget> = Vec::new();
+    let mut rows: Vec<(String, String, bool, Box<dyn Fn()>)> = Vec::new();
     if state == Radio::On {
-        // Show what is known at once, and look for new networks behind the panel's back.
+        // Show what is known at once, and look for new networks behind the menu's back.
         spawn("nmcli", &["dev", "wifi", "rescan"]);
         if let Some(out) = run("nmcli", &["-t", "-f", "ACTIVE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list", "--rescan", "no"]) {
             let mut seen = std::collections::HashSet::new();
@@ -772,7 +733,16 @@ pub fn wifi(app: &gtk::Application, button: &gtk::Button) {
                 let mut f = line.splitn(4, ':');
                 let (active, ssid, signal, security) = (f.next().unwrap_or(""), f.next().unwrap_or(""), f.next().unwrap_or(""), f.next().unwrap_or(""));
                 if !ssid.is_empty() && seen.insert(ssid.to_string()) {
-                    rows.push(network_row(ssid, signal, active == "yes", !security.is_empty()));
+                    // one to four bars, and a padlock if it wants a password
+                    let bars: String = "\u{2582}\u{2584}\u{2586}\u{2588}".chars().take(1 + signal.parse::<usize>().unwrap_or(0).min(99) / 25).collect();
+                    let detail = format!("{}{bars}", if security.is_empty() { "" } else { "\u{1f512} " });
+                    let (name, connected) = (ssid.to_string(), active == "yes");
+                    let action: Box<dyn Fn()> = Box::new(move || {
+                        if !connected {
+                            spawn("nmcli", &["dev", "wifi", "connect", &name]);
+                        }
+                    });
+                    rows.push((ssid.to_string(), detail, connected, action));
                 }
                 if rows.len() >= 8 {
                     break;
@@ -780,21 +750,12 @@ pub fn wifi(app: &gtk::Application, button: &gtk::Button) {
             }
         }
     }
-    radio_panel(
-        app,
-        button,
-        "pear-wifi",
-        "Wi-Fi",
-        state,
-        |on| spawn("nmcli", &["radio", "wifi", if on { "on" } else { "off" }]),
-        rows,
-        "No Wi-Fi networks in range.",
-    );
+    radio_menu(app, button, "pear-wifi", "Wi-Fi", state, |on| spawn("nmcli", &["radio", "wifi", if on { "on" } else { "off" }]), rows, "No networks found", "network");
 }
 
 pub fn bluetooth(app: &gtk::Application, button: &gtk::Button) {
     let state = bluetooth_state();
-    let mut rows: Vec<gtk::Widget> = Vec::new();
+    let mut rows: Vec<(String, String, bool, Box<dyn Fn()>)> = Vec::new();
     if state == Radio::On {
         if let Some(out) = run("bluetoothctl", &["devices", "Paired"]).or_else(|| run("bluetoothctl", &["devices"])) {
             for line in out.lines().take(8) {
@@ -802,24 +763,13 @@ pub fn bluetooth(app: &gtk::Application, button: &gtk::Button) {
                 let mut parts = line.splitn(3, ' ');
                 let (_, Some(mac), Some(name)) = (parts.next(), parts.next(), parts.next()) else { continue };
                 let connected = run("bluetoothctl", &["info", mac]).is_some_and(|i| i.contains("Connected: yes"));
-                let label = format!("{}{}", if connected { "\u{2713}  " } else { "     " }, name);
                 let mac = mac.to_string();
-                rows.push(
-                    menu_item(&label, move || spawn("bluetoothctl", &[if connected { "disconnect" } else { "connect" }, &mac])).upcast(),
-                );
+                let action: Box<dyn Fn()> = Box::new(move || spawn("bluetoothctl", &[if connected { "disconnect" } else { "connect" }, &mac]));
+                rows.push((name.to_string(), if connected { "Connected" } else { "Connect" }.to_string(), connected, action));
             }
         }
     }
-    radio_panel(
-        app,
-        button,
-        "pear-bluetooth",
-        "Bluetooth",
-        state,
-        |on| spawn("bluetoothctl", &["power", if on { "on" } else { "off" }]),
-        rows,
-        "No paired devices.",
-    );
+    radio_menu(app, button, "pear-bluetooth", "Bluetooth", state, |on| spawn("bluetoothctl", &["power", if on { "on" } else { "off" }]), rows, "No paired devices", "bluetooth");
 }
 
 // ---- Battery, clipboard, notifications, background apps -------------------------------------------

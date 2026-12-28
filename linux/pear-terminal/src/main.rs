@@ -210,10 +210,11 @@ impl Ui {
         env.extend([format!("PATH={new_path}"), "TERM=xterm-256color".into(), "COLORTERM=truecolor".into(), "PEAR_TERMINAL=1".into(), format!("PEAR_TERMINAL_EXE={}", self.terminal_exe.display())]);
         let argv_refs: Vec<&str> = argv.iter().map(String::as_str).collect();
         let env_refs: Vec<&str> = env.iter().map(String::as_str).collect();
-        let home = std::env::var("HOME").ok();
+        // `pear-terminal <folder>` starts there (the desktop's "Open in Terminal").
+        let start = std::env::args().nth(1).filter(|a| std::path::Path::new(a).is_dir()).or_else(|| std::env::var("HOME").ok());
         term.spawn_async(
             vte4::PtyFlags::DEFAULT,
-            home.as_deref(),
+            start.as_deref(),
             &argv_refs,
             &env_refs,
             glib::SpawnFlags::DEFAULT,

@@ -5,6 +5,8 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 ## [Unreleased]
 
 ### Added
+- **Linux: a right-click menu on the desktop,** as on Windows: New Folder, New Text Document, Paste, Open in Terminal, Add Widget, Change Wallpaper and Display Settings. Files go into the Desktop folder, which then opens.
+- **Linux: right-click a top bar icon** to move it left or right, or hide it. Hidden icons are listed behind an arrow, from where they come back.
 - **Linux: trackpad tap to click, natural scrolling and gestures.** Three or four fingers: up for Mission Control, down for the desktop, sideways to change desktop; pinch with four for All Apps. Settings, Bluetooth & devices, Trackpad. PearUI now runs on `sway` for this, with `cage` as the fallback.
 - **Linux: the package brings the login screen and boot animation**, the install instructions turn them on, and `pearui-boot-setup` now handles `systemd-boot`.
 - **Linux: X11 programs such as Steam now run.** Their windows are ordinary PearUI windows, with title bars and Dock icons. Needs `xwayland-satellite`, which the Arch and Fedora packages now bring in.
@@ -15,6 +17,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ### Fixed
 - **Linux: About This PC shows each memory module** (size, type, speed, maker and slot), as on Windows, not only the total.
+- **Linux: the Wi-Fi and Bluetooth menus are the small menus of the Windows build,** and the pear, app and sound menus are no wider than there.
 - **Linux: the version shows the same number as Windows** (the newest release) instead of 0.1.0, so "Check for Updates" no longer reports an update that is not there.
 - **Linux: Welcome, Software Update, About This PC and Settings are translucent,** as on Windows. About This PC shows your wallpaper in a circle again instead of a large block that pushed the text off the window.
 - **Linux: the menu bar's battery percentage never changed,** and its clock kept the old time zone after a change until you logged in again.

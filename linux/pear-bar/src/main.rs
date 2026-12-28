@@ -5,6 +5,7 @@
 
 mod actions;
 mod appmenu;
+mod baritems;
 mod battery;
 mod calendar;
 mod clipboard;
@@ -44,6 +45,7 @@ button.notif-clear:disabled { opacity: 0.4; }
 .pear-bar button.bar-btn:active { background: @pear_pressed; }
 .pear-bar .app-name { font-weight: bold; font-size: 13px; }
 .pear-bar .app-menu { font-size: 13px; }
+.pear-popup .menu-shortcut.signal { font-size: 8px; }
 .pear-bar .battery-percent { font-size: 12px; margin-left: 5px; }
 .pear-bar .privacy-dot { font-size: 11px; color: #FF9F0A; }
 .pear-bar .privacy-dot.camera { color: #32D74B; }
@@ -152,13 +154,14 @@ fn build(app: &gtk::Application) {
         right.append(&button);
         button
     };
-    item(g::CHEVRON_UP, 19, "Background apps", actions::background_apps);
+    let background_button = item(g::CHEVRON_UP, 19, "Background apps", actions::background_apps);
     let clipboard_button = item(g::CLIPBOARD, 19, "Clipboard history", actions::clipboard);
     // Now playing, between the clipboard and the other status items, as in Windows.
-    {
+    let media_button = {
         let app = app.clone();
-        right.append(&media::bar_item(move |b| actions::media(&app, b)));
-    }
+        media::bar_item(move |b| actions::media(&app, b))
+    };
+    right.append(&media_button);
     let privacy_button = extras::privacy();
     right.append(&privacy_button);
     let disks_button = extras::disks(app);
@@ -169,6 +172,7 @@ fn build(app: &gtk::Application) {
 
     // The battery only shows on machines that have one, as on the Windows bar.
     let mut battery_label: Option<gtk::Label> = None;
+    let mut battery_button: Option<gtk::Button> = None;
     if let Some(percent) = actions::battery_percent() {
         let battery = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         battery.append(&pear_ui::glyph(g::BATTERY, 21));
@@ -189,6 +193,7 @@ fn build(app: &gtk::Application) {
         let app = app.clone();
         button.connect_clicked(move |b| actions::battery(&app, b));
         right.append(&button);
+        battery_button = Some(button);
     }
 
     let wifi_button = item(g::WIFI, 20, "Wi-Fi", actions::wifi);
@@ -244,6 +249,24 @@ fn build(app: &gtk::Application) {
     right.append(&clock_button);
     bar.set_end_widget(Some(&right));
 
+    // The icons that can be moved and hidden (right-click one), by their names in the config.
+    let mut icons = vec![
+        ("clipboard", clipboard_button.clone()),
+        ("media", media_button),
+        ("privacy", privacy_button.clone()),
+        ("disks", disks_button.clone()),
+        ("input", input_button.clone()),
+        ("brightness", brightness_button.clone()),
+        ("wifi", wifi_button.clone()),
+        ("bluetooth", bluetooth_button.clone()),
+        ("volume", volume_button.clone()),
+        ("notifications", bell_button.clone()),
+        ("search", search.clone()),
+        ("controlcenter", control.clone()),
+    ];
+    icons.extend(battery_button.map(|b| ("battery", b)));
+    let icons = baritems::BarItems::new(app, &right, &background_button, icons);
+
     let (bell_for_panels, clip_for_panels) = (bell_button.clone(), clipboard_button.clone());
     // Follow Settings live.
     {
@@ -267,6 +290,8 @@ fn build(app: &gtk::Application) {
             for (button, on) in [(&disks_button, new.bar_show_disks), (&privacy_button, new.bar_show_privacy)] {
                 if on { button.add_css_class("wanted") } else { button.remove_css_class("wanted"); button.set_visible(false) }
             }
+
+            icons.apply(&new);
 
             // Clock in the middle of the bar, or at the right end.
             let centered_now = bar.center_widget().is_some();

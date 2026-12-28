@@ -1,7 +1,9 @@
 //! pear-wallpaper: draws the desktop background on the layer-shell background layer.
-//! Uses the image from `wallpaper = ...` in the config, or a built-in gradient.
+//! Uses the image from `wallpaper = ...` in the config, or a built-in gradient. A right-click opens the desktop menu.
 
-use gtk4::{self as gtk, gdk, glib, prelude::*};
+mod menu;
+
+use gtk4::{self as gtk, glib, prelude::*};
 use gtk4_layer_shell::{Edge, Layer, LayerShell};
 
 const CSS: &str = "
@@ -94,6 +96,7 @@ fn build(app: &gtk::Application) {
     }
     // -1: extend under the bar and Dock instead of being pushed out by them.
     window.set_exclusive_zone(-1);
+    menu::attach(app, &window);
 
     // Follow the wallpaper choice in Settings live.
     {
@@ -129,13 +132,7 @@ fn main() -> glib::ExitCode {
         return glib::ExitCode::SUCCESS;
     };
     let app = gtk::Application::builder().application_id("org.pearui.wallpaper").build();
-    app.connect_startup(|_| {
-        let provider = gtk::CssProvider::new();
-        provider.load_from_string(CSS);
-        if let Some(display) = gdk::Display::default() {
-            gtk::style_context_add_provider_for_display(&display, &provider, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
-        }
-    });
+    app.connect_startup(|_| pear_ui::install_css(CSS));
     app.connect_activate(build);
     app.run()
 }

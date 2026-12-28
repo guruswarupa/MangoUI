@@ -198,6 +198,7 @@ window.pear-overlay.dim {{ background: @pear_dim; }}
     color: @pear_text; padding: 3px 12px 4px 6px; border-radius: 5px; min-height: 0;
 }}
 .pear-popup button.menu-item:hover  {{ background: @pear_accent; color: white; }}
+.pear-popup button.menu-item:disabled {{ opacity: 0.4; }}
 .menu-shortcut {{ opacity: 0.55; font-size: 12px; margin-left: 28px; }}
 .pear-popup button.menu-item:hover .menu-shortcut {{ opacity: 0.85; }}
 .pear-popup separator {{ background: @pear_separator; min-height: 1px; margin: 5px 7px; }}
@@ -777,6 +778,7 @@ pub fn show_popup(
     }
 
     let click = gtk::GestureClick::new();
+    click.set_button(0); // a right-click outside closes a menu too
     {
         let window = window.clone();
         let root_widget: gtk::Widget = root.clone().upcast();
@@ -1037,6 +1039,39 @@ pub fn menu_item(text: &str, on_click: impl Fn() + 'static) -> gtk::Button {
     button.set_focusable(false);
     button.set_child(Some(&label));
     button.connect_clicked(move |_| on_click());
+    button
+}
+
+/// A row of a context menu, as in the Windows build: a narrow column for the check mark, the name, then a shortcut or a
+/// detail on the right. `close` runs before the action.
+pub fn menu_row(text: &str, shortcut: &str, checked: bool, close: &Rc<dyn Fn()>, action: impl Fn() + 'static) -> gtk::Button {
+    let line = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    let gutter = gtk::Label::new(checked.then_some("\u{2713}"));
+    gutter.set_xalign(0.0);
+    gutter.set_width_request(18);
+    line.append(&gutter);
+    let label = gtk::Label::new(Some(text));
+    label.set_xalign(0.0);
+    label.set_hexpand(true);
+    line.append(&label);
+    if !shortcut.is_empty() {
+        let keys = gtk::Label::new(Some(shortcut));
+        keys.add_css_class("menu-shortcut");
+        // Signal bars are block characters, which fill the whole line at the text's size.
+        if shortcut.contains('\u{2582}') {
+            keys.add_css_class("signal");
+        }
+        line.append(&keys);
+    }
+    let button = gtk::Button::new();
+    button.add_css_class("menu-item");
+    button.set_focusable(false);
+    button.set_child(Some(&line));
+    let close = close.clone();
+    button.connect_clicked(move |_| {
+        close();
+        action();
+    });
     button
 }
 

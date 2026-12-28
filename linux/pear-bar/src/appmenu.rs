@@ -200,7 +200,7 @@ fn run(act: Act) {
 fn menu(app: &gtk::Application, button: &gtk::Button, items: Vec<Item>) {
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
     content.add_css_class("menu");
-    content.set_width_request(250);
+    content.set_width_request(220);
     let slot: std::rc::Rc<std::cell::RefCell<Option<gtk::ApplicationWindow>>> = Default::default();
     let close: std::rc::Rc<dyn Fn()> = {
         let slot = slot.clone();
