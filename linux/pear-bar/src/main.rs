@@ -62,6 +62,15 @@ pub fn bar_button(child: &impl IsA<gtk::Widget>, tooltip: &str) -> gtk::Button {
     button
 }
 
+/// The computer's time zone as it is now. GLib's "local" one is remembered from when the program started, so a change
+/// in Settings would not reach the clock until the next login.
+fn system_time_zone() -> glib::TimeZone {
+    std::fs::read_link("/etc/localtime")
+        .ok()
+        .and_then(|path| Some(glib::TimeZone::new(Some(path.to_str()?.split_once("zoneinfo/")?.1))))
+        .unwrap_or_else(glib::TimeZone::local)
+}
+
 fn glyph_button(ch: char, size: u32, tooltip: &str) -> gtk::Button {
     bar_button(&pear_ui::glyph(ch, size), tooltip)
 }
@@ -166,6 +175,15 @@ fn build(app: &gtk::Application) {
         let label = gtk::Label::new(Some(&format!("{percent}%")));
         label.add_css_class("battery-percent");
         battery.append(&label);
+        {
+            let label = label.clone();
+            glib::timeout_add_seconds_local(10, move || {
+                if let Some(percent) = actions::battery_percent() {
+                    label.set_text(&format!("{percent}%"));
+                }
+                glib::ControlFlow::Continue
+            });
+        }
         battery_label = Some(label);
         let button = bar_button(&battery, "Battery");
         let app = app.clone();
@@ -203,7 +221,7 @@ fn build(app: &gtk::Application) {
                 (false, false) => "%-I:%M %p",
             };
             let format = if c.clock_date { format!("%a %-d %b  {time}") } else { time.to_string() };
-            if let Ok(now) = glib::DateTime::now_local() {
+            if let Ok(now) = glib::DateTime::now(&system_time_zone()) {
                 if let Ok(text) = now.format(&format) {
                     clock.set_text(&text);
                 }

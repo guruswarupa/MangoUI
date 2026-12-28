@@ -14,6 +14,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 - **Linux: a more Mac-like Dock.** Frosted glass, the same magnification as the Windows Dock, name bubbles with a pointer, one running dot per app, and a divider before apps that are open but not pinned.
 
 ### Fixed
+- **Linux: the menu bar's battery percentage never changed,** and its clock kept the old time zone after a change until you logged in again.
 - **Linux: the boot animation never appeared.** Its pictures were damaged in the repository by a line-ending rule.
 - **Linux: the start-up screen showed Arch's logo** on machines that boot a unified kernel image. It is now the PearUI pear, from the boot loader on.
 - **Linux: Dock previews, Mission Control pictures and the minimize animation** work again for programs that draw with the graphics chip.
