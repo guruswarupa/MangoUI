@@ -10,7 +10,7 @@ url='https://github.com/guruswarupa/PearUI'
 license=('MIT')
 # Everything the desktop uses is a dependency, so installing PearUI is enough to use it.
 depends=(
-  'gtk4' 'gtk4-layer-shell' 'vte4' 'cage' 'dbus' 'xwayland-satellite'
+  'gtk4' 'gtk4-layer-shell' 'vte4' 'cage' 'sway' 'greetd' 'plymouth' 'dbus' 'xwayland-satellite'
   'libxkbcommon' 'mesa' 'librsvg' 'pciutils'
   'wl-clipboard' 'playerctl' 'brightnessctl' 'grim' 'slurp'
   'pipewire' 'pipewire-pulse' 'wireplumber'

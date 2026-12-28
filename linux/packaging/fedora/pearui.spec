@@ -31,6 +31,10 @@ Requires:       gtk4
 Requires:       gtk4-layer-shell
 Requires:       vte291-gtk4
 Requires:       cage
+Requires:       sway
+Requires:       greetd
+Requires:       plymouth
+Requires:       plymouth-scripts
 Recommends:     xwayland-satellite
 Requires:       dbus-daemon
 Requires:       libxkbcommon

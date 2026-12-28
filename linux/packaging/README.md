@@ -15,7 +15,8 @@ with the rest of the system's updates (`apt upgrade`, `dnf upgrade`, `pacman -Sy
 ```sh
 # Debian, Ubuntu
 echo "deb [trusted=yes] https://guruswarupa.github.io/PearUI/linux/apt ./" | sudo tee /etc/apt/sources.list.d/pearui.list
-sudo apt update && sudo apt install pearui
+sudo apt update && sudo apt install pearui plymouth greetd
+sudo pearui-boot-setup   # lock screen at start-up and boot animation
 
 # Fedora
 sudo tee /etc/yum.repos.d/pearui.repo <<'REPO'
@@ -25,7 +26,8 @@ baseurl=https://guruswarupa.github.io/PearUI/linux/rpm
 enabled=1
 gpgcheck=0
 REPO
-sudo dnf install pearui
+sudo dnf install pearui plymouth greetd
+sudo pearui-boot-setup   # lock screen at start-up and boot animation
 
 # Arch
 sudo tee -a /etc/pacman.conf <<'REPO'
@@ -33,7 +35,8 @@ sudo tee -a /etc/pacman.conf <<'REPO'
 SigLevel = Optional TrustAll
 Server = https://guruswarupa.github.io/PearUI/linux/arch
 REPO
-sudo pacman -Syu pearui
+sudo pacman -Syu pearui plymouth greetd
+sudo pearui-boot-setup   # lock screen at start-up and boot animation
 ```
 
 The packages are also attached to each GitHub release, next to the Windows installer.

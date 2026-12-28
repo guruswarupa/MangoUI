@@ -17,6 +17,10 @@ done
 if [ "$off" = 1 ]; then
     systemctl disable greetd 2>/dev/null || true
     command -v plymouth-set-default-theme >/dev/null 2>&1 && plymouth-set-default-theme --reset || true
+    # the picture built into unified kernel images goes back; rebuild (mkinitcpio -P) to see it
+    for preset in /etc/mkinitcpio.d/*.preset; do
+        [ -f "$preset.pearui-backup" ] && mv "$preset.pearui-backup" "$preset"
+    done
     rm -f /etc/systemd/system/plymouth-quit.service.d/pearui.conf /etc/systemd/system/greetd.service.d/pearui.conf
     echo "PearUI's login screen is off. Re-enable your usual display manager with: systemctl enable --now <name>"
     exit 0
@@ -94,6 +98,13 @@ if [ -f /etc/mkinitcpio.conf ]; then
         grep -Eq "^MODULES=\(([^)]* )?$drv( [^)]*)?\)" /etc/mkinitcpio.conf || sed -i -E "s/^MODULES=\(([^)]*)\)/MODULES=(\1 $drv)/" /etc/mkinitcpio.conf
     done
 fi
+# A unified kernel image has a picture of its own, shown from the boot loader until something draws over it
+# (Arch's logo by default): make it the pear.
+for preset in /etc/mkinitcpio.d/*.preset; do
+    [ -f "$preset" ] && grep -Eq '^[a-z]+_options=.*--splash' "$preset" || continue
+    [ -f "$preset.pearui-backup" ] || cp "$preset" "$preset.pearui-backup"
+    sed -i -E '/^[a-z]+_options=/ s#--splash[ =][^ "]+#--splash /usr/share/plymouth/themes/pearui/splash.bmp#' "$preset"
+done
 # keep the screen free of text from the first frame to the desktop
 if [ -f /etc/default/grub ]; then
     for param in quiet splash loglevel=3 vt.global_cursor_default=0 rd.udev.log_level=3 systemd.show_status=false; do
@@ -108,8 +119,22 @@ if [ -f /etc/default/grub ]; then
     if command -v update-grub >/dev/null 2>&1; then update-grub
     elif command -v grub-mkconfig >/dev/null 2>&1; then grub-mkconfig -o /boot/grub/grub.cfg
     elif command -v grub2-mkconfig >/dev/null 2>&1; then grub2-mkconfig -o /boot/grub2/grub.cfg; fi
-elif [ ! -f /etc/default/grub ]; then
-    echo "Add 'quiet splash' to your kernel command line (systemd-boot / other loaders) for the boot animation to show."
+else
+    # systemd-boot: the kernel command line is in /etc/kernel/cmdline (unified kernel images, rebuilt below) or in the
+    # loader's entries.
+    params="quiet splash loglevel=3 vt.global_cursor_default=0 rd.udev.log_level=3 systemd.show_status=false"
+    found=0
+    for file in /etc/kernel/cmdline /boot/loader/entries/*.conf /efi/loader/entries/*.conf /boot/efi/loader/entries/*.conf; do
+        [ -f "$file" ] || continue
+        found=1
+        [ -f "$file.pearui-backup" ] || cp "$file" "$file.pearui-backup"
+        # the whole line in cmdline, the "options" line in a loader entry
+        case "$file" in *.conf) line='/^options[[:space:]]/' ;; *) line='1' ;; esac
+        for param in $params; do
+            grep -Eq "(^|[[:space:]])$param([[:space:]]|$)" "$file" || sed -i -E "$line s/[[:space:]]*$/ $param/" "$file"
+        done
+    done
+    [ "$found" = 1 ] || echo "Add 'quiet splash' to your kernel command line for the boot animation to show."
 fi
 if command -v update-initramfs >/dev/null 2>&1; then update-initramfs -u
 elif command -v dracut >/dev/null 2>&1; then dracut -f

@@ -5,6 +5,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 ## [Unreleased]
 
 ### Added
+- **Linux: the package brings the login screen and boot animation**, the install instructions turn them on, and `pearui-boot-setup` now handles `systemd-boot`.
 - **Linux: X11 programs such as Steam now run.** Their windows are ordinary PearUI windows, with title bars and Dock icons. Needs `xwayland-satellite`, which the Arch and Fedora packages now bring in.
 - **Linux: programs can share graphics buffers with the compositor** (`linux-dmabuf`), so games and video can use the graphics chip.
 
@@ -12,6 +13,8 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 - **Linux: a more Mac-like Dock.** Frosted glass, the same magnification as the Windows Dock, name bubbles with a pointer, one running dot per app, and a divider before apps that are open but not pinned.
 
 ### Fixed
+- **Linux: the boot animation never appeared.** Its pictures were damaged in the repository by a line-ending rule.
+- **Linux: the start-up screen showed Arch's logo** on machines that boot a unified kernel image. It is now the PearUI pear, from the boot loader on.
 - **Linux: All Apps, Settings and the Wi-Fi panel were slow to open.** A large wallpaper is shrunk once instead of on every open, the panels no longer wait for a Wi-Fi scan, the graphics hardware is listed once per login, and PearUI uses GTK's OpenGL renderer.
 - **Linux: some open windows had no Dock icon**, so a minimized one could not be brought back.
 - **Linux: closed PearUI programs stayed behind as `<defunct>` processes.**

@@ -106,12 +106,13 @@ To remove it, uninstall from *Settings → Apps*. The taskbar, Terminal settings
 
 ### Linux
 
-PearUI installs as one package, `pearui`, for Debian/Ubuntu, Fedora and Arch. It depends on everything the desktop uses (GTK, the compositor's helper `cage`, audio, Wi‑Fi and Bluetooth, fonts, icon themes…), so installing it is all it takes. Updates arrive with the rest of your system's updates.
+PearUI installs as one package, `pearui`, for Debian/Ubuntu, Fedora and Arch. It depends on everything the desktop uses (GTK, the compositors it runs on (`sway`, with `cage` as a fallback), the login screen and boot animation, audio, Wi‑Fi and Bluetooth, fonts, icon themes…), so installing it is all it takes. Updates arrive with the rest of your system's updates.
 
 ```sh
 # Debian, Ubuntu
 echo "deb [trusted=yes] https://guruswarupa.github.io/PearUI/linux/apt ./" | sudo tee /etc/apt/sources.list.d/pearui.list
-sudo apt update && sudo apt install pearui
+sudo apt update && sudo apt install pearui plymouth greetd
+sudo pearui-boot-setup   # lock screen at start-up and boot animation
 
 # Fedora
 sudo tee /etc/yum.repos.d/pearui.repo <<'REPO'
@@ -121,7 +122,8 @@ baseurl=https://guruswarupa.github.io/PearUI/linux/rpm
 enabled=1
 gpgcheck=0
 REPO
-sudo dnf install pearui
+sudo dnf install pearui plymouth greetd
+sudo pearui-boot-setup   # lock screen at start-up and boot animation
 
 # Arch
 sudo tee -a /etc/pacman.conf <<'REPO'
@@ -129,10 +131,13 @@ sudo tee -a /etc/pacman.conf <<'REPO'
 SigLevel = Optional TrustAll
 Server = https://guruswarupa.github.io/PearUI/linux/arch
 REPO
-sudo pacman -Syu pearui
+sudo pacman -Syu pearui plymouth greetd
+sudo pearui-boot-setup   # lock screen at start-up and boot animation
 ```
 
-Then choose **PearUI** at the login screen (or run `pearui-session` from a text console). Each [release](https://github.com/guruswarupa/PearUI/releases) carries the Linux packages next to the Windows installer: one tag builds both. They are not signed yet, which is why the commands skip signature checks. More in [`linux/packaging`](linux/packaging/README.md).
+The last line turns on the boot animation and PearUI's lock screen at start-up, which takes effect from the next boot. It replaces your current login screen and edits the boot loader settings; `sudo pearui-boot-setup --off` goes back to your old login screen.
+
+Then reboot (without that last line, choose **PearUI** at the login screen, or run `pearui-session` from a text console). Each [release](https://github.com/guruswarupa/PearUI/releases) carries the Linux packages next to the Windows installer: one tag builds both. They are not signed yet, which is why the commands skip signature checks. More in [`linux/packaging`](linux/packaging/README.md).
 
 ---
 

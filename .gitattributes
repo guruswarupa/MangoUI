@@ -3,3 +3,7 @@
 
 # Packaging scripts and the boot theme run on Linux: always LF.
 linux/packaging/** text eol=lf
+
+# ...but never in pictures: the rule above once broke the boot animation by rewriting its PNGs.
+linux/packaging/**/*.png binary
+linux/packaging/**/*.bmp binary
