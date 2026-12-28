@@ -14,7 +14,9 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 - **Linux: a more Mac-like Dock.** Frosted glass, the same magnification as the Windows Dock, name bubbles with a pointer, one running dot per app, and a divider before apps that are open but not pinned.
 
 ### Fixed
+- **Linux: About This PC shows each memory module** (size, type, speed, maker and slot), as on Windows, not only the total.
 - **Linux: the version shows the same number as Windows** (the newest release) instead of 0.1.0, so "Check for Updates" no longer reports an update that is not there.
+- **Linux: Welcome, Software Update, About This PC and Settings are translucent,** as on Windows. About This PC shows your wallpaper in a circle again instead of a large block that pushed the text off the window.
 - **Linux: the menu bar's battery percentage never changed,** and its clock kept the old time zone after a change until you logged in again.
 - **Linux: the boot animation never appeared.** Its pictures were damaged in the repository by a line-ending rule.
 - **Linux: the start-up screen showed Arch's logo** on machines that boot a unified kernel image. It is now the PearUI pear, from the boot loader on.

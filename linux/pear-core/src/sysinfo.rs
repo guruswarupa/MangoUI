@@ -86,6 +86,88 @@ pub fn memory(meminfo: &str) -> Option<Usage> {
     Some(Usage { used: (total - avail) / gib, total: total / gib, note: String::new() })
 }
 
+/// One memory module, as the computer's firmware describes it.
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct Module {
+    pub slot: String,
+    pub form: String,
+    pub kind: String,
+    pub maker: String,
+    pub part: String,
+    pub bytes: u64,
+    /// MT/s: what the module is made for, and what it runs at.
+    pub speed: u32,
+    pub running: u32,
+}
+
+/// The memory slots and what is in them.
+#[derive(Debug, Default, PartialEq)]
+pub struct MemorySlots {
+    pub modules: Vec<Module>,
+    pub slots: usize,
+    pub max_bytes: u64,
+}
+
+/// Reads `udevadm info -q property -p /sys/devices/virtual/dmi/id`, which lists the slots without needing root.
+pub fn memory_slots(properties: &str) -> MemorySlots {
+    let values: std::collections::HashMap<&str, &str> = properties.lines().filter_map(|l| l.split_once('=')).collect();
+    let number = |key: &str| values.get(key).and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0);
+    let slots = number("MEMORY_ARRAY_NUM_DEVICES") as usize;
+    let mut modules = Vec::new();
+    for i in 0..slots.max(1).min(64) {
+        let text = |field: &str| {
+            let value = values.get(format!("MEMORY_DEVICE_{i}_{field}").as_str()).map(|v| v.trim()).unwrap_or("");
+            if matches!(value, "Unknown" | "Not Specified" | "<OUT OF SPEC>") { "" } else { value }.to_string()
+        };
+        let bytes = number(&format!("MEMORY_DEVICE_{i}_SIZE"));
+        if bytes == 0 {
+            continue; // an empty slot
+        }
+        modules.push(Module {
+            slot: text("LOCATOR"),
+            form: text("FORM_FACTOR"),
+            kind: text("TYPE"),
+            maker: memory_maker(&text("MANUFACTURER")),
+            part: text("PART_NUMBER"),
+            bytes,
+            speed: text("SPEED_MTS").parse().unwrap_or(0),
+            running: text("CONFIGURED_SPEED_MTS").parse().unwrap_or(0),
+        });
+    }
+    MemorySlots { slots: slots.max(modules.len()), max_bytes: number("MEMORY_ARRAY_MAX_CAPACITY"), modules }
+}
+
+/// Makers are often given as a JEDEC number (80CE is Samsung) instead of a name.
+fn memory_maker(value: &str) -> String {
+    if value.len() < 4 || !value.chars().all(|c| c.is_ascii_hexdigit()) {
+        return value.to_string();
+    }
+    let name = |code: &str| match code.to_ascii_uppercase().as_str() {
+        "80CE" => Some("Samsung"),
+        "802C" => Some("Micron"),
+        "80AD" => Some("SK hynix"),
+        "859B" => Some("Crucial"),
+        "04CD" => Some("G.Skill"),
+        "029E" => Some("Corsair"),
+        "0198" => Some("Kingston"),
+        "02CB" => Some("ADATA"),
+        "04EF" => Some("Team Group"),
+        "014F" => Some("Transcend"),
+        _ => None,
+    };
+    name(&value[..4]).or_else(|| name(&value[value.len() - 4..])).map(String::from).unwrap_or_default()
+}
+
+/// "2 x 16 GB" for like modules, "16 + 8 GB" for unlike ones.
+pub fn module_sizes(modules: &[Module]) -> String {
+    let gb = |bytes: u64| (bytes >> 30).to_string();
+    match modules {
+        [] => String::new(),
+        [first, rest @ ..] if rest.iter().all(|m| m.bytes == first.bytes) => format!("{} \u{d7} {} GB", modules.len(), gb(first.bytes)),
+        _ => format!("{} GB", modules.iter().map(|m| gb(m.bytes)).collect::<Vec<_>>().join(" + ")),
+    }
+}
+
 /// "3 hours, 15 mins" from seconds.
 pub fn uptime_text(secs: u64) -> String {
     let (d, h, m) = (secs / 86_400, secs % 86_400 / 3600, secs % 3600 / 60);
@@ -584,6 +666,15 @@ mod tests {
         let info = "processor\t: 0\nmodel name\t: 11th Gen   Intel(R) Core(TM) i5-1135G7 @ 2.40GHz\nprocessor\t: 1\nmodel name\t: same\n";
         assert_eq!(cpu(info), ("11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz".to_string(), 2));
         assert_eq!(cpu("").0, "Unknown CPU");
+    }
+
+    #[test]
+    fn memory_slots_and_their_modules() {
+        let found = memory_slots("MEMORY_ARRAY_NUM_DEVICES=2\nMEMORY_ARRAY_MAX_CAPACITY=34359738368\nMEMORY_DEVICE_0_SIZE=17179869184\nMEMORY_DEVICE_0_TYPE=DDR4\nMEMORY_DEVICE_0_MANUFACTURER=80CE000080CE\nMEMORY_DEVICE_1_SIZE=17179869184\n");
+        assert_eq!((found.slots, found.modules.len()), (2, 2));
+        assert_eq!(found.modules[0].maker, "Samsung");
+        assert_eq!(module_sizes(&found.modules), "2 \u{d7} 16 GB");
+        assert_eq!(memory_slots(""), MemorySlots::default());
     }
 
     #[test]

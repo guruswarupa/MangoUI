@@ -55,7 +55,7 @@ pub fn show(app: &gtk::Application) {
     body.append(&title);
     body.append(&detail);
     body.append(&buttons);
-    window.set_child(Some(&body));
+    crate::set_on_glass(&window, &body);
     window.present();
 
     glib::spawn_future_local(async move {

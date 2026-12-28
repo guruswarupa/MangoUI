@@ -59,6 +59,15 @@ row.proc-head { font-size: 11px; font-weight: 600; opacity: 0.55; }
 ";
 
 /// A normal window (title bar and lights come from the compositor) in the theme's colours.
+/// Puts `content` in the window on frosted glass, as these windows are in the Windows build.
+pub fn set_on_glass(window: &gtk::ApplicationWindow, content: &impl IsA<gtk::Widget>) {
+    let glass = gtk::Overlay::new();
+    glass.set_child(Some(&pear_ui::frost_window(0.0)));
+    glass.add_overlay(content);
+    glass.set_measure_overlay(content, true);
+    window.set_child(Some(&glass));
+}
+
 pub fn window(app: &gtk::Application, title: &str, width: i32, height: i32) -> gtk::ApplicationWindow {
     let window = gtk::ApplicationWindow::new(app);
     window.add_css_class("pear-system");

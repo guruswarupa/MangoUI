@@ -939,9 +939,10 @@ pub fn frost_area(radius: f64) -> gtk::DrawingArea {
     frost_with(radius, 0.60, 0.64, 0.5)
 }
 
-/// For ordinary windows (System Settings, About This PC): the same glass, but denser so text reads easily.
+/// For ordinary windows (System Settings, About This PC, the welcome tour): the same glass, a little denser in the light
+/// theme so that dark text reads easily.
 pub fn frost_window(radius: f64) -> gtk::DrawingArea {
-    frost_with(radius, 0.86, 0.88, 0.5)
+    frost_with(radius, 0.50, 0.62, 0.5)
 }
 
 /// For All Apps: the whole screen as blurred wallpaper, opaque enough to hide the menu bar behind it.

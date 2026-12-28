@@ -72,6 +72,7 @@ struct Info {
     threads: usize,
     cpu_name: String,
     mem_total_kb: u64,
+    ram: pear_core::sysinfo::MemorySlots,
     mem_available_kb: u64,
     swap_kb: u64,
     disks: Vec<[String; 4]>, // name, size, model, type
@@ -133,6 +134,7 @@ fn gather() -> Info {
         threads,
         cpu_name,
         mem_total_kb: kb("MemTotal:"),
+        ram: pear_core::sysinfo::memory_slots(&run("udevadm", &["info", "-q", "property", "-p", "/sys/devices/virtual/dmi/id"])),
         mem_available_kb: kb("MemAvailable:"),
         swap_kb: kb("SwapTotal:"),
         disks,
@@ -219,31 +221,46 @@ fn rows(items: &[(&str, String)]) -> Vec<gtk::Widget> {
     items.iter().filter_map(|(k, v)| crate::row(k, v)).map(|r| r.upcast()).collect()
 }
 
+/// Your wallpaper in a circle. Drawn, so that it is this size whatever the size of the picture.
+fn wallpaper_circle(path: Option<std::path::PathBuf>, size: i32) -> gtk::DrawingArea {
+    let picture = path.and_then(|p| pear_ui::small_picture(&p, 512));
+    let area = gtk::DrawingArea::new();
+    area.set_content_width(size);
+    area.set_content_height(size);
+    area.set_halign(gtk::Align::Start);
+    area.set_valign(gtk::Align::Center);
+    area.set_draw_func(move |_, cr, w, h| {
+        let (w, h) = (w as f64, h as f64);
+        cr.arc(w / 2.0, h / 2.0, w.min(h) / 2.0, 0.0, std::f64::consts::TAU);
+        cr.clip();
+        match &picture {
+            Some(picture) => {
+                let (pw, ph) = (picture.width() as f64, picture.height() as f64);
+                let scale = (w / pw).max(h / ph);
+                cr.translate((w - pw * scale) / 2.0, (h - ph * scale) / 2.0);
+                cr.scale(scale, scale);
+                cr.set_source_pixbuf(picture, 0.0, 0.0);
+                let _ = cr.paint();
+            }
+            // No picture: the built-in wallpaper's colours.
+            None => {
+                let g = gtk::cairo::LinearGradient::new(0.0, 0.0, 0.0, h);
+                for (at, r, gr, b) in [(0.0, 0x1b, 0x2a, 0x4e), (0.32, 0x2f, 0x4f, 0x86), (0.62, 0x8a, 0x5a, 0x8c), (0.85, 0xe0, 0x87, 0x5f), (1.0, 0xf4, 0xc2, 0x7a)] {
+                    g.add_color_stop_rgb(at, r as f64 / 255.0, gr as f64 / 255.0, b as f64 / 255.0);
+                }
+                let _ = cr.set_source(&g);
+                let _ = cr.paint();
+            }
+        }
+    });
+    area
+}
+
 fn overview(info: &Info, window: &gtk::ApplicationWindow) -> gtk::Widget {
     let r = &info.report;
     let config = pear_core::Config::load();
 
-    // Your wallpaper in a circle.
-    let circle = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    circle.set_size_request(180, 180);
-    circle.set_overflow(gtk::Overflow::Hidden);
-    circle.set_valign(gtk::Align::Center);
-    circle.set_halign(gtk::Align::Start);
-    let provider = gtk::CssProvider::new();
-    provider.load_from_string(
-        ".sys-circle-art { border-radius: 90px; background-image: linear-gradient(165deg, #1b2a4e 0%, #2f4f86 32%, #8a5a8c 62%, #e0875f 85%, #f4c27a 100%); }",
-    );
-    if let Some(display) = gdk::Display::default() {
-        gtk::style_context_add_provider_for_display(&display, &provider, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
-    }
-    circle.add_css_class("sys-circle-art");
-    if let Some(path) = config.wallpaper.filter(|p| p.is_file()) {
-        let picture = gtk::Picture::new();
-        picture.set_paintable(pear_ui::small_picture(&path, 512).map(|p| gdk::Texture::for_pixbuf(&p)).as_ref());
-        picture.set_content_fit(gtk::ContentFit::Cover);
-        picture.set_size_request(180, 180);
-        circle.append(&picture);
-    }
+    let circle = wallpaper_circle(config.wallpaper.filter(|p| p.is_file()), 180);
 
     let os = r.os.rsplit_once(' ').map(|(name, _arch)| name).unwrap_or(&r.os).to_string();
     let name = gtk::Label::new(Some(&os));
@@ -282,7 +299,7 @@ fn overview(info: &Info, window: &gtk::ApplicationWindow) -> gtk::Widget {
     };
     fact("Model", r.model.clone().unwrap_or_default(), None);
     fact("Processor", format!("{}  \u{b7}  {} cores, {} threads", pear_core::sysinfo::clean_cpu(&info.cpu_name), info.cores, info.threads), Some(hwicons::cpu(22)));
-    fact("Memory", gib(info.mem_total_kb), Some(hwicons::ram(22)));
+    fact("Memory", memory_text(info), Some(hwicons::ram(22)));
     fact("Startup Disk", r.disk.as_ref().map(|d| format!("/  \u{b7}  {:.0} GB, {:.0} GB used", d.total, d.used)).unwrap_or_default(), Some(drive_icon(info.disks.first().map(|d| d[3].as_str()).unwrap_or("SSD"), 22)));
     fact("Graphics", r.gpu.clone().unwrap_or_default(), Some(hwicons::gpu(22)));
     fact("Wi-Fi", info.wifi.clone(), Some(hwicons::wifi(22, !info.wifi.is_empty())));
@@ -331,7 +348,7 @@ fn details_text(info: &Info) -> String {
     for (k, v) in [
         ("Model", r.model.clone().unwrap_or_default()),
         ("Processor", format!("{} ({} cores, {} threads)", pear_core::sysinfo::clean_cpu(&info.cpu_name), info.cores, info.threads)),
-        ("Memory", gib(info.mem_total_kb)),
+        ("Memory", memory_text(info)),
         ("Graphics", r.gpu.clone().unwrap_or_default()),
     ] {
         if !v.is_empty() {
@@ -348,15 +365,104 @@ fn processor(info: &Info) -> gtk::Widget {
     page(vec![crate::heading("Processor").upcast(), crate::card(&list).upcast()]).upcast()
 }
 
+/// A module's size, as the Windows build writes sizes.
+fn size_gb(bytes: u64) -> String {
+    format!("{} GB", bytes >> 30)
+}
+
+/// "32 GB DDR4" as installed; without a list of modules, what Linux can use.
+fn installed_text(info: &Info) -> String {
+    let installed: u64 = info.ram.modules.iter().map(|m| m.bytes).sum();
+    if installed == 0 {
+        return gib(info.mem_total_kb);
+    }
+    let kind = info.ram.modules.iter().map(|m| m.kind.as_str()).find(|k| !k.is_empty()).unwrap_or("");
+    format!("{} {kind}", size_gb(installed)).trim().to_string()
+}
+
+/// The line on the first page: "32 GB DDR4  \u{b7}  2 \u{d7} 16 GB".
+fn memory_text(info: &Info) -> String {
+    let sizes = pear_core::sysinfo::module_sizes(&info.ram.modules);
+    if info.ram.modules.len() < 2 { installed_text(info) } else { format!("{}  \u{b7}  {sizes}", installed_text(info)) }
+}
+
+/// The card of one slot: its module, or that it is empty.
+fn slot_card(module: Option<&pear_core::sysinfo::Module>, number: usize) -> gtk::Widget {
+    let body = gtk::Box::new(gtk::Orientation::Vertical, 3);
+    body.set_margin_top(12);
+    body.set_margin_bottom(12);
+    body.set_margin_start(12);
+    body.set_margin_end(12);
+    let icon = hwicons::ram(96);
+    icon.set_halign(gtk::Align::Center);
+    body.append(&icon);
+    let line = |text: String, class: Option<&str>| {
+        if text.is_empty() {
+            return;
+        }
+        let label = gtk::Label::new(Some(&text));
+        label.set_wrap(true);
+        label.set_justify(gtk::Justification::Center);
+        if let Some(class) = class {
+            label.add_css_class(class);
+        }
+        body.append(&label);
+    };
+    let join = |parts: &[&str]| parts.iter().filter(|p| !p.is_empty()).copied().collect::<Vec<_>>().join(" \u{b7} ");
+    match module {
+        Some(m) => {
+            let speed = if m.speed > 0 { format!("-{}", m.speed) } else { String::new() };
+            line(format!("{} {}{speed}", size_gb(m.bytes), m.kind), Some("heading"));
+            let slot = if m.slot.is_empty() { format!("Slot {number}") } else { m.slot.clone() };
+            line(join(&[&slot, &m.form]), Some("sys-sub"));
+            line(join(&[&m.maker, &m.part]), None);
+            line(match (m.speed, m.running) {
+                (0, _) => String::new(),
+                (made, run) if run > 0 && run != made => format!("{made} MT/s, running at {run} MT/s"),
+                (made, _) => format!("{made} MT/s"),
+            }, None);
+        }
+        None => {
+            icon.set_opacity(0.3);
+            line("Empty slot".into(), Some("heading"));
+            line(format!("Slot {number}"), Some("sys-sub"));
+        }
+    }
+    let card = crate::card(&[body.upcast::<gtk::Widget>()]);
+    card.set_hexpand(true);
+    card.upcast()
+}
+
 fn memory(info: &Info) -> gtk::Widget {
     let used = info.mem_total_kb.saturating_sub(info.mem_available_kb);
     let frac = if info.mem_total_kb == 0 { 0.0 } else { used as f64 / info.mem_total_kb as f64 };
+    let ram = &info.ram;
+    let mut summary = Vec::new();
+    if let Some(speed) = ram.modules.iter().map(|m| if m.running > 0 { m.running } else { m.speed }).find(|s| *s > 0) {
+        summary.push(format!("{speed} MT/s"));
+    }
+    if !ram.modules.is_empty() {
+        summary.push(format!("{} of {} slots in use", ram.modules.len(), ram.slots));
+    }
+    if ram.max_bytes > 0 {
+        summary.push(format!("up to {} supported", size_gb(ram.max_bytes)));
+    }
     let mut list: Vec<gtk::Widget> = vec![
-        header(hwicons::ram(56), &gib(info.mem_total_kb), &format!("{} in use", gib(used))),
-        meter(frac, &format!("{} used", gib(used)), &format!("{} total", gib(info.mem_total_kb))).upcast(),
+        header(hwicons::ram(56), &installed_text(info), &summary.join(" \u{b7} ")),
+        meter(frac, &format!("{} used", gib(used)), &format!("{} usable", gib(info.mem_total_kb))).upcast(),
     ];
-    list.extend(rows(&[("Installed", gib(info.mem_total_kb)), ("Available", gib(info.mem_available_kb)), ("Swap", if info.swap_kb > 0 { gib(info.swap_kb) } else { "None".into() })]));
-    page(vec![crate::heading("Memory").upcast(), crate::card(&list).upcast()]).upcast()
+    list.extend(rows(&[("Available", gib(info.mem_available_kb)), ("Swap", if info.swap_kb > 0 { gib(info.swap_kb) } else { "None".into() })]));
+    let mut widgets: Vec<gtk::Widget> = vec![crate::heading("Memory").upcast(), crate::card(&list).upcast()];
+    if !ram.modules.is_empty() {
+        let slots = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        slots.set_homogeneous(true);
+        for i in 0..ram.slots {
+            slots.append(&slot_card(ram.modules.get(i), i + 1));
+        }
+        widgets.push(crate::heading("Memory slots").upcast());
+        widgets.push(slots.upcast());
+    }
+    page(widgets).upcast()
 }
 
 fn graphics(info: &Info) -> gtk::Widget {
@@ -443,12 +549,7 @@ pub fn show(app: &gtk::Application) {
     let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
     root.append(&tabs);
     root.append(&stack);
-    // Frosted glass behind everything, as in the Windows build.
-    let glass = gtk::Overlay::new();
-    glass.set_child(Some(&pear_ui::frost_window(0.0)));
-    glass.add_overlay(&root);
-    glass.set_measure_overlay(&root, true);
-    window.set_child(Some(&glass));
+    crate::set_on_glass(&window, &root);
 
     // Escape closes; Left and Right move between the tabs.
     let names: std::rc::Rc<std::cell::RefCell<Vec<String>>> = Default::default();

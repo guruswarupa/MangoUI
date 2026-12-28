@@ -522,7 +522,7 @@ pub fn show(app: &gtk::Application) {
     let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
     root.append(&stack);
     root.append(&footer);
-    window.set_child(Some(&root));
+    crate::set_on_glass(&window, &root);
 
     let provider = gtk::CssProvider::new();
     provider.load_from_string(".tour-dot { background: alpha(@pear_text, 0.25); border-radius: 4px; } .tour-dot.on { background: alpha(@pear_text, 0.9); } .keycap { background: alpha(@pear_text, 0.08); border: 1px solid alpha(@pear_text, 0.18); border-radius: 7px; padding: 4px 10px 5px 10px; min-width: 18px; font-weight: 600; } .tour-hint-head { font-weight: 600; }");
