@@ -136,6 +136,11 @@ impl WindowElement {
         }
     }
 
+    pub fn is_fullscreen(&self) -> bool {
+        use smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::State;
+        self.0.toplevel().is_some_and(|t| t.with_pending_state(|s| s.states.contains(State::Fullscreen)))
+    }
+
     /// Copies the window's current title into the title bar. Returns whether it changed.
     pub fn sync_title(&self) -> bool {
         let Some(top) = self.0.toplevel() else { return false };

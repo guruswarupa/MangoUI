@@ -179,11 +179,11 @@ impl XdgShellHandler for PearWm {
         }
     }
 
-    // Full screen (video players, games): the window fills the free area with no title bar, and gives it back on request.
+    // Full screen (video players, games): the window covers the screen, bar and Dock included, and gives it back on request.
     fn fullscreen_request(&mut self, surface: ToplevelSurface, _output: Option<wl_output::WlOutput>) {
         let Some(window) = self.window_for(surface.wl_surface()) else { return };
         let Some(output) = self.space.outputs().next().cloned() else { return };
-        let zone = layer_map_for_output(&output).non_exclusive_zone();
+        let Some(screen) = self.space.output_geometry(&output) else { return };
         if window.restore_point().is_none() {
             let here = self.space.element_location(&window).unwrap_or_default();
             window.set_restore_point(Some((here, window.client_geometry().size)));
@@ -191,10 +191,10 @@ impl XdgShellHandler for PearWm {
         surface.with_pending_state(|s| {
             s.states.set(xdg_toplevel::State::Fullscreen);
             s.decoration_mode = Some(DecorationMode::ClientSide);
-            s.size = Some(zone.size);
+            s.size = Some(screen.size);
         });
         surface.send_pending_configure();
-        self.space.map_element(window.clone(), zone.loc, true);
+        self.space.map_element(window.clone(), screen.loc, true);
         self.space.raise_element(&window, true);
         self.needs_redraw = true;
     }

@@ -285,6 +285,12 @@ impl PearWm {
         window_hit.or_else(|| self.layer_surface_under(pos, &[Layer::Bottom, Layer::Background]))
     }
 
+    /// The window in front, if it is in full screen: it then covers the bar and the Dock. Another window brought forward
+    /// brings them back.
+    pub fn fullscreen_front(&self) -> Option<&WindowElement> {
+        self.space.elements().next_back().filter(|w| w.is_fullscreen())
+    }
+
     /// Hit-test the given layer-shell layers (front to back) on the first output.
     pub fn layer_surface_under(
         &self,
@@ -295,7 +301,12 @@ impl PearWm {
         let out_loc = self.space.output_geometry(output)?.loc.to_f64();
         let local = pos - out_loc;
         let map = layer_map_for_output(output);
+        let covered = self.fullscreen_front().is_some();
         for layer in layers {
+            // Under a full screen window only what is drawn over it (menus, notifications) can be clicked.
+            if covered && *layer != Layer::Overlay {
+                continue;
+            }
             let Some(surface) = map.layer_under(*layer, local) else { continue };
             let geo = map.layer_geometry(surface)?;
             if let Some((wl, p)) = surface.surface_under(local - geo.loc.to_f64(), WindowSurfaceType::ALL) {

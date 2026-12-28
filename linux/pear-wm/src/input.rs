@@ -139,7 +139,7 @@ impl PearWm {
             add(w, *n, false);
         }
         // Efficiency mode also follows a window in full screen (a game, a film): everything else keeps quiet.
-        let fullscreen = self.space.elements().any(|w| w.toplevel().is_some_and(|t| t.with_pending_state(|s| s.states.contains(smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::State::Fullscreen))));
+        let fullscreen = self.space.elements().any(|w| w.is_fullscreen());
         if fullscreen != self.fullscreen_flag {
             self.fullscreen_flag = fullscreen;
             if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") {

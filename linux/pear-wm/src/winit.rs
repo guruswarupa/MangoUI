@@ -188,6 +188,28 @@ pub fn init(event_loop: &mut EventLoop<PearWm>, state: &mut PearWm) -> Result<()
                         drag_icon.extend(els.into_iter().map(OverElement::from));
                     }
                 }
+                // Full screen: the bar and the Dock are drawn over windows, so the window is drawn again over them, with
+                // only menus and notifications above it.
+                if let Some(window) = state.fullscreen_front().filter(|_| !hide_desktop) {
+                    if let (Some(top), Some(at)) = (window.0.toplevel(), state.space.element_location(window)) {
+                        let map = smithay::desktop::layer_map_for_output(&output);
+                        let over = map.layers().rev().filter(|l| l.layer() == smithay::wayland::shell::wlr_layer::Layer::Overlay);
+                        let surfaces = over
+                            .filter_map(|l| map.layer_geometry(l).map(|g| (l.wl_surface().clone(), g.loc)))
+                            .chain([(top.wl_surface().clone(), at - window.0.geometry().loc)]);
+                        for (surface, at) in surfaces {
+                            let els: Vec<WaylandSurfaceRenderElement<GlesRenderer>> = smithay::backend::renderer::element::surface::render_elements_from_surface_tree(
+                                renderer,
+                                &surface,
+                                (at.x, at.y),
+                                1.0,
+                                1.0,
+                                smithay::backend::renderer::element::Kind::Unspecified,
+                            );
+                            drag_icon.extend(els.into_iter().map(OverElement::from));
+                        }
+                    }
+                }
                 let result = smithay::desktop::space::render_output::<_, OverElement, _, _>(
                     &output,
                     renderer,
