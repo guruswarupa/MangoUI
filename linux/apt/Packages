@@ -1,15 +1,14 @@
 Package: pearui
-Version: 1.7.4-1
+Version: 1.7.5-1
 Architecture: amd64
 Maintainer: PearUI <https://github.com/guruswarupa/PearUI>
-Installed-Size: 29528
-Depends: libgtk-4-1 (>= 4.12), libgtk4-layer-shell0, libvte-2.91-gtk4-0, cage, dbus-user-session, libxkbcommon0, libegl1, libgles2, libwayland-client0, librsvg2-common, pciutils, wl-clipboard, playerctl, brightnessctl, grim, slurp, pipewire-pulse, wireplumber, network-manager, bluez, curl, zip, unzip, libarchive-tools, polkitd | policykit-1, xdg-desktop-portal-gtk, udisks2, fonts-inter, fonts-noto-core, fonts-noto-cjk, fonts-noto-color-emoji, papirus-icon-theme, adwaita-icon-theme
-Recommends: greetd, plymouth
-Filename: ./pearui_1.7.4-1_amd64.deb
-Size: 5855548
-MD5sum: a598a6a12f06a1adb192d16b2098a458
-SHA1: 2fc155d00803fbc6b102e47fb245e9290b0c4da1
-SHA256: 795dd171ffbe22be9f6e34e5df01323303de9f6d80860cc3d81cc9c9b90a5f55
+Installed-Size: 32288
+Depends: libgtk-4-1 (>= 4.12), libgtk4-layer-shell0, libvte-2.91-gtk4-0, cage, sway, greetd, plymouth, dbus-user-session, libxkbcommon0, libegl1, libgles2, libwayland-client0, librsvg2-common, pciutils, wl-clipboard, playerctl, brightnessctl, grim, slurp, pipewire-pulse, wireplumber, network-manager, bluez, curl, zip, unzip, libarchive-tools, polkitd | policykit-1, mate-polkit, xdg-desktop-portal-gtk, udisks2, poppler-utils, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav, fonts-inter, fonts-noto-core, fonts-noto-cjk, fonts-noto-color-emoji, papirus-icon-theme, adwaita-icon-theme
+Filename: ./pearui_1.7.5-1_amd64.deb
+Size: 5510692
+MD5sum: 0d357b68dd488c4172fa86eb333fc975
+SHA1: d2e7982b486a19bc29b3d96cd239479e5170e4b1
+SHA256: 62ba35c26ebd263e2a13930aa59e14a86d6beae9defa63bda64b79cd467c1abc
 Section: x11
 Priority: optional
 Homepage: https://github.com/guruswarupa/PearUI
