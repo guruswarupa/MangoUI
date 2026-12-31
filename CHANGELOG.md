@@ -5,6 +5,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 ## [Unreleased]
 
 ### Fixed
+- **Windows: maximized windows could stop short of the bottom edge.** The hidden taskbar kept its strip of the screen when auto-hide did not take.
 - **Linux: the genie goes into the app's Dock icon.** It poured into a point near the top of the screen. It now moves as on macOS: the sides bend into curves and the window slides into the icon, no second title bar on apps that draw their own, and no flash of the window at either end.
 - **Linux: Mission Control opens at once** from a trackpad swipe or shortcut; it now starts with the desktop and waits hidden.
 - **Linux: upgrading an install made as PearUI now renames its package repository to `mango`** and points it at the new address.

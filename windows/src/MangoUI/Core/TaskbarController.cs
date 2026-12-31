@@ -60,6 +60,10 @@ public static class TaskbarController
     private static void Keep(object s, EventArgs e)
     {
         if (!_hidden) return;
+        // Auto-hide can be lost, or never take (Explorer still starting at sign-in). A hidden taskbar without it
+        // keeps its strip of the screen reserved, so maximized windows stop short of the edge.
+        int state = GetState();
+        if ((state & Win32.ABS_AUTOHIDE) == 0) SetState(state | Win32.ABS_AUTOHIDE);
         foreach (var h in TaskbarWindows())
             if (Win32.IsWindowVisible(h)) Win32.ShowWindow(h, Win32.SW_HIDE);
     }
