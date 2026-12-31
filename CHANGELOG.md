@@ -4,6 +4,9 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Fixed
+- **Linux: installs made as PearUI now follow the package repository to its new address** when they upgrade, so later updates arrive by themselves.
+
 ## [1.7.6] - 2026-12-31
 
 ### Linux: if you installed PearUI, do this once
