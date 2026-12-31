@@ -1140,13 +1140,13 @@ fn layout(
 
     // Where each app's icon rests, for the genie (written only when it changes).
     {
-        let from_bottom = WINDOW_H - BOTTOM_MARGIN - PAD - DOT_SPACE - icon() / 2.0;
+        let from_bottom = BOTTOM_MARGIN + PAD + DOT_SPACE + icon() / 2.0;
         let mut text = String::new();
         for (i, it) in items.iter().enumerate() {
             if it.keys.is_empty() {
                 continue;
             }
-            text.push_str(&format!("{}\t{:.0}\t{:.0}\n", it.keys.join(","), centers[i], from_bottom));
+            text.push_str(&format!("{}\t{:.0}\t{:.0}\t{:.0}\n", it.keys.join(","), centers[i], from_bottom, icon()));
         }
         if LAST_POS.with(|p| p.borrow().as_str() != text.as_str()) {
             if let Some(dir) = windows_file().and_then(|p| p.parent().map(|d| d.to_path_buf())) {

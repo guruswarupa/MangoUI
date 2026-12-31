@@ -9,10 +9,12 @@ use smithay::utils::{IsAlive, Logical, Point, SERIAL_COUNTER};
 
 use crate::{deco::TITLE_H, element::WindowElement, state::MangoWm};
 
-pub const MINIMIZE_MS: u64 = 380;
-pub const RESTORE_MS: u64 = 340;
+pub const MINIMIZE_MS: u64 = 520;
+pub const RESTORE_MS: u64 = 460;
 /// How long the overlay gets to draw its first frame before the real window goes away.
 const LEAD_MS: u64 = 70;
+/// How long after the funnel has opened the window comes back under it (the overlay holds the picture meanwhile).
+const SETTLE_MS: u64 = 40;
 
 pub enum Pending {
     /// Finish a minimize: take the window off the screen.
@@ -41,18 +43,20 @@ impl MangoWm {
         window.thumbnail(self.backend.as_mut()?.renderer(), max_w, max_h)
     }
 
-    /// Writes the picture of the window (title bar included) and the request for the animation.
+    /// Writes the picture of the window (with its title bar, if we draw one) and the request for the animation.
     fn genie_request(&mut self, window: &WindowElement, at: Point<i32, Logical>, mode: &str) -> bool {
         let Some(dir) = run_dir() else { return false };
         if std::env::var_os("MANGO_NO_GENIE").is_some() || !self.window_animations {
             return false;
         }
         let Some((cw, ch, rgb)) = self.window_picture(window, 8000, 8000) else { return false };
-        let (w, h) = (cw, ch + TITLE_H as usize);
+        // A program that draws its own title bar has it in the picture already.
+        let bar_h = if window.is_ssd() { TITLE_H as usize } else { 0 };
+        let (w, h) = (cw, ch + bar_h);
         let dark = crate::state::dark_theme();
         let bar = if dark { [0x2A, 0x2A, 0x2E] } else { [0xE9, 0xE9, 0xEB] };
         let mut out = vec![0u8; w * h * 3];
-        for y in 0..TITLE_H as usize {
+        for y in 0..bar_h {
             for x in 0..w {
                 out[(y * w + x) * 3..(y * w + x) * 3 + 3].copy_from_slice(&bar);
             }
@@ -60,7 +64,7 @@ impl MangoWm {
         // The three traffic lights.
         for (cx, color) in [(14.0, [0xFF, 0x5F, 0x57]), (34.0, [0xFE, 0xBC, 0x2E]), (54.0, [0x28, 0xC8, 0x40])] {
             let cy = TITLE_H as f64 / 2.0;
-            for y in 0..TITLE_H as usize {
+            for y in 0..bar_h {
                 for x in (cx as usize - 7)..(cx as usize + 7).min(w) {
                     let (dx, dy) = (x as f64 + 0.5 - cx, y as f64 + 0.5 - cy);
                     if dx * dx + dy * dy <= 36.0 {
@@ -69,7 +73,7 @@ impl MangoWm {
                 }
             }
         }
-        out[w * TITLE_H as usize * 3..].copy_from_slice(&rgb);
+        out[w * bar_h * 3..].copy_from_slice(&rgb);
         let mut file = format!("P6\n{w} {h}\n255\n").into_bytes();
         file.extend_from_slice(&out);
         let _ = std::fs::create_dir_all(&dir);
@@ -100,7 +104,7 @@ impl MangoWm {
         if !self.genie_request(window, at, "restore") {
             return false;
         }
-        self.pending.push((Instant::now() + Duration::from_millis(RESTORE_MS), Pending::Show(window.clone(), at)));
+        self.pending.push((Instant::now() + Duration::from_millis(RESTORE_MS + SETTLE_MS), Pending::Show(window.clone(), at)));
         true
     }
 
