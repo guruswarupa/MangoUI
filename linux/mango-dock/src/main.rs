@@ -1253,12 +1253,13 @@ fn layout(
             }
             let it = &items[i];
             let sig = format!("{}|{}", it.name, it.wins.iter().map(|w| format!("{}:{}:{}:{};", w.id, w.minimized as u8, w.focused as u8, w.title)).collect::<String>());
+            // Shown before it is rebuilt and measured: a hidden widget measures as zero, and one rebuilt while hidden
+            // can keep the width of the cards it held before.
+            card.set_visible(true);
             if LAST_FILL.with(|f| f.borrow().as_deref() != Some(sig.as_str())) {
                 fill_card(card, &it.name, &it.wins);
                 LAST_FILL.with(|f| *f.borrow_mut() = Some(sig));
             }
-            // A hidden widget measures as zero, so it has to be shown before it can be placed.
-            card.set_visible(true);
             // Fresh snapshots about once a second while the card is open.
             if LAST_REQ.with(|r| r.get()).is_none_or(|t| t.elapsed() > Duration::from_millis(1100)) {
                 request_thumbs(&it.wins.iter().take(4).map(|w| w.id).collect::<Vec<_>>());
