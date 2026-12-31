@@ -44,15 +44,19 @@ system() {
     done
 
     rebuild=0
+    # The boot animation's theme. Asking plymouth-set-default-theme is no use: with the old theme's files gone it names
+    # another one.
+    boot="$r/etc/plymouth/plymouthd.conf"
+    if [ -f "$boot" ] && grep -q '^Theme=pearui$' "$boot"; then
+        sed -i 's/^Theme=pearui$/Theme=mango/' "$boot"
+        rebuild=1
+    fi
     for preset in "$r"/etc/mkinitcpio.d/*.preset; do
         if [ -f "$preset" ] && grep -q 'plymouth/themes/pearui/' "$preset"; then
             sed -i 's#plymouth/themes/pearui/#plymouth/themes/mango/#g' "$preset"
             rebuild=1
         fi
     done
-    if command -v plymouth-set-default-theme >/dev/null 2>&1 && [ "$(plymouth-set-default-theme 2>/dev/null)" = pearui ]; then
-        plymouth-set-default-theme mango && rebuild=1
-    fi
     if [ "$rebuild" = 1 ] && [ -z "$r" ]; then
         if command -v update-initramfs >/dev/null 2>&1; then update-initramfs -u
         elif command -v dracut >/dev/null 2>&1; then dracut -f

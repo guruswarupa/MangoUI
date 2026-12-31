@@ -365,48 +365,58 @@ fn inside(poly: &[Pt], p: Pt) -> bool {
     hit
 }
 
-/// The mango of the Mango OS mark (16 x 16 box): body with a bite out of the right side, stem and leaf.
+/// The mango of the Mango OS mark, on the mark's 120-unit grid fitted to a 16 x 16 box: a body with a dip in its
+/// left side, a stem and a leaf. Keep in step with `mango_logo` in mango-ui and MangoLogo.cs in the Windows edition.
 struct Mango {
     body: Vec<Pt>,
     leaf: Vec<Pt>,
     stem: Vec<Pt>,
 }
 
+/// Half the width of the stem's line, on the 120-unit grid.
+const STEM_HALF: f64 = 2.75;
+
 impl Mango {
     fn new() -> Mango {
         let body = flatten(
-            (8.0, 3.0),
+            (47.0, 31.0),
             &[
-                [(9.3, 3.0), (10.0, 4.2), (10.3, 5.6)],
-                [(10.6, 7.0), (13.2, 8.6), (13.2, 11.4)],
-                [(13.2, 14.2), (10.9, 15.6), (8.0, 15.6)],
-                [(5.1, 15.6), (2.8, 14.2), (2.8, 11.4)],
-                [(2.8, 8.6), (5.4, 7.0), (5.7, 5.6)],
-                [(6.0, 4.2), (6.7, 3.0), (8.0, 3.0)],
+                [(66.0, 31.0), (84.0, 45.0), (85.0, 66.0)],
+                [(86.0, 90.0), (66.0, 111.0), (37.0, 113.0)],
+                [(22.0, 114.0), (11.0, 109.0), (11.0, 98.0)],
+                [(11.0, 89.0), (23.0, 81.0), (22.0, 71.0)],
+                [(21.0, 63.0), (15.0, 61.0), (16.0, 53.0)],
+                [(18.0, 39.0), (32.0, 31.0), (47.0, 31.0)],
             ],
         );
-        let leaf = flatten((8.5, 2.6), &[[(8.9, 1.2), (10.5, 0.5), (11.8, 0.8)], [(11.4, 2.2), (9.9, 2.9), (8.5, 2.6)]]);
-        Mango { body, leaf, stem: vec![(7.75, 3.3), (8.05, 1.1), (8.55, 1.15), (8.3, 3.3)] }
+        let leaf = flatten((53.0, 27.0), &[[(56.0, 10.0), (72.0, 1.0), (96.0, 13.0)], [(89.0, 30.0), (71.0, 33.0), (53.0, 27.0)]]);
+        let stem = flatten((47.5, 33.0), &[[(48.0, 24.0), (46.5, 17.0), (44.0, 12.0)]]);
+        Mango { body, leaf, stem }
     }
 
     /// The colour at a point of the 16-unit box, or None where there is nothing.
     fn colour_at(&self, p: Pt, light: bool) -> Option<Rgb> {
-        if inside(&self.leaf, p) {
-            return Some(if light { (0x14, 0x6A, 0x2C) } else { (0x46, 0xC4, 0x60) });
+        // back to the mark's own grid
+        let q = ((p.0 - 8.0) * 107.0 / 16.0 + 53.5, (p.1 - 8.0) * 107.0 / 16.0 + 61.5);
+        let green = if light { (0x1F, 0x7A, 0x3C) } else { (0x5C, 0xC4, 0x4C) };
+        if inside(&self.leaf, q) {
+            return Some(green);
         }
-        if inside(&self.stem, p) {
-            return Some((0x9A, 0x66, 0x38));
-        }
-        let bite = (p.0 - 13.7).powi(2) + (p.1 - 9.8).powi(2) <= 2.3 * 2.3;
-        if inside(&self.body, p) && !bite {
-            // A gradient across the body from its upper left to its lower right.
-            let (u, v) = ((p.0 - 2.8) / 10.4, (p.1 - 3.0) / 12.6);
+        if inside(&self.body, q) {
+            // Yellow at the top to ripe orange at the bottom, leaning as the app icon's does.
+            let (u, v) = ((q.0 - 11.0) / 74.0, (q.1 - 31.0) / 83.0);
             let t = (((u - 0.25) * 0.5 + v) / 1.25).clamp(0.0, 1.0);
-            let (from, to): (Rgb, Rgb) = if light { ((0x4E, 0x96, 0x24), (0x1A, 0x66, 0x2C)) } else { ((0xC6, 0xF0, 0x6E), (0x4C, 0xA8, 0x4A)) };
+            let (from, to): (Rgb, Rgb) = ((0xFF, 0xCC, 0x34), (0xF3, 0x6A, 0x1C));
             let mix = |a: i32, b: i32| (a as f64 + (b - a) as f64 * t).round() as i32;
             return Some((mix(from.0, to.0), mix(from.1, to.1), mix(from.2, to.2)));
         }
-        None
+        let near_stem = self.stem.windows(2).any(|s| {
+            let (a, b) = (s[0], s[1]);
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let t = (((q.0 - a.0) * dx + (q.1 - a.1) * dy) / (dx * dx + dy * dy).max(1e-9)).clamp(0.0, 1.0);
+            (q.0 - a.0 - t * dx).hypot(q.1 - a.1 - t * dy) <= STEM_HALF
+        });
+        near_stem.then_some(green)
     }
 
     /// One pixel of a `w` x `h` grid (the mango stretched over it), anti-aliased with 4 x 4 samples.
@@ -741,17 +751,19 @@ mod tests {
     }
 
     #[test]
-    fn the_mango_has_a_bite_a_stem_and_a_leaf_and_follows_the_theme() {
+    fn the_mango_has_a_dip_a_stem_and_a_leaf_and_follows_the_theme() {
         let dark = logo(30, false).join("\n");
         let light = logo(30, true).join("\n");
         assert_ne!(dark, light);
         assert_eq!(logo(30, false).len(), 13);
         let mango = Mango::new();
-        assert!(mango.colour_at((8.0, 10.0), false).is_some(), "the body");
-        assert!(mango.colour_at((8.3, 2.0), false).is_some(), "the stem");
-        assert!(mango.colour_at((10.5, 1.4), false).is_some(), "the leaf");
-        assert!(mango.colour_at((13.0, 9.8), false).is_none(), "the bite out of the right side");
-        assert!(mango.colour_at((1.0, 1.0), false).is_none());
+        // points given on the mark's 120-unit grid
+        let at = |x: f64, y: f64| mango.colour_at(((x - 53.5) * 16.0 / 107.0 + 8.0, (y - 61.5) * 16.0 / 107.0 + 8.0), false);
+        assert!(at(50.0, 70.0).is_some(), "the body");
+        assert!(at(47.0, 22.0).is_some(), "the stem");
+        assert!(at(72.0, 16.0).is_some(), "the leaf");
+        assert!(at(16.0, 75.0).is_none(), "the dip in the left side");
+        assert!(at(5.0, 5.0).is_none());
     }
 
     #[test]
