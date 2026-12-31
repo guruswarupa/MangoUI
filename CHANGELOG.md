@@ -4,6 +4,20 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-31
+
+### Linux: if you installed PearUI, do this once
+The package repository moved, and the old address no longer works, so your package manager cannot see this update until you point it at the new one:
+
+```sh
+# Arch
+sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/pacman.conf && sudo pacman -Syu
+# Debian, Ubuntu
+sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/apt/sources.list.d/pearui.list && sudo apt update && sudo apt upgrade
+# Fedora
+sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/yum.repos.d/pearui.repo && sudo dnf upgrade --refresh
+```
+
 ### Added
 - **Linux: the Support page matches Windows,** with sponsor links, a UPI code, other ways to help and the list of contributors.
 
@@ -12,6 +26,9 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ### Changed
 - **PearUI is now Mango UI on Windows and Mango OS on Linux,** with a new mango logo. Updating keeps your settings: they are moved to the new folders, the start-at-sign-in entry is recreated, and the old copy is removed. On Linux the package is now `mango-os`; updating through your package manager switches to it.
+
+### Fixed
+- **Linux: a window preview in the Dock could be stretched to twice its width** after you had hovered an app with two windows.
 
 ## [1.7.5] - 2026-12-29
 
