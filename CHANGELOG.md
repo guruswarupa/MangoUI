@@ -5,7 +5,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 ## [Unreleased]
 
 ### Fixed
-- **Linux: installs made as PearUI now follow the package repository to its new address** when they upgrade, so later updates arrive by themselves.
+- **Linux: upgrading an install made as PearUI now renames its package repository to `mango`** and points it at the new address.
 
 ## [1.7.6] - 2026-12-31
 
@@ -14,11 +14,11 @@ The package repository moved, and the old address no longer works, so your packa
 
 ```sh
 # Arch
-sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/pacman.conf && sudo pacman -Syu
+sudo sed -i 's/^\[pearui\]$/[mango]/; s#github.io/PearUI/#github.io/MangoUI/#' /etc/pacman.conf && sudo pacman -Syu
 # Debian, Ubuntu
-sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/apt/sources.list.d/pearui.list && sudo apt update && sudo apt upgrade
+sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/apt/sources.list.d/pearui.list && sudo mv /etc/apt/sources.list.d/pearui.list /etc/apt/sources.list.d/mango.list && sudo apt update && sudo apt upgrade
 # Fedora
-sudo sed -i 's#github.io/PearUI/#github.io/MangoUI/#' /etc/yum.repos.d/pearui.repo && sudo dnf upgrade --refresh
+sudo sed -i 's/^\[pearui\]$/[mango]/; s/^name=PearUI$/name=MangoOS/; s#github.io/PearUI/#github.io/MangoUI/#' /etc/yum.repos.d/pearui.repo && sudo mv /etc/yum.repos.d/pearui.repo /etc/yum.repos.d/mango.repo && sudo dnf upgrade --refresh
 ```
 
 ### Added

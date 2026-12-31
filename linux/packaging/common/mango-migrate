@@ -12,10 +12,16 @@ rename_words() {
 }
 
 system() {
-    # The package repository moved with the name, and the old address does not redirect.
-    for repo in "$r/etc/pacman.conf" "$r/etc/apt/sources.list.d/pearui.list" "$r/etc/yum.repos.d/pearui.repo"; do
-        if [ -f "$repo" ] && grep -q 'guruswarupa\.github\.io/PearUI/' "$repo"; then
-            sed -i 's#guruswarupa\.github\.io/PearUI/#guruswarupa.github.io/MangoUI/#g' "$repo"
+    # The package repository is renamed too, and its old address does not redirect.
+    move='s#guruswarupa\.github\.io/PearUI/#guruswarupa.github.io/MangoUI/#g'
+    conf="$r/etc/pacman.conf"
+    if [ -f "$conf" ] && grep -q '^\[pearui\]' "$conf"; then
+        sed -i -e 's/^\[pearui\]/[mango]/' -e "$move" "$conf"
+    fi
+    for old in "$r/etc/apt/sources.list.d/pearui.list" "$r/etc/yum.repos.d/pearui.repo"; do
+        new="${old%/*}/mango.${old##*.}"
+        if [ -f "$old" ] && [ ! -e "$new" ]; then
+            sed -i -e 's/^\[pearui\]/[mango]/' -e 's/^name=PearUI$/name=MangoOS/' -e "$move" "$old" && mv "$old" "$new"
         fi
     done
 
