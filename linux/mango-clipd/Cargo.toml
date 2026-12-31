@@ -1,0 +1,9 @@
+[package]
+name = "mango-clipd"
+version = "0.1.0"
+edition = "2024"
+description = "Mango OS for Linux: records clipboard history"
+license = "MIT"
+
+[dependencies]
+mango-core = { path = "../mango-core" }

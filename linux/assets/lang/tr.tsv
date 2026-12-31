@@ -6,7 +6,7 @@
 A few extras	Birkaç ekstra
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	Komutlarınızı hatırlayan buzlu bir Terminal, aranabilir bir pano geçmişi ve Dock’ta bir uygulamanın simgesinin üzerine geldiğinizde pencerelerinin önizlemeleri.
 About	Hakkında
-About PearUI	PearUI Hakkında
+About Mango OS	Mango OS Hakkında
 About This PC	Bu Bilgisayar Hakkında
 Accent color	Vurgu rengi
 Actual Size	Gerçek boyut
@@ -45,7 +45,7 @@ as Tiles	Kutucuklar olarak
 Automatic (Bash if installed)	Otomatik (yüklüyse Bash)
 Automatically hide and show the Dock	Dock’u otomatik olarak gizle ve göster
 Automatically hide and show the menu bar	Menü çubuğunu otomatik olarak gizle ve göster
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	PearUI Terminali’nde (Win+T), her kabukta kullanılabilir. Orada bu listeyi görmek için yalnızca wg yazın. wg’den sonra yazılan her şey doğrudan winget’e iletilir.
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Mango OS Terminali’nde (Win+T), her kabukta kullanılabilir. Orada bu listeyi görmek için yalnızca wg yazın. wg’den sonra yazılan her şey doğrudan winget’e iletilir.
 Back	Geri
 Back (Left arrow)	Geri (sol ok)
 Back to your original wallpaper.	Özgün duvar kağıdınıza geri dönüldü.
@@ -131,7 +131,7 @@ Couldn't copy	Kopyalanamadı
 Couldn't load the contributors. Check your connection and reopen this page.	Katkıda bulunanlar yüklenemedi. Bağlantınızı denetleyip bu sayfayı yeniden açın.
 Couldn't load the support links. Check your connection and reopen this page.	Destek bağlantıları yüklenemedi. Bağlantınızı denetleyip bu sayfayı yeniden açın.
 Couldn't open "{0}".\n\n{1}	"{0}" açılamadı.\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	İnternete ulaşılamadı. Daha sonra PearUI Ayarları’ndan yeniden deneyebilirsiniz.
+Couldn't reach the internet. You can try again later from Mango OS Settings.	İnternete ulaşılamadı. Daha sonra Mango OS Ayarları’ndan yeniden deneyebilirsiniz.
 Couldn't set that one. Check your connection and try again.	Bu ayarlanamadı. Bağlantınızı denetleyip yeniden deneyin.
 Couldn't start "{0}" as administrator.\n\n{1}	"{0}" yönetici olarak başlatılamadı.\n\n{1}
 Cut	Kes
@@ -175,7 +175,7 @@ Empty slots	Boş yuvalar
 Enable the search launcher	Arama başlatıcısını etkinleştir
 Enclosing Folder	Üst Klasör
 Enter Full Screen	Tam Ekrana Geç
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	Her şey hazır. Bunların hepsini daha sonra armut menüsü → PearUI Ayarları’ndan değiştirebilir ve bu turu aynı menüden geri getirebilirsiniz.
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	Her şey hazır. Bunların hepsini daha sonra armut menüsü → Mango OS Ayarları’ndan değiştirebilir ve bu turu aynı menüden geri getirebilirsiniz.
 Expand Selection	Seçimi Genişlet
 Explorer	Gezgin
 Extensions	Uzantılar
@@ -190,7 +190,7 @@ Finding icons…	Simgeler aranıyor…
 Find…	Bul…
 Finish	Bitir
 Focus	Odak
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	Varsayılan olarak Windows’un dilini izler. Dili her yerde değiştirmek için PearUI’yi yeniden başlatın.
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	Varsayılan olarak Windows’un dilini izler. Dili her yerde değiştirmek için Mango OS’yi yeniden başlatın.
 Force Quit…	Zorla Çık…
 Forward	İleri
 Full charge capacity	Tam şarj kapasitesi
@@ -218,7 +218,7 @@ Help	Yardım
 Hide	Gizle
 Hide Others	Diğerlerini Gizle
 Hide the Windows taskbar	Windows görev çubuğunu gizle
-Hide the Windows taskbar while PearUI is running	PearUI çalışırken Windows görev çubuğunu gizle
+Hide the Windows taskbar while Mango OS is running	Mango OS çalışırken Windows görev çubuğunu gizle
 History	Geçmiş
 Home	Ana Sayfa
 Host	Ana bilgisayar
@@ -231,9 +231,9 @@ Icons from	Simgelerin kaynağı
 In use by {0}.	{0} tarafından kullanılıyor.
 Include files from your user folder (Windows Search index)	Kullanıcı klasörünüzdeki dosyaları dahil et (Windows Arama dizini)
 Installed on	Yüklenme tarihi
-Installing. PearUI will restart in a moment…	Yükleniyor. PearUI birazdan yeniden başlayacak…
+Installing. Mango OS will restart in a moment…	Yükleniyor. Mango OS birazdan yeniden başlayacak…
 IP address	IP adresi
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Boş zamanlarda geliştirilir; reklam ve izleme yoktur. PearUI masaüstünüzü güzelleştiriyorsa, bir katkıyla sürmesine yardım edebilirsiniz. Her katkı geliştirmeye ve yeni özelliklere yardımcı olur.
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Boş zamanlarda geliştirilir; reklam ve izleme yoktur. Mango OS masaüstünüzü güzelleştiriyorsa, bir katkıyla sürmesine yardım edebilirsiniz. Her katkı geliştirmeye ve yeni özelliklere yardımcı olur.
 Join	Katıl
 Jump to window 1–10 on this desktop	Bu masaüstündeki 1–10. pencereye atla
 Keep in Dock	Dock’ta Tut
@@ -287,7 +287,6 @@ Minimize	Simge Durumuna Küçült
 Minimize window	Pencereyi simge durumuna küçült
 Mission Control (all windows)	Mission Control (tüm pencereler)
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	Para tek yol değil. Bir yıldız, bir hata bildirimi veya bir çekme isteği de aynı kadar yardımcı olur.
-More apps by Guru Swarupa	Guru Swarupa’nın diğer uygulamaları
 Move Down	Aşağı Taşı
 Move Earlier	Öne Taşı
 Move Later	Arkaya Taşı
@@ -352,7 +351,7 @@ Open in Terminal	Terminal’de aç
 Open Menu Bar Settings	Menü çubuğu ayarlarını aç
 Open Notification Center	Bildirim Merkezi’ni aç
 Open Outlook calendar settings	Outlook takvim ayarlarını aç
-Open PearUI Settings	PearUI Ayarları’nı aç
+Open Mango OS Settings	Mango OS Ayarları’nı aç
 Open Recent…	Son Kullanılanları Aç…
 Open search	Aramayı aç
 Open Settings Folder	Ayarlar klasörünü aç
@@ -365,7 +364,6 @@ Optional	İsteğe bağlı
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	Belleği ve CPU’yu boşaltmak için kapatabileceğiniz isteğe bağlı Windows arka plan hizmetleri. Bir hizmeti işaretleyip Uygula’ya basın. Windows yönetici iznini bir kez ister. Bir hizmeti yeniden açmak için işareti kaldırıp Uygula’ya basın.
 Original	Özgün
 Other	Diğer
-Other free and open source apps from the same developer.	Aynı geliştiriciden diğer ücretsiz ve açık kaynaklı uygulamalar.
 Other ways to help	Yardım etmenin diğer yolları
 Outlook settings	Outlook ayarları
 Output	Çıktı
@@ -373,20 +371,20 @@ Overview	Genel Bakış
 Paste	Yapıştır
 Paste and Match Style	Yapıştır ve Stile Uydur
 Pay with UPI	UPI ile Öde
-Pear menu	Armut menüsü
-PearUI All Apps	PearUI Tüm Uygulamalar
-PearUI Control Center	PearUI Denetim Merkezi
-PearUI is free and open source	PearUI ücretsiz ve açık kaynaklıdır
-PearUI is up to date ({0}).	PearUI güncel ({0}).
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUI, GitHub sürümlerine günde birkaç kez bakar. Güncelleme ayarlarınızı korur ve PearUI’yi yeni sürümle yeniden başlatır.
-PearUI Settings	PearUI Ayarları
-PearUI Settings…	PearUI Ayarları…
-PearUI Update	PearUI Güncellemesi
-PearUI Welcome	PearUI Hoş Geldiniz
-PearUI will use it for its menus, windows and settings.	PearUI bunu menülerinde, pencerelerinde ve ayarlarında kullanacak.
-PearUI Wi‑Fi Password	PearUI Wi‑Fi Parolası
-PearUI {0} is available	PearUI {0} kullanılabilir
-PearUI {0} is available.	PearUI {0} kullanılabilir.
+Mango menu	Armut menüsü
+Mango OS All Apps	Mango OS Tüm Uygulamalar
+Mango OS Control Center	Mango OS Denetim Merkezi
+Mango OS is free and open source	Mango OS ücretsiz ve açık kaynaklıdır
+Mango OS is up to date ({0}).	Mango OS güncel ({0}).
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OS, GitHub sürümlerine günde birkaç kez bakar. Güncelleme ayarlarınızı korur ve Mango OS’yi yeni sürümle yeniden başlatır.
+Mango OS Settings	Mango OS Ayarları
+Mango OS Settings…	Mango OS Ayarları…
+Mango OS Update	Mango OS Güncellemesi
+Mango OS Welcome	Mango OS Hoş Geldiniz
+Mango OS will use it for its menus, windows and settings.	Mango OS bunu menülerinde, pencerelerinde ve ayarlarında kullanacak.
+Mango OS Wi‑Fi Password	Mango OS Wi‑Fi Parolası
+Mango OS {0} is available	Mango OS {0} kullanılabilir
+Mango OS {0} is available.	Mango OS {0} kullanılabilir.
 Performance	Performans
 Pick a wallpaper	Bir duvar kağıdı seçin
 Pick real macOS icons by hand (macOSicons.com)	Gerçek macOS simgelerini elle seçin (macOSicons.com)
@@ -405,7 +403,7 @@ Push the pointer into a corner of the screen to trigger an action. Mission Contr
 Push the pointer to the bottom edge of the screen	İşaretçiyi ekranın alt kenarına götürün
 Quick Look: press Space on a file to preview it	Quick Look: önizlemek için bir dosyada Boşluk tuşuna basın
 Quit	Çık
-Quit PearUI	PearUI’den Çık
+Quit Mango OS	Mango OS’den Çık
 Reading system information…	Sistem bilgileri okunuyor…
 Reading the WhiteSur icon list…	WhiteSur simge listesi okunuyor…
 Recent Files	Son Dosyalar
@@ -429,8 +427,8 @@ Reset All Icons to the Apps' Own	Tüm Simgeleri Uygulamaların Kendisininkine S�
 Reset Terminal Shortcuts	Terminal Kısayollarını Sıfırla
 Reset to Defaults	Varsayılanlara Sıfırla
 Reset zoom	Yakınlaştırmayı sıfırla
-Restart PearUI	PearUI’yi Yeniden Başlat
-Restart PearUI to change the language everywhere.	Dili her yerde değiştirmek için PearUI’yi yeniden başlatın.
+Restart Mango OS	Mango OS’yi Yeniden Başlat
+Restart Mango OS to change the language everywhere.	Dili her yerde değiştirmek için Mango OS’yi yeniden başlatın.
 Restart to apply	Uygulamak için yeniden başlatın
 Restart…	Yeniden Başlat…
 Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items.	Daha sade bir menü için bir dosyaya, klasöre veya boş alana sağ tıklayın: Aç, Quick Look, Çöpe Taşı, Bilgi Al, Yeni Klasör ve daha fazlası. Her uygulamanın ek öğelerini içeren tam Windows menüsü için Diğer Seçenekleri Göster’i seçin veya sağ tıklarken Shift’e basılı tutun.
@@ -473,7 +471,7 @@ Show Full History	Tüm Geçmişi Göster
 Show in File Explorer	Dosya Gezgini’nde Göster
 Show in Folder	Klasörde Göster
 Show More Options…	Diğer Seçenekleri Göster…
-Show notifications in PearUI instead of Windows' pop-ups	Bildirimleri Windows açılır pencereleri yerine PearUI’de göster
+Show notifications in Mango OS instead of Windows' pop-ups	Bildirimleri Windows açılır pencereleri yerine Mango OS’de göster
 Show on all displays	Tüm ekranlarda göster
 Show or Hide Bookmarks Bar	Yer İmleri Çubuğunu Göster veya Gizle
 Show or Hide Side Bar	Kenar Çubuğunu Göster veya Gizle
@@ -505,8 +503,8 @@ Speed	Hız
 Split Terminal	Terminali Böl
 Stage Manager and gestures	Stage Manager ve hareketler
 Star on GitHub	GitHub’da Yıldızla
-Start PearUI as soon as I sign in	Oturum açar açmaz PearUI’yi başlat
-Start PearUI when you sign in	Oturum açtığımda PearUI’yi başlat
+Start Mango OS as soon as I sign in	Oturum açar açmaz Mango OS’yi başlat
+Start Mango OS when you sign in	Oturum açtığımda Mango OS’yi başlat
 Startup Disk	Başlangıç Diski
 Startup disk	Başlangıç diski
 STATUS ITEMS	DURUM ÖĞELERİ
@@ -515,7 +513,7 @@ Storage	Depolama
 styled	stil uygulandı
 Sunday	Pazar
 Support	Destek
-Support PearUI	PearUI’yi Destekle
+Support Mango OS	Mango OS’yi Destekle
 Switch to an app, or start it if it isn't running	Bir uygulamaya geç veya çalışmıyorsa başlat
 Switch to desktop {0}	{0}. masaüstüne geç
 Switch to window {0}	{0}. pencereye geç
@@ -528,14 +526,14 @@ TERMINAL COMMANDS	TERMİNAL KOMUTLARI
 Terminal opacity	Terminal opaklığı
 Terminal shell	Terminal kabuğu
 Terminal shortcuts	Terminal kısayolları
-Thank you to everyone who has helped build PearUI.	PearUI’nin oluşmasına yardım eden herkese teşekkürler.
+Thank you to everyone who has helped build Mango OS.	Mango OS’nin oluşmasına yardım eden herkese teşekkürler.
 That shortcut is already used by another app. Pick a different one.	Bu kısayol zaten başka bir uygulama tarafından kullanılıyor. Farklı bir tane seçin.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	Windows bilgisayarınızda Mac, Linux ve Windows’un en iyisi: Mac’ten menü çubuğu, Dock, arama ve Denetim Merkezi; Linux’tan kısayollar ve bir kabuk. PearUI Dosya Gezgini ile birlikte çalışır ve sistem dosyalarını asla değiştirmez.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Windows bilgisayarınızda Mac, Linux ve Windows’un en iyisi: Mac’ten menü çubuğu, Dock, arama ve Denetim Merkezi; Linux’tan kısayollar ve bir kabuk. PearUI Dosya Gezgini ile birlikte çalışır ve sistem dosyalarını asla değiştirmez. Hızlıca bir göz atalım. Bir dakikadan az sürer.
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	PearUI Terminali içinde kullanılan tuşlar. Terminal öndeyken çalışırlar. Terminalin açılış ve gizlenme şeklini (Win+T) değiştirmek için yukarıdaki “Terminali göster veya gizle” kısayolunu düzenleyin.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	Windows bilgisayarınızda Mac, Linux ve Windows’un en iyisi: Mac’ten menü çubuğu, Dock, arama ve Denetim Merkezi; Linux’tan kısayollar ve bir kabuk. Mango OS Dosya Gezgini ile birlikte çalışır ve sistem dosyalarını asla değiştirmez.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Windows bilgisayarınızda Mac, Linux ve Windows’un en iyisi: Mac’ten menü çubuğu, Dock, arama ve Denetim Merkezi; Linux’tan kısayollar ve bir kabuk. Mango OS Dosya Gezgini ile birlikte çalışır ve sistem dosyalarını asla değiştirmez. Hızlıca bir göz atalım. Bir dakikadan az sürer.
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Mango OS Terminali içinde kullanılan tuşlar. Terminal öndeyken çalışırlar. Terminalin açılış ve gizlenme şeklini (Win+T) değiştirmek için yukarıdaki “Terminali göster veya gizle” kısayolunu düzenleyin.
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	Üstteki menü çubuğu etkin uygulamayı, pili, Wi‑Fi’yi, sesi ve saati gösterir. Dock, işaretçiyi ekranın alt kenarına götürene kadar gizlenir. Üzerine gelin, simgeler büyür. Daha fazlası için herhangi bir simgeye sağ tıklayın.
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	PearUI Terminali’nin başlangıçta kullandığı kabuk. Terminale başka bir kabuğun adını (bash, zsh, fish, pwsh…) yazarsanız, bir sonraki sefer için burada hatırlanır.
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	PearUI’den çıktığınızda görev çubuğu otomatik olarak geri gelir. Başlat menüsü yine Windows tuşuyla açılır.
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Mango OS Terminali’nin başlangıçta kullandığı kabuk. Terminale başka bir kabuğun adını (bash, zsh, fish, pwsh…) yazarsanız, bir sonraki sefer için burada hatırlanır.
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	Mango OS’den çıktığınızda görev çubuğu otomatik olarak geri gelir. Başlat menüsü yine Windows tuşuyla açılır.
 The update didn't work:	Güncelleme çalışmadı:
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	Geçerli masaüstündeki pencereler Dock sırasına göre soldan sağa numaralandırılır (önce sabitlenmiş uygulamalar, sonra çalışan diğer uygulamalar; birden çok penceresi olan uygulamada her pencere sayılır). Alt+1 pencere 1’e … Alt+9 pencere 9’a, Alt+0 pencere 10’a geçer. Penceresi olmayan numara hiçbir şey yapmaz.
 Theme	Tema
@@ -567,7 +565,7 @@ Try Again	Yeniden Dene
 Turn Bluetooth on or off	Bluetooth’u aç veya kapat
 Turn off camera for all apps	Kamerayı tüm uygulamalar için kapat
 Turn off microphone for all apps	Mikrofonu tüm uygulamalar için kapat
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	Burada görmek için Ayarlar → Menü Çubuğu’nda “Bildirimleri PearUI’de göster”i açın.
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	Burada görmek için Ayarlar → Menü Çubuğu’nda “Bildirimleri Mango OS’de göster”i açın.
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	Bir uygulamaya odaklanmak için Denetim Merkezi’nde Stage Manager’ı açın. Diğerlerini geri getirmek için işaretçiyi sol kenara götürün. Tüm Uygulamalar’da sayfa değiştirmek için iki parmakla kaydırın, klasör yapmak için bir uygulamayı diğerinin üzerine sürükleyin.
 Turn on Transparency effects	Saydamlık efektlerini aç
 Turn this shortcut on or off	Bu kısayolu aç veya kapat
@@ -600,22 +598,22 @@ Waiting for administrator permission…	Yönetici izni bekleniyor…
 Wallpaper	Duvar Kağıdı
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	macOS, Windows ve Linux duvar kağıtları, internetten alınır. Ayarlamak için birine tıklayın veya kendinizinkini korumak için devam edin.
 Welcome	Hoş Geldiniz
-Welcome to PearUI	PearUI’ye Hoş Geldiniz
-Welcome to PearUI…	PearUI’ye Hoş Geldiniz…
+Welcome to Mango OS	Mango OS’ye Hoş Geldiniz
+Welcome to Mango OS…	Mango OS’ye Hoş Geldiniz…
 What's new	Yenilikler
 WhiteSur (Big Sur tile if no match)	WhiteSur (eşleşme yoksa Big Sur kutucuğu)
 WhiteSur Icon (Big Sur tile if it has none)	WhiteSur Simgesi (yoksa Big Sur kutucuğu)
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	Fareyi hızla ileri geri sallayın, işaretçi büyüyerek kolayca fark edilir.
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	Win+1 … Win+0 masaüstlerini değiştirir, Win+Shift+1 … 0 pencereyi taşır
-Win+S opens PearUI search and Win+T opens the Terminal.	Win+S PearUI aramasını, Win+T Terminal’i açar.
+Win+S opens Mango OS search and Win+T opens the Terminal.	Win+S Mango OS aramasını, Win+T Terminal’i açar.
 Window	Pencere
 Window previews	Pencere önizlemeleri
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	Windows “Saydamlık efektleri” kapalı (Pil tasarrufu da bunu kapatabilir), bu yüzden bulanıklık gösterilemez. PearUI bunun yerine saydam arka planlar kullanır.
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	Windows “Saydamlık efektleri” kapalı (Pil tasarrufu da bunu kapatabilir), bu yüzden bulanıklık gösterilemez. Mango OS bunun yerine saydam arka planlar kullanır.
 Windows are numbered like the Dock: left to right, pinned apps first	Pencereler Dock gibi numaralandırılır: soldan sağa, önce sabitlenmiş uygulamalar
 Windows debloat	Windows sadeleştirme
 Windows didn't report the memory slots on this PC.	Windows bu bilgisayarın bellek yuvalarını bildirmedi.
 Windows didn't report the physical drives.	Windows fiziksel sürücüleri bildirmedi.
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	Windows, Microsoft şirketler grubunun ticari markasıdır. PearUI bağımsız bir projedir.
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	Windows, Microsoft şirketler grubunun ticari markasıdır. Mango OS bağımsız bir projedir.
 Windows key opens All Apps instead of Start	Windows tuşu Başlat yerine Tüm Uygulamalar’ı açsın
 Windows key opens All Apps instead of the Start menu	Windows tuşu Başlat menüsü yerine Tüm Uygulamalar’ı açsın
 Windows Terminal set as the default terminal	Windows Terminal varsayılan terminal olarak ayarlandı
@@ -642,7 +640,7 @@ AC Power	Şebeke gücü
 About {0}	{0} hakkında
 Activity History	Etkinlik geçmişi
 Activity Monitor	Etkinlik Monitörü
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Etkinlik Monitörü, PearUI’nin Mac’tekine benzeyen kendi işlem görüntüleyicisidir: CPU, bellek, enerji, disk ve ağ kullanımı ile bir işlemi kapatma düğmesi. Kapatırsanız bu kısayol yeniden Windows Görev Yöneticisi’ni açar.
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Etkinlik Monitörü, Mango OS’nin Mac’tekine benzeyen kendi işlem görüntüleyicisidir: CPU, bellek, enerji, disk ve ağ kullanımı ile bir işlemi kapatma düğmesi. Kapatırsanız bu kısayol yeniden Windows Görev Yöneticisi’ni açar.
 All Processes	Tüm işlemler
 Alt+Tab shows the Mac app switcher	Alt+Tab, Mac tarzı uygulama değiştiriciyi gösterir
 Animate closing and minimizing	Kapatma ve simge durumuna küçültmeyi canlandır
@@ -755,12 +753,12 @@ Open the winget settings file	winget ayar dosyasını aç
 Packets in:	Gelen paketler:
 Packets out:	Giden paketler:
 Path:  {0}	Yol:  {0}
-PearUI App Switcher	PearUI Uygulama Değiştirici
-PearUI Dock	PearUI Dock
-PearUI Menu Bar	PearUI Menü Çubuğu
-PearUI Power	PearUI Güç
-PearUI Search	PearUI Arama
-PearUI Stage Manager	PearUI Stage Manager
+Mango OS App Switcher	Mango OS Uygulama Değiştirici
+Mango OS Dock	Mango OS Dock
+Mango OS Menu Bar	Mango OS Menü Çubuğu
+Mango OS Power	Mango OS Güç
+Mango OS Search	Mango OS Arama
+Mango OS Stage Manager	Mango OS Stage Manager
 Phone Service	Telefon Hizmeti
 Physical Memory:	Fiziksel bellek:
 Pin an app so upgrades skip it	Güncellemeler atlasın diye bir uygulamayı sabitle
@@ -811,7 +809,7 @@ Stops Windows from installing extra software or showing ads when you plug in a d
 Stops Windows from recording and uploading your activity history. Clipboard history keeps working.	Windows’un etkinlik geçmişinizi kaydedip yüklemesini engeller. Pano geçmişi çalışmaya devam eder.
 Stops Windows from silently installing promoted apps (games, social apps) and showing Store suggestions.	Windows’un öne çıkarılan uygulamaları (oyunlar, sosyal uygulamalar) sessizce yüklemesini ve Mağaza önerileri göstermesini engeller.
 Stops Windows from using your bandwidth to upload updates to other PCs. Updates still download normally.	Windows’un bant genişliğinizi diğer bilgisayarlara güncelleme yüklemek için kullanmasını engeller. Güncellemeler yine normal şekilde indirilir.
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	Windows Arama hizmetini durdurur. Sabit disklerdeki etkinliği azaltır, ancak Gezgin’de dosya arama ve PearUI aramasında (kullanıcı klasörlerindeki dosyalar) çok yavaşlar.
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	Windows Arama hizmetini durdurur. Sabit disklerdeki etkinliği azaltır, ancak Gezgin’de dosya arama ve Mango OS aramasında (kullanıcı klasörlerindeki dosyalar) çok yavaşlar.
 Stops web results from Bing appearing in Windows Search.	Bing web sonuçlarının Windows Arama’da görünmesini engeller.
 Stops your PC vendor from running programs or installing software at boot without asking.	Bilgisayar üreticinizin açılışta sormadan program çalıştırmasını veya yazılım yüklemesini engeller.
 Storage Sense	Depolama Algısı
@@ -866,7 +864,7 @@ Empty	Boşalt
 Extract	Çıkar
 Extracting “{0}”…	“{0}” çıkarılıyor…
 Favorites	Sık Kullanılanlar
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder, PearUI’nin Mac’tekine benzeyen kendi dosya tarayıcısıdır: klasörlerinizin ve sürücülerinizin olduğu bir kenar çubuğu, simge ve liste görünümleri, yol çubuğu, arama ve Boşluk tuşuyla Hızlı Bakış. Win+E onu açar ve en öndeyken tekrar bastığınızda gizler. Kapatırsanız Win+E yeniden Windows Dosya Gezgini’ni açar.
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder, Mango OS’nin Mac’tekine benzeyen kendi dosya tarayıcısıdır: klasörlerinizin ve sürücülerinizin olduğu bir kenar çubuğu, simge ve liste görünümleri, yol çubuğu, arama ve Boşluk tuşuyla Hızlı Bakış. Win+E onu açar ve en öndeyken tekrar bastığınızda gizler. Kapatırsanız Win+E yeniden Windows Dosya Gezgini’ni açar.
 Folder	Klasör
 Forward (Alt+Right)	İleri (Alt+→)
 Kind	Tür

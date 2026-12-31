@@ -912,6 +912,248 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "mango-activity"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-bar"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-clipd"
+version = "0.1.0"
+dependencies = [
+ "mango-core",
+]
+
+[[package]]
+name = "mango-core"
+version = "0.1.0"
+
+[[package]]
+name = "mango-dock"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-finder"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-genie"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+]
+
+[[package]]
+name = "mango-launcher"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-lock"
+version = "0.1.0"
+dependencies = [
+ "cairo-rs",
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+ "serde_json",
+]
+
+[[package]]
+name = "mango-mission"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-notify"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-player"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-preview"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-search"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-settings"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+ "qrcode",
+ "serde_json",
+]
+
+[[package]]
+name = "mango-shelf"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+ "serde_json",
+]
+
+[[package]]
+name = "mango-snap"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-snapassist"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-stage"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-system"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-settings",
+ "mango-ui",
+ "serde_json",
+]
+
+[[package]]
+name = "mango-terminal"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+ "vte4",
+]
+
+[[package]]
+name = "mango-ui"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+]
+
+[[package]]
+name = "mango-wallpaper"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-widgets"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "gtk4-layer-shell",
+ "mango-core",
+ "mango-ui",
+ "serde_json",
+]
+
+[[package]]
+name = "mango-wm"
+version = "0.1.0"
+dependencies = [
+ "cairo-rs",
+ "mango-core",
+ "smithay",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "matchers"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1132,118 +1374,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "pear-bar"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
- "pear-ui",
-]
-
-[[package]]
-name = "pear-clipd"
-version = "0.1.0"
-dependencies = [
- "pear-core",
-]
-
-[[package]]
-name = "pear-core"
-version = "0.1.0"
-
-[[package]]
-name = "pear-dock"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
- "pear-ui",
-]
-
-[[package]]
-name = "pear-launcher"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
- "pear-ui",
-]
-
-[[package]]
-name = "pear-search"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
- "pear-ui",
-]
-
-[[package]]
-name = "pear-settings"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "pear-core",
- "pear-ui",
-]
-
-[[package]]
-name = "pear-system"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
- "pear-settings",
- "pear-ui",
- "serde_json",
-]
-
-[[package]]
-name = "pear-terminal"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "pear-core",
- "pear-ui",
- "vte4",
-]
-
-[[package]]
-name = "pear-ui"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
-]
-
-[[package]]
-name = "pear-wallpaper"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "gtk4-layer-shell",
- "pear-core",
- "pear-ui",
-]
-
-[[package]]
-name = "pear-wm"
-version = "0.1.0"
-dependencies = [
- "cairo-rs",
- "pear-core",
- "smithay",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
 name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1343,6 +1473,12 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "qrcode"
+version = "0.14.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d68782463e408eb1e668cf6152704bd856c78c5b6417adaee3203d8f4c1fc9ec"
 
 [[package]]
 name = "quick-xml"

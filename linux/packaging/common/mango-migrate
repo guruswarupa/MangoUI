@@ -1,0 +1,71 @@
+#!/bin/sh
+# Carries an install made under the old name, PearUI, over to Mango OS. Safe to run again: it does nothing once
+# nothing old is left. The old names in this file are the point of it and must not be renamed.
+#   mango-migrate system    as root, from the packages' install scripts: login screen, boot animation
+#   mango-migrate user      at the start of a session: your own settings
+# MANGO_ROOT (for tests) is put in front of every system path.
+r=${MANGO_ROOT:-}
+
+rename_words() {
+    sed -i -e 's/org\.pearui/org.mango/g' -e 's/PEARUI_/MANGO_/g' -e 's/pearui-session/mango-session/g' \
+        -e 's/pear-greeter/mango-greeter/g' -e 's#/pearui/#/mango/#g' -e 's/pearui\.log/mango.log/g' "$1"
+}
+
+system() {
+    # The login screen: the old configuration starts programs that are gone.
+    conf="$r/etc/greetd/config.toml"
+    if [ -f "$conf" ] && grep -Eq 'pear-greeter|pearui-session' "$conf"; then
+        rename_words "$conf"
+    fi
+    [ -f "$conf.pearui-backup" ] && [ ! -e "$conf.mango-backup" ] && mv "$conf.pearui-backup" "$conf.mango-backup"
+
+    for unit in greetd.service.d plymouth-quit.service.d; do
+        old="$r/etc/systemd/system/$unit/pearui.conf"
+        [ -f "$old" ] && mv "$old" "$r/etc/systemd/system/$unit/mango.conf"
+    done
+
+    for file in "$r"/etc/mkinitcpio.d/*.preset.pearui-backup "$r"/etc/kernel/cmdline.pearui-backup \
+                "$r"/boot/loader/entries/*.conf.pearui-backup "$r"/efi/loader/entries/*.conf.pearui-backup \
+                "$r"/boot/efi/loader/entries/*.conf.pearui-backup; do
+        [ -f "$file" ] && mv "$file" "${file%.pearui-backup}.mango-backup"
+    done
+
+    rebuild=0
+    for preset in "$r"/etc/mkinitcpio.d/*.preset; do
+        if [ -f "$preset" ] && grep -q 'plymouth/themes/pearui/' "$preset"; then
+            sed -i 's#plymouth/themes/pearui/#plymouth/themes/mango/#g' "$preset"
+            rebuild=1
+        fi
+    done
+    if command -v plymouth-set-default-theme >/dev/null 2>&1 && [ "$(plymouth-set-default-theme 2>/dev/null)" = pearui ]; then
+        plymouth-set-default-theme mango && rebuild=1
+    fi
+    if [ "$rebuild" = 1 ] && [ -z "$r" ]; then
+        if command -v update-initramfs >/dev/null 2>&1; then update-initramfs -u
+        elif command -v dracut >/dev/null 2>&1; then dracut -f
+        elif command -v mkinitcpio >/dev/null 2>&1; then mkinitcpio -P; fi
+    fi
+}
+
+user() {
+    config=${XDG_CONFIG_HOME:-$HOME/.config}
+    data=${XDG_DATA_HOME:-$HOME/.local/share}
+    if [ -d "$config/pear" ] && [ ! -e "$config/mango" ]; then
+        mv "$config/pear" "$config/mango"
+        # pinned apps in the Dock, session settings, things on the Shelf
+        for f in "$config/mango/config" "$config/mango/session.env" "$config/mango/shelf.json"; do
+            [ -f "$f" ] && rename_words "$f"
+        done
+    fi
+    # which programs open which files
+    [ -f "$config/mimeapps.list" ] && grep -q 'org\.pearui' "$config/mimeapps.list" && sed -i 's/org\.pearui/org.mango/g' "$config/mimeapps.list"
+    # launchers the old programs wrote for themselves; the new ones write their own
+    rm -f "$data"/applications/org.pearui.*.desktop
+}
+
+case "$1" in
+    system) system ;;
+    user) user ;;
+    *) echo "usage: mango-migrate system|user" >&2; exit 1 ;;
+esac
+exit 0

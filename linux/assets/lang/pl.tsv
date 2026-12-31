@@ -6,7 +6,7 @@
 A few extras	Kilka dodatków
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	Mrożony Terminal, który pamięta Twoje polecenia, przeszukiwalna historia schowka i podglądy okien aplikacji po najechaniu na jej ikonę w Docku.
 About	Informacje
-About PearUI	O PearUI
+About Mango OS	O Mango OS
 About This PC	Informacje o tym komputerze
 Accent color	Kolor wyróżnienia
 Actual Size	Rzeczywisty rozmiar
@@ -45,7 +45,7 @@ as Tiles	jako kafelki
 Automatic (Bash if installed)	Automatycznie (Bash, jeśli zainstalowany)
 Automatically hide and show the Dock	Automatycznie ukrywaj i pokazuj Dock
 Automatically hide and show the menu bar	Automatycznie ukrywaj i pokazuj pasek menu
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Dostępne w Terminalu PearUI (Win+T), w dowolnej powłoce. Wpisz samo wg, aby zobaczyć tam tę listę. Wszystko po wg jest przekazywane prosto do winget.
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Dostępne w Terminalu Mango OS (Win+T), w dowolnej powłoce. Wpisz samo wg, aby zobaczyć tam tę listę. Wszystko po wg jest przekazywane prosto do winget.
 Back	Wstecz
 Back (Left arrow)	Wstecz (strzałka w lewo)
 Back to your original wallpaper.	Powrót do oryginalnej tapety.
@@ -131,7 +131,7 @@ Couldn't copy	Nie udało się skopiować
 Couldn't load the contributors. Check your connection and reopen this page.	Nie udało się wczytać współtwórców. Sprawdź połączenie i otwórz tę stronę ponownie.
 Couldn't load the support links. Check your connection and reopen this page.	Nie udało się wczytać linków wsparcia. Sprawdź połączenie i otwórz tę stronę ponownie.
 Couldn't open "{0}".\n\n{1}	Nie udało się otworzyć „{0}”.\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	Nie udało się połączyć z internetem. Możesz spróbować ponownie później w Ustawieniach PearUI.
+Couldn't reach the internet. You can try again later from Mango OS Settings.	Nie udało się połączyć z internetem. Możesz spróbować ponownie później w Ustawieniach Mango OS.
 Couldn't set that one. Check your connection and try again.	Nie udało się tego ustawić. Sprawdź połączenie i spróbuj ponownie.
 Couldn't start "{0}" as administrator.\n\n{1}	Nie udało się uruchomić „{0}” jako administrator.\n\n{1}
 Cut	Wytnij
@@ -176,7 +176,7 @@ Empty slots	Puste gniazda
 Enable the search launcher	Włącz wyszukiwarkę-launcher
 Enclosing Folder	Folder nadrzędny
 Enter Full Screen	Włącz pełny ekran
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	Wszystko jest gotowe. Każde z tych ustawień możesz zmienić później z menu gruszki → Ustawienia PearUI, a tę wycieczkę przywrócić z tego samego menu.
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	Wszystko jest gotowe. Każde z tych ustawień możesz zmienić później z menu gruszki → Ustawienia Mango OS, a tę wycieczkę przywrócić z tego samego menu.
 Expand Selection	Rozszerz zaznaczenie
 Explorer	Eksplorator
 Extensions	Rozszerzenia
@@ -191,7 +191,7 @@ Finding icons…	Wyszukiwanie ikon…
 Find…	Znajdź…
 Finish	Zakończ
 Focus	Skupienie
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	Domyślnie zgodny z językiem Windows. Uruchom ponownie PearUI, aby zmienić język wszędzie.
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	Domyślnie zgodny z językiem Windows. Uruchom ponownie Mango OS, aby zmienić język wszędzie.
 Force Quit…	Wymuś zakończenie…
 Forward	Dalej
 Full charge capacity	Pojemność przy pełnym naładowaniu
@@ -219,7 +219,7 @@ Help	Pomoc
 Hide	Ukryj
 Hide Others	Ukryj pozostałe
 Hide the Windows taskbar	Ukryj pasek zadań Windows
-Hide the Windows taskbar while PearUI is running	Ukrywaj pasek zadań Windows, gdy działa PearUI
+Hide the Windows taskbar while Mango OS is running	Ukrywaj pasek zadań Windows, gdy działa Mango OS
 History	Historia
 Home	Początek
 HOT CORNERS	AKTYWNE NAROŻNIKI
@@ -231,9 +231,9 @@ Icons from	Ikony od
 In use by {0}.	Używane przez: {0}.
 Include files from your user folder (Windows Search index)	Uwzględnij pliki z folderu użytkownika (indeks wyszukiwania Windows)
 Installed on	Zainstalowano
-Installing. PearUI will restart in a moment…	Instalowanie. PearUI za chwilę uruchomi się ponownie…
+Installing. Mango OS will restart in a moment…	Instalowanie. Mango OS za chwilę uruchomi się ponownie…
 IP address	Adres IP
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Powstaje w wolnym czasie, bez reklam i śledzenia. Jeśli PearUI uprzyjemnia Twój pulpit, możesz pomóc go utrzymać wpłatą. Każda pomoc przyda się w rozwoju i nowych funkcjach.
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Powstaje w wolnym czasie, bez reklam i śledzenia. Jeśli Mango OS uprzyjemnia Twój pulpit, możesz pomóc go utrzymać wpłatą. Każda pomoc przyda się w rozwoju i nowych funkcjach.
 Join	Dołącz
 Jump to window 1–10 on this desktop	Przejdź do okna 1–10 na tym pulpicie
 Keep in Dock	Zachowaj w Docku
@@ -287,7 +287,6 @@ Minimize	Minimalizuj
 Minimize window	Minimalizuj okno
 Mission Control (all windows)	Mission Control (wszystkie okna)
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	Pieniądze to nie jedyny sposób. Gwiazdka, zgłoszenie błędu lub pull request pomagają tak samo.
-More apps by Guru Swarupa	Więcej aplikacji autorstwa Guru Swarupa
 Move Down	Przenieś w dół
 Move Earlier	Przenieś wcześniej
 Move Later	Przenieś później
@@ -352,7 +351,7 @@ Open in Terminal	Otwórz w Terminalu
 Open Menu Bar Settings	Otwórz ustawienia paska menu
 Open Notification Center	Otwórz Centrum powiadomień
 Open Outlook calendar settings	Otwórz ustawienia kalendarza Outlook
-Open PearUI Settings	Otwórz Ustawienia PearUI
+Open Mango OS Settings	Otwórz Ustawienia Mango OS
 Open Recent…	Otwórz ostatnie…
 Open search	Otwórz wyszukiwanie
 Open Settings Folder	Otwórz folder ustawień
@@ -365,7 +364,6 @@ Optional	Opcjonalne
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	Opcjonalne usługi Windows działające w tle, które możesz wyłączyć, aby zwolnić pamięć i procesor. Zaznacz usługę i naciśnij Zastosuj. Windows raz poprosi o uprawnienia administratora. Odznacz i zastosuj, aby ponownie włączyć usługę.
 Original	Oryginał
 Other	Inne
-Other free and open source apps from the same developer.	Inne darmowe aplikacje open source od tego samego dewelopera.
 Other ways to help	Inne sposoby pomocy
 Outlook settings	Ustawienia Outlook
 Output	Dane wyjściowe
@@ -373,20 +371,20 @@ Overview	Przegląd
 Paste	Wklej
 Paste and Match Style	Wklej i dopasuj styl
 Pay with UPI	Zapłać przez UPI
-Pear menu	Menu gruszki
-PearUI All Apps	PearUI Wszystkie aplikacje
-PearUI Control Center	Centrum sterowania PearUI
-PearUI is free and open source	PearUI jest darmowy i open source
-PearUI is up to date ({0}).	PearUI jest aktualny ({0}).
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUI kilka razy dziennie sprawdza swoje wydania na GitHubie. Aktualizacja zachowuje Twoje ustawienia i uruchamia PearUI ponownie w nowej wersji.
-PearUI Settings	Ustawienia PearUI
-PearUI Settings…	Ustawienia PearUI…
-PearUI Update	Aktualizacja PearUI
-PearUI Welcome	Witamy w PearUI
-PearUI will use it for its menus, windows and settings.	PearUI użyje go w menu, oknach i ustawieniach.
-PearUI Wi‑Fi Password	Hasło Wi‑Fi PearUI
-PearUI {0} is available	Dostępny jest PearUI {0}
-PearUI {0} is available.	Dostępny jest PearUI {0}.
+Mango menu	Menu gruszki
+Mango OS All Apps	Mango OS Wszystkie aplikacje
+Mango OS Control Center	Centrum sterowania Mango OS
+Mango OS is free and open source	Mango OS jest darmowy i open source
+Mango OS is up to date ({0}).	Mango OS jest aktualny ({0}).
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OS kilka razy dziennie sprawdza swoje wydania na GitHubie. Aktualizacja zachowuje Twoje ustawienia i uruchamia Mango OS ponownie w nowej wersji.
+Mango OS Settings	Ustawienia Mango OS
+Mango OS Settings…	Ustawienia Mango OS…
+Mango OS Update	Aktualizacja Mango OS
+Mango OS Welcome	Witamy w Mango OS
+Mango OS will use it for its menus, windows and settings.	Mango OS użyje go w menu, oknach i ustawieniach.
+Mango OS Wi‑Fi Password	Hasło Wi‑Fi Mango OS
+Mango OS {0} is available	Dostępny jest Mango OS {0}
+Mango OS {0} is available.	Dostępny jest Mango OS {0}.
 Performance	Wydajność
 Pick a wallpaper	Wybierz tapetę
 Pick real macOS icons by hand (macOSicons.com)	Wybieraj prawdziwe ikony macOS ręcznie (macOSicons.com)
@@ -405,7 +403,7 @@ Push the pointer into a corner of the screen to trigger an action. Mission Contr
 Push the pointer to the bottom edge of the screen	Przesuń wskaźnik do dolnej krawędzi ekranu
 Quick Look: press Space on a file to preview it	Quick Look: naciśnij Spację na pliku, aby zobaczyć podgląd
 Quit	Zakończ
-Quit PearUI	Zakończ PearUI
+Quit Mango OS	Zakończ Mango OS
 Reading system information…	Odczytywanie informacji o systemie…
 Reading the WhiteSur icon list…	Odczytywanie listy ikon WhiteSur…
 Recent Files	Ostatnie pliki
@@ -429,8 +427,8 @@ Reset All Icons to the Apps' Own	Przywróć wszystkim aplikacjom ich własne iko
 Reset Terminal Shortcuts	Resetuj skróty Terminala
 Reset to Defaults	Przywróć domyślne
 Reset zoom	Resetuj powiększenie
-Restart PearUI	Uruchom ponownie PearUI
-Restart PearUI to change the language everywhere.	Uruchom ponownie PearUI, aby zmienić język wszędzie.
+Restart Mango OS	Uruchom ponownie Mango OS
+Restart Mango OS to change the language everywhere.	Uruchom ponownie Mango OS, aby zmienić język wszędzie.
 Restart to apply	Uruchom ponownie, aby zastosować
 Restart…	Uruchom ponownie…
 Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items.	Kliknij prawym przyciskiem plik, folder lub puste miejsce, aby zobaczyć prostsze menu: Otwórz, Quick Look, Przenieś do Kosza, Pokaż informacje, Nowy folder i więcej. Wybierz Pokaż więcej opcji lub przytrzymaj Shift podczas klikania prawym przyciskiem, aby zobaczyć pełne menu Windows z dodatkowymi pozycjami każdej aplikacji.
@@ -473,7 +471,7 @@ Show Full History	Pokaż całą historię
 Show in File Explorer	Pokaż w Eksploratorze plików
 Show in Folder	Pokaż w folderze
 Show More Options…	Pokaż więcej opcji…
-Show notifications in PearUI instead of Windows' pop-ups	Pokazuj powiadomienia w PearUI zamiast wyskakujących okienek Windows
+Show notifications in Mango OS instead of Windows' pop-ups	Pokazuj powiadomienia w Mango OS zamiast wyskakujących okienek Windows
 Show on all displays	Pokazuj na wszystkich wyświetlaczach
 Show or Hide Bookmarks Bar	Pokaż lub ukryj pasek zakładek
 Show or Hide Side Bar	Pokaż lub ukryj pasek boczny
@@ -505,8 +503,8 @@ Speed	Szybkość
 Split Terminal	Podziel terminal
 Stage Manager and gestures	Stage Manager i gesty
 Star on GitHub	Daj gwiazdkę na GitHubie
-Start PearUI as soon as I sign in	Uruchom PearUI zaraz po zalogowaniu
-Start PearUI when you sign in	Uruchamiaj PearUI po zalogowaniu
+Start Mango OS as soon as I sign in	Uruchom Mango OS zaraz po zalogowaniu
+Start Mango OS when you sign in	Uruchamiaj Mango OS po zalogowaniu
 Startup Disk	Dysk startowy
 Startup disk	Dysk startowy
 STATUS ITEMS	ELEMENTY STANU
@@ -515,7 +513,7 @@ Storage	Magazyn
 styled	ostylowano
 Sunday	niedziela
 Support	Wsparcie
-Support PearUI	Wesprzyj PearUI
+Support Mango OS	Wesprzyj Mango OS
 Switch to an app, or start it if it isn't running	Przełącz na aplikację lub uruchom ją, jeśli nie działa
 Switch to desktop {0}	Przełącz na pulpit {0}
 Switch to window {0}	Przełącz na okno {0}
@@ -527,14 +525,14 @@ TERMINAL COMMANDS	POLECENIA TERMINALA
 Terminal opacity	Nieprzezroczystość Terminala
 Terminal shell	Powłoka Terminala
 Terminal shortcuts	Skróty Terminala
-Thank you to everyone who has helped build PearUI.	Dziękujemy wszystkim, którzy pomogli tworzyć PearUI.
+Thank you to everyone who has helped build Mango OS.	Dziękujemy wszystkim, którzy pomogli tworzyć Mango OS.
 That shortcut is already used by another app. Pick a different one.	Ten skrót jest już używany przez inną aplikację. Wybierz inny.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	Najlepsze z Maca, Linuksa i Windows na Twoim komputerze z Windows: pasek menu, Dock, wyszukiwanie i Centrum sterowania z Maca oraz skróty i powłoka z Linuksa. PearUI działa obok Eksploratora plików i nigdy nie modyfikuje plików systemowych.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Najlepsze z Maca, Linuksa i Windows na Twoim komputerze z Windows: pasek menu, Dock, wyszukiwanie i Centrum sterowania z Maca oraz skróty i powłoka z Linuksa. PearUI działa obok Eksploratora plików i nigdy nie modyfikuje plików systemowych. Rozejrzyjmy się szybko. Zajmie to mniej niż minutę.
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Klawisze używane w Terminalu PearUI. Działają, gdy terminal jest na wierzchu. Aby zmienić sposób otwierania i ukrywania terminala (Win+T), edytuj powyżej skrót „Pokaż lub ukryj Terminal”.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	Najlepsze z Maca, Linuksa i Windows na Twoim komputerze z Windows: pasek menu, Dock, wyszukiwanie i Centrum sterowania z Maca oraz skróty i powłoka z Linuksa. Mango OS działa obok Eksploratora plików i nigdy nie modyfikuje plików systemowych.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Najlepsze z Maca, Linuksa i Windows na Twoim komputerze z Windows: pasek menu, Dock, wyszukiwanie i Centrum sterowania z Maca oraz skróty i powłoka z Linuksa. Mango OS działa obok Eksploratora plików i nigdy nie modyfikuje plików systemowych. Rozejrzyjmy się szybko. Zajmie to mniej niż minutę.
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Klawisze używane w Terminalu Mango OS. Działają, gdy terminal jest na wierzchu. Aby zmienić sposób otwierania i ukrywania terminala (Win+T), edytuj powyżej skrót „Pokaż lub ukryj Terminal”.
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	Pasek menu u góry pokazuje aktywną aplikację, baterię, Wi‑Fi, głośność i zegar. Dock jest ukryty, dopóki nie przesuniesz wskaźnika do dolnej krawędzi. Najedź na niego, a ikony się powiększą. Kliknij ikonę prawym przyciskiem, aby zobaczyć więcej.
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Powłoka, z którą startuje Terminal PearUI. Jeśli wpiszesz w terminalu nazwę innej powłoki (bash, zsh, fish, pwsh…), zostanie tu zapamiętana na następny raz.
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	Pasek zadań wraca automatycznie po zamknięciu PearUI. Menu Start nadal otwiera się klawiszem Windows.
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Powłoka, z którą startuje Terminal Mango OS. Jeśli wpiszesz w terminalu nazwę innej powłoki (bash, zsh, fish, pwsh…), zostanie tu zapamiętana na następny raz.
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	Pasek zadań wraca automatycznie po zamknięciu Mango OS. Menu Start nadal otwiera się klawiszem Windows.
 The update didn't work:	Aktualizacja nie powiodła się:
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	Okna bieżącego pulpitu są numerowane w kolejności Docka, od lewej do prawej (najpierw przypięte aplikacje, potem pozostałe uruchomione; aplikacja z wieloma oknami liczy każde z nich). Alt+1 przechodzi do okna 1 … Alt+9 do okna 9, Alt+0 do okna 10. Numer bez okna nic nie robi.
 Theme	Motyw
@@ -566,7 +564,7 @@ Try Again	Spróbuj ponownie
 Turn Bluetooth on or off	Włącz lub wyłącz Bluetooth
 Turn off camera for all apps	Wyłącz kamerę dla wszystkich aplikacji
 Turn off microphone for all apps	Wyłącz mikrofon dla wszystkich aplikacji
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	Włącz „Pokazuj powiadomienia w PearUI” w Ustawienia → Pasek menu, aby zobaczyć je tutaj.
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	Włącz „Pokazuj powiadomienia w Mango OS” w Ustawienia → Pasek menu, aby zobaczyć je tutaj.
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	Włącz Stage Manager w Centrum sterowania, aby skupić się na jednej aplikacji. Przesuń wskaźnik do lewej krawędzi, aby przywrócić pozostałe. We Wszystkich aplikacjach przesuń dwoma palcami, aby zmienić stronę, i przeciągnij jedną aplikację na drugą, aby utworzyć folder.
 Turn on Transparency effects	Włącz efekty przezroczystości
 Turn this shortcut on or off	Włącz lub wyłącz ten skrót
@@ -599,22 +597,22 @@ Waiting for administrator permission…	Oczekiwanie na uprawnienia administrator
 Wallpaper	Tapeta
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	Tapety z macOS, Windows i Linuksa, pobierane z internetu. Kliknij jedną, aby ją ustawić, lub kontynuuj, aby zachować swoją.
 Welcome	Witamy
-Welcome to PearUI	Witamy w PearUI
-Welcome to PearUI…	Witamy w PearUI…
+Welcome to Mango OS	Witamy w Mango OS
+Welcome to Mango OS…	Witamy w Mango OS…
 What's new	Co nowego
 WhiteSur (Big Sur tile if no match)	WhiteSur (kafelek Big Sur, jeśli brak dopasowania)
 WhiteSur Icon (Big Sur tile if it has none)	Ikona WhiteSur (kafelek Big Sur, jeśli jej nie ma)
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	Szybko poruszaj myszą w tę i z powrotem, a wskaźnik urośnie, aby łatwo go było zauważyć.
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	Win+1 … Win+0 przełączają pulpity, Win+Shift+1 … 0 przenoszą okno
-Win+S opens PearUI search and Win+T opens the Terminal.	Win+S otwiera wyszukiwanie PearUI, a Win+T — Terminal.
+Win+S opens Mango OS search and Win+T opens the Terminal.	Win+S otwiera wyszukiwanie Mango OS, a Win+T — Terminal.
 Window	Okno
 Window previews	Podglądy okien
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	„Efekty przezroczystości” Windows są wyłączone (może je wyłączyć także Oszczędzanie baterii), więc nie można pokazać rozmycia. PearUI używa zamiast tego przezroczystych teł.
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	„Efekty przezroczystości” Windows są wyłączone (może je wyłączyć także Oszczędzanie baterii), więc nie można pokazać rozmycia. Mango OS używa zamiast tego przezroczystych teł.
 Windows are numbered like the Dock: left to right, pinned apps first	Okna są numerowane jak w Docku: od lewej do prawej, najpierw przypięte aplikacje
 Windows debloat	Odchudzanie Windows
 Windows didn't report the memory slots on this PC.	Windows nie zgłosił gniazd pamięci tego komputera.
 Windows didn't report the physical drives.	Windows nie zgłosił dysków fizycznych.
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	Windows jest znakiem towarowym grupy firm Microsoft. PearUI jest niezależnym projektem.
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	Windows jest znakiem towarowym grupy firm Microsoft. Mango OS jest niezależnym projektem.
 Windows key opens All Apps instead of Start	Klawisz Windows otwiera Wszystkie aplikacje zamiast Start
 Windows key opens All Apps instead of the Start menu	Klawisz Windows otwiera Wszystkie aplikacje zamiast menu Start
 Windows Terminal set as the default terminal	Windows Terminal ustawiony jako domyślny terminal
@@ -641,7 +639,7 @@ AC Power	Zasilanie sieciowe
 About {0}	Informacje o {0}
 Activity History	Historia aktywności
 Activity Monitor	Monitor aktywności
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Monitor aktywności to własna przeglądarka procesów PearUI w stylu Maca: użycie procesora, pamięci, energii, dysku i sieci, z przyciskiem do zakończenia procesu. Wyłącz, aby ten skrót znów otwierał Menedżera zadań systemu Windows.
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Monitor aktywności to własna przeglądarka procesów Mango OS w stylu Maca: użycie procesora, pamięci, energii, dysku i sieci, z przyciskiem do zakończenia procesu. Wyłącz, aby ten skrót znów otwierał Menedżera zadań systemu Windows.
 All Processes	Wszystkie procesy
 Alt+Tab shows the Mac app switcher	Alt+Tab pokazuje przełącznik aplikacji w stylu Maca
 Animate closing and minimizing	Animuj zamykanie i minimalizowanie
@@ -754,12 +752,12 @@ Open the winget settings file	Otwórz plik ustawień winget
 Packets in:	Pakiety przychodzące:
 Packets out:	Pakiety wychodzące:
 Path:  {0}	Ścieżka:  {0}
-PearUI App Switcher	Przełącznik aplikacji PearUI
-PearUI Dock	Dock PearUI
-PearUI Menu Bar	Pasek menu PearUI
-PearUI Power	Zasilanie PearUI
-PearUI Search	Wyszukiwanie PearUI
-PearUI Stage Manager	Stage Manager PearUI
+Mango OS App Switcher	Przełącznik aplikacji Mango OS
+Mango OS Dock	Dock Mango OS
+Mango OS Menu Bar	Pasek menu Mango OS
+Mango OS Power	Zasilanie Mango OS
+Mango OS Search	Wyszukiwanie Mango OS
+Mango OS Stage Manager	Stage Manager Mango OS
 Phone Service	Usługa telefoniczna
 Physical Memory:	Pamięć fizyczna:
 Pin an app so upgrades skip it	Przypnij aplikację, aby aktualizacje ją pomijały
@@ -810,7 +808,7 @@ Stops Windows from installing extra software or showing ads when you plug in a d
 Stops Windows from recording and uploading your activity history. Clipboard history keeps working.	Zapobiega nagrywaniu i przesyłaniu przez Windows historii aktywności. Historia schowka nadal działa.
 Stops Windows from silently installing promoted apps (games, social apps) and showing Store suggestions.	Zapobiega po cichu instalowaniu przez Windows promowanych aplikacji (gier, aplikacji społecznościowych) i pokazywaniu sugestii ze Sklepu.
 Stops Windows from using your bandwidth to upload updates to other PCs. Updates still download normally.	Zapobiega wykorzystywaniu przez Windows Twojego łącza do wysyłania aktualizacji na inne komputery. Aktualizacje nadal pobierają się normalnie.
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	Zatrzymuje usługę Wyszukiwanie Windows. Zmniejsza aktywność dysków twardych, ale wyszukiwanie plików w Eksploratorze i wyszukiwanie PearUI (pliki w folderach użytkownika) stają się znacznie wolniejsze.
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	Zatrzymuje usługę Wyszukiwanie Windows. Zmniejsza aktywność dysków twardych, ale wyszukiwanie plików w Eksploratorze i wyszukiwanie Mango OS (pliki w folderach użytkownika) stają się znacznie wolniejsze.
 Stops web results from Bing appearing in Windows Search.	Zapobiega pojawianiu się wyników Bing z internetu w wyszukiwaniu Windows.
 Stops your PC vendor from running programs or installing software at boot without asking.	Zapobiega uruchamianiu przez producenta komputera programów lub instalowaniu oprogramowania przy rozruchu bez pytania.
 Storage Sense	Czujnik pamięci
@@ -866,7 +864,7 @@ Empty	Opróżnij
 Extract	Rozpakuj
 Extracting “{0}”…	Rozpakowywanie „{0}”…
 Favorites	Ulubione
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder to własna przeglądarka plików PearUI w stylu Maca: pasek boczny z folderami i dyskami, widoki ikon i listy, pasek ścieżki, wyszukiwanie oraz Szybki podgląd klawiszem spacji. Win+E otwiera go i ponownie ukrywa, gdy jest na wierzchu. Wyłącz, aby Win+E znów otwierało Eksplorator plików systemu Windows.
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder to własna przeglądarka plików Mango OS w stylu Maca: pasek boczny z folderami i dyskami, widoki ikon i listy, pasek ścieżki, wyszukiwanie oraz Szybki podgląd klawiszem spacji. Win+E otwiera go i ponownie ukrywa, gdy jest na wierzchu. Wyłącz, aby Win+E znów otwierało Eksplorator plików systemu Windows.
 Folder	Folder
 Forward (Alt+Right)	Dalej (Alt+→)
 Kind	Rodzaj

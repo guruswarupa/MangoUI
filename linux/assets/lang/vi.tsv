@@ -6,7 +6,7 @@
 A few extras	Một vài tiện ích thêm
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	Terminal kính mờ ghi nhớ lệnh của bạn, lịch sử bảng nhớ tạm có thể tìm kiếm và xem trước cửa sổ ứng dụng khi rê chuột vào biểu tượng trên Dock.
 About	Giới thiệu
-About PearUI	Giới thiệu PearUI
+About Mango OS	Giới thiệu Mango OS
 About This PC	Giới thiệu máy tính này
 Accent color	Màu nhấn
 Actual Size	Kích thước thực
@@ -45,7 +45,7 @@ as Tiles	Dạng ô
 Automatic (Bash if installed)	Tự động (ưu tiên Bash nếu có)
 Automatically hide and show the Dock	Tự động ẩn và hiện thanh Dock
 Automatically hide and show the menu bar	Tự động ẩn và hiện thanh menu
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Dùng được trong PearUI Terminal (Win+T) với mọi shell. Gõ wg để xem danh sách này. Các tham số khác sau wg sẽ được chuyển thẳng sang winget.
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Dùng được trong Mango OS Terminal (Win+T) với mọi shell. Gõ wg để xem danh sách này. Các tham số khác sau wg sẽ được chuyển thẳng sang winget.
 Back	Quay lại
 Back (Left arrow)	Quay lại (mũi tên trái)
 Back to your original wallpaper.	Đã quay về hình nền gốc của bạn.
@@ -132,7 +132,7 @@ Couldn't copy	Không sao chép được
 Couldn't load the contributors. Check your connection and reopen this page.	Không tải được danh sách đóng góp. Kiểm tra kết nối mạng và mở lại trang này.
 Couldn't load the support links. Check your connection and reopen this page.	Không tải được liên kết ủng hộ. Kiểm tra kết nối mạng và mở lại trang này.
 Couldn't open "{0}".\n\n{1}	Không thể mở "{0}".\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	Không có kết nối mạng. Bạn có thể thử lại sau trong Cài đặt PearUI.
+Couldn't reach the internet. You can try again later from Mango OS Settings.	Không có kết nối mạng. Bạn có thể thử lại sau trong Cài đặt Mango OS.
 Couldn't set that one. Check your connection and try again.	Không thể đặt hình nền đó. Hãy kiểm tra mạng và thử lại.
 Couldn't start "{0}" as administrator.\n\n{1}	Không thể chạy "{0}" với quyền quản trị.\n\n{1}
 Cut	Cắt
@@ -179,7 +179,7 @@ Empty slots	Khe trống
 Enable the search launcher	Bật thanh tìm kiếm nhanh
 Enclosing Folder	Thư mục cha
 Enter Full Screen	Vào toàn màn hình
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	Mọi thứ đã sẵn sàng. Bạn có thể thay đổi lại bất kỳ lúc nào từ menu Pear → Cài đặt PearUI, và mở lại hướng dẫn này từ cùng menu đó.
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	Mọi thứ đã sẵn sàng. Bạn có thể thay đổi lại bất kỳ lúc nào từ menu Mango → Cài đặt Mango OS, và mở lại hướng dẫn này từ cùng menu đó.
 Expand Selection	Mở rộng vùng chọn
 Explorer	Trình duyệt tệp
 Extensions	Tiện ích mở rộng
@@ -194,7 +194,7 @@ Finding icons…	Đang tìm biểu tượng…
 Find…	Tìm…
 Finish	Hoàn tất
 Focus	Tập trung
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	Mặc định theo ngôn ngữ Windows. Khởi động lại PearUI để áp dụng ngôn ngữ cho toàn bộ giao diện.
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	Mặc định theo ngôn ngữ Windows. Khởi động lại Mango OS để áp dụng ngôn ngữ cho toàn bộ giao diện.
 Force Quit	Buộc thoát
 Force Quit…	Buộc thoát…
 Forward	Tiến tới
@@ -224,7 +224,7 @@ Help	Trợ giúp
 Hide	Ẩn
 Hide Others	Ẩn ứng dụng khác
 Hide the Windows taskbar	Ẩn thanh tác vụ Windows
-Hide the Windows taskbar while PearUI is running	Ẩn thanh tác vụ Windows khi PearUI đang chạy
+Hide the Windows taskbar while Mango OS is running	Ẩn thanh tác vụ Windows khi Mango OS đang chạy
 History	Lịch sử
 Home	Trang chủ
 Host	Tên máy
@@ -237,9 +237,9 @@ Icons from	Biểu tượng từ
 In use by {0}.	Đang dùng bởi {0}.
 Include files from your user folder (Windows Search index)	Tìm cả tệp trong thư mục người dùng (chỉ mục Windows Search)
 Installed on	Cài đặt ngày
-Installing. PearUI will restart in a moment…	Đang cài đặt. PearUI sẽ khởi động lại trong giây lát…
+Installing. Mango OS will restart in a moment…	Đang cài đặt. Mango OS sẽ khởi động lại trong giây lát…
 IP address	Địa chỉ IP
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Được phát triển vào thời gian rảnh, không quảng cáo và không theo dõi. Nếu PearUI giúp máy tính của bạn đẹp hơn, bạn có thể đóng góp để ủng hộ tác giả phát triển thêm tính năng mới.
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Được phát triển vào thời gian rảnh, không quảng cáo và không theo dõi. Nếu Mango OS giúp máy tính của bạn đẹp hơn, bạn có thể đóng góp để ủng hộ tác giả phát triển thêm tính năng mới.
 Join	Kết nối
 Jump to window 1–10 on this desktop	Nhảy tới cửa sổ 1–10 trên màn hình này
 Keep in Dock	Giữ trên Dock
@@ -296,7 +296,6 @@ Mission Control	Tổng quan cửa sổ (Mission Control)
 Mission Control (all windows)	Tổng quan cửa sổ (tất cả cửa sổ)
 Model	Kiểu máy
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	Không nhất thiết phải quyên góp. Một ngôi sao trên GitHub, báo lỗi hoặc đóng góp mã nguồn cũng rất quý giá.
-More apps by Guru Swarupa	Ứng dụng khác của Guru Swarupa
 Move Down	Xuống
 Move Earlier	Di chuyển lên trước
 Move Later	Di chuyển ra sau
@@ -361,7 +360,7 @@ Open in Terminal	Mở trong Terminal
 Open Menu Bar Settings	Mở cài đặt Thanh menu
 Open Notification Center	Mở Trung tâm thông báo
 Open Outlook calendar settings	Mở cài đặt lịch Outlook
-Open PearUI Settings	Mở Cài đặt PearUI
+Open Mango OS Settings	Mở Cài đặt Mango OS
 Open Recent…	Mở gần đây…
 Open search	Mở tìm kiếm
 Open Settings Folder	Mở thư mục cài đặt
@@ -374,7 +373,6 @@ Optional	Tùy chọn
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	Các dịch vụ nền không bắt buộc của Windows bạn có thể tắt để giải phóng RAM và CPU. Tích chọn rồi nhấn Áp dụng (Windows sẽ hỏi quyền quản trị một lần). Bỏ tích và Áp dụng để bật lại.
 Original	Gốc
 Other	Khác
-Other free and open source apps from the same developer.	Các ứng dụng miễn phí và mã nguồn mở khác từ cùng tác giả.
 Other ways to help	Cách khác để ủng hộ
 Outlook settings	Cài đặt Outlook
 Output	Thiết bị phát
@@ -382,20 +380,20 @@ Overview	Tổng quan
 Paste	Dán
 Paste and Match Style	Dán theo định dạng đích
 Pay with UPI	Thanh toán qua UPI
-Pear menu	Menu Pear
-PearUI All Apps	PearUI Tất cả ứng dụng
-PearUI Control Center	Trung tâm điều khiển PearUI
-PearUI is free and open source	PearUI miễn phí và mã nguồn mở
-PearUI is up to date ({0}).	PearUI đang ở phiên bản mới nhất ({0}).
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUI kiểm tra các bản phát hành trên GitHub vài lần mỗi ngày. Khi cập nhật, cài đặt của bạn sẽ được giữ nguyên và PearUI sẽ khởi động lại với phiên bản mới.
-PearUI Settings	Cài đặt PearUI
-PearUI Settings…	Cài đặt PearUI…
-PearUI Update	Cập nhật PearUI
-PearUI Welcome	Chào mừng đến với PearUI
-PearUI will use it for its menus, windows and settings.	PearUI sẽ dùng ngôn ngữ này cho menu, cửa sổ và cài đặt.
-PearUI Wi‑Fi Password	Mật khẩu Wi‑Fi PearUI
-PearUI {0} is available	Đã có PearUI {0}
-PearUI {0} is available.	Đã có phiên bản PearUI {0}.
+Mango menu	Menu Mango
+Mango OS All Apps	Mango OS Tất cả ứng dụng
+Mango OS Control Center	Trung tâm điều khiển Mango OS
+Mango OS is free and open source	Mango OS miễn phí và mã nguồn mở
+Mango OS is up to date ({0}).	Mango OS đang ở phiên bản mới nhất ({0}).
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OS kiểm tra các bản phát hành trên GitHub vài lần mỗi ngày. Khi cập nhật, cài đặt của bạn sẽ được giữ nguyên và Mango OS sẽ khởi động lại với phiên bản mới.
+Mango OS Settings	Cài đặt Mango OS
+Mango OS Settings…	Cài đặt Mango OS…
+Mango OS Update	Cập nhật Mango OS
+Mango OS Welcome	Chào mừng đến với Mango OS
+Mango OS will use it for its menus, windows and settings.	Mango OS sẽ dùng ngôn ngữ này cho menu, cửa sổ và cài đặt.
+Mango OS Wi‑Fi Password	Mật khẩu Wi‑Fi Mango OS
+Mango OS {0} is available	Đã có Mango OS {0}
+Mango OS {0} is available.	Đã có phiên bản Mango OS {0}.
 Performance	Hiệu năng
 Pick a wallpaper	Chọn hình nền
 Pick real macOS icons by hand (macOSicons.com)	Chọn biểu tượng macOS thủ công (macOSicons.com)
@@ -415,7 +413,7 @@ Push the pointer to the bottom edge of the screen	Đưa con trỏ chuột xuốn
 Quick Look	Xem nhanh (Quick Look)
 Quick Look: press Space on a file to preview it	Xem nhanh (Quick Look): nhấn Space vào tệp để xem trước
 Quit	Thoát
-Quit PearUI	Thoát PearUI
+Quit Mango OS	Thoát Mango OS
 Reading system information…	Đang đọc thông tin hệ thống…
 Reading the WhiteSur icon list…	Đang đọc danh sách biểu tượng WhiteSur…
 Recent Files	Tệp gần đây
@@ -440,8 +438,8 @@ Reset Terminal Shortcuts	Đặt lại phím tắt Terminal
 Reset to Defaults	Đặt lại mặc định
 Reset zoom	Đặt lại thu phóng
 Restart	Khởi động lại
-Restart PearUI	Khởi động lại PearUI
-Restart PearUI to change the language everywhere.	Khởi động lại PearUI để áp dụng ngôn ngữ cho toàn bộ giao diện.
+Restart Mango OS	Khởi động lại Mango OS
+Restart Mango OS to change the language everywhere.	Khởi động lại Mango OS để áp dụng ngôn ngữ cho toàn bộ giao diện.
 Restart to apply	Khởi động lại để áp dụng
 Restarting in {0} seconds	Khởi động lại sau {0} giây
 Restart…	Khởi động lại…
@@ -485,7 +483,7 @@ Show Full History	Hiện toàn bộ lịch sử
 Show in File Explorer	Hiện trong File Explorer
 Show in Folder	Hiện trong thư mục
 Show More Options…	Hiển thị thêm tùy chọn…
-Show notifications in PearUI instead of Windows' pop-ups	Hiển thị thông báo theo kiểu PearUI thay cho thông báo của Windows
+Show notifications in Mango OS instead of Windows' pop-ups	Hiển thị thông báo theo kiểu Mango OS thay cho thông báo của Windows
 Show on all displays	Hiển thị trên tất cả màn hình
 Show or Hide Bookmarks Bar	Hiện hoặc ẩn thanh dấu trang
 Show or Hide Side Bar	Hiện hoặc ẩn thanh bên
@@ -520,8 +518,8 @@ Split Terminal	Chia đôi Terminal
 Stage Manager	Quản lý màn hình
 Stage Manager and gestures	Quản lý màn hình và cử chỉ
 Star on GitHub	Gắn sao trên GitHub
-Start PearUI as soon as I sign in	Khởi động PearUI ngay khi đăng nhập
-Start PearUI when you sign in	Khởi động PearUI cùng Windows
+Start Mango OS as soon as I sign in	Khởi động Mango OS ngay khi đăng nhập
+Start Mango OS when you sign in	Khởi động Mango OS cùng Windows
 Startup Disk	Ổ đĩa khởi động
 Startup disk	Ổ đĩa khởi động
 STATUS ITEMS	BIỂU TƯỢNG TRẠNG THÁI
@@ -530,7 +528,7 @@ Storage	Lưu trữ
 styled	đã áp dụng giao diện
 Sunday	Chủ nhật
 Support	Ủng hộ
-Support PearUI	Ủng hộ PearUI
+Support Mango OS	Ủng hộ Mango OS
 Switch to an app, or start it if it isn't running	Chuyển sang ứng dụng, hoặc mở nếu chưa chạy
 Switch to desktop {0}	Chuyển sang màn hình ảo {0}
 Switch to window {0}	Chuyển sang cửa sổ {0}
@@ -544,14 +542,14 @@ TERMINAL COMMANDS	LỆNH TERMINAL
 Terminal opacity	Độ mờ Terminal
 Terminal shell	Shell của Terminal
 Terminal shortcuts	Phím tắt Terminal
-Thank you to everyone who has helped build PearUI.	Cảm ơn tất cả những người đã góp sức xây dựng PearUI.
+Thank you to everyone who has helped build Mango OS.	Cảm ơn tất cả những người đã góp sức xây dựng Mango OS.
 That shortcut is already used by another app. Pick a different one.	Phím tắt này đã bị ứng dụng khác sử dụng. Hãy chọn phím tắt khác.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	Kết hợp những điểm hay nhất của Mac, Linux và Windows ngay trên PC Windows của bạn: thanh menu, Dock, tìm kiếm và Trung tâm điều khiển kiểu Mac cùng phím tắt và shell kiểu Linux. PearUI chạy song song với File Explorer và không sửa tệp hệ thống.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Kết hợp những điểm hay nhất của Mac, Linux và Windows ngay trên PC Windows của bạn: thanh menu, Dock, tìm kiếm và Trung tâm điều khiển kiểu Mac cùng phím tắt và shell kiểu Linux. PearUI chạy song song với File Explorer và không sửa tệp hệ thống. Hãy xem qua một lượt — chưa tới một phút đâu.
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Các phím dùng bên trong PearUI Terminal khi cửa sổ đang được chọn. Để đổi phím mở/ẩn Terminal (Win+T), hãy sửa phím tắt "Hiện hoặc ẩn Terminal" ở mục trên.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	Kết hợp những điểm hay nhất của Mac, Linux và Windows ngay trên PC Windows của bạn: thanh menu, Dock, tìm kiếm và Trung tâm điều khiển kiểu Mac cùng phím tắt và shell kiểu Linux. Mango OS chạy song song với File Explorer và không sửa tệp hệ thống.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Kết hợp những điểm hay nhất của Mac, Linux và Windows ngay trên PC Windows của bạn: thanh menu, Dock, tìm kiếm và Trung tâm điều khiển kiểu Mac cùng phím tắt và shell kiểu Linux. Mango OS chạy song song với File Explorer và không sửa tệp hệ thống. Hãy xem qua một lượt — chưa tới một phút đâu.
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Các phím dùng bên trong Mango OS Terminal khi cửa sổ đang được chọn. Để đổi phím mở/ẩn Terminal (Win+T), hãy sửa phím tắt "Hiện hoặc ẩn Terminal" ở mục trên.
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	Thanh menu ở trên hiển thị ứng dụng đang mở, pin, Wi‑Fi, âm lượng và đồng hồ. Thanh Dock tự ẩn cho đến khi bạn đưa chuột xuống cạnh dưới. Rê chuột vào để phóng to biểu tượng, chuột phải để xem thêm tùy chọn.
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Shell mặc định khi mở PearUI Terminal. Nếu bạn gõ tên shell khác trong terminal (bash, zsh, fish, pwsh…), lựa chọn đó sẽ được ghi nhớ cho lần sau.
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	Thanh tác vụ sẽ tự hiện lại khi bạn thoát PearUI. Menu Start vẫn mở được bằng phím Windows.
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Shell mặc định khi mở Mango OS Terminal. Nếu bạn gõ tên shell khác trong terminal (bash, zsh, fish, pwsh…), lựa chọn đó sẽ được ghi nhớ cho lần sau.
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	Thanh tác vụ sẽ tự hiện lại khi bạn thoát Mango OS. Menu Start vẫn mở được bằng phím Windows.
 The update didn't work:	Cập nhật không thành công:
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	Các cửa sổ trên màn hình ảo hiện tại được đánh số theo thứ tự trên Dock từ trái sang phải. Alt+1 nhảy tới cửa sổ 1 … Alt+9 tới cửa sổ 9, Alt+0 tới cửa sổ 10.
 Theme	Chủ đề
@@ -583,7 +581,7 @@ Try Again	Thử lại
 Turn Bluetooth on or off	Bật hoặc tắt Bluetooth
 Turn off camera for all apps	Tắt máy ảnh cho mọi ứng dụng
 Turn off microphone for all apps	Tắt micrô cho mọi ứng dụng
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	Bật "Hiển thị thông báo theo kiểu PearUI" trong Cài đặt → Thanh menu để xem tại đây.
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	Bật "Hiển thị thông báo theo kiểu Mango OS" trong Cài đặt → Thanh menu để xem tại đây.
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	Bật Quản lý màn hình trong Trung tâm điều khiển để tập trung một ứng dụng. Đưa chuột sang cạnh trái để hiện lại các ứng dụng khác. Trong Tất cả ứng dụng, vuốt hai ngón để chuyển trang và kéo ứng dụng chồng lên nhau để tạo thư mục.
 Turn on Transparency effects	Bật hiệu ứng trong suốt
 Turn this shortcut on or off	Bật hoặc tắt phím tắt này
@@ -616,24 +614,24 @@ Waiting for administrator permission…	Đang chờ quyền quản trị…
 Wallpaper	Hình nền
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	Hình nền từ macOS, Windows và Linux tải từ internet. Nhấp vào ảnh để đặt làm hình nền, hoặc nhấn Tiếp tục để giữ hình nền hiện tại.
 Welcome	Chào mừng
-Welcome to PearUI	Chào mừng đến với PearUI
-Welcome to PearUI…	Chào mừng đến với PearUI…
+Welcome to Mango OS	Chào mừng đến với Mango OS
+Welcome to Mango OS…	Chào mừng đến với Mango OS…
 What's new	Có gì mới
 WhiteSur (Big Sur tile if no match)	WhiteSur (dùng Big Sur nếu không khớp)
 WhiteSur Icon (Big Sur tile if it has none)	Biểu tượng WhiteSur (dùng Big Sur nếu không có)
 Wi-Fi	Wi-Fi
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	Lắc nhanh chuột qua lại để phóng to con trỏ cho dễ nhìn thấy.
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	Win+1 … Win+0 chuyển màn hình ảo, Win+Shift+1 … 0 chuyển cửa sổ sang
-Win+S opens PearUI search and Win+T opens the Terminal.	Win+S mở tìm kiếm PearUI và Win+T mở Terminal.
+Win+S opens Mango OS search and Win+T opens the Terminal.	Win+S mở tìm kiếm Mango OS và Win+T mở Terminal.
 Window	Cửa sổ
 Window previews	Xem trước cửa sổ
 Windows	Windows
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	Hiệu ứng trong suốt của Windows đang tắt (chế độ Tiết kiệm pin cũng có thể tắt), nên không hiển thị được hiệu ứng mờ. PearUI sẽ dùng nền bán trong suốt thay thế.
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	Hiệu ứng trong suốt của Windows đang tắt (chế độ Tiết kiệm pin cũng có thể tắt), nên không hiển thị được hiệu ứng mờ. Mango OS sẽ dùng nền bán trong suốt thay thế.
 Windows are numbered like the Dock: left to right, pinned apps first	Cửa sổ được đánh số theo thứ tự Dock: từ trái sang phải, ứng dụng đã ghim trước
 Windows debloat	Tinh gọn Windows
 Windows didn't report the memory slots on this PC.	Windows không báo cáo thông tin khe cắm RAM của máy này.
 Windows didn't report the physical drives.	Windows không báo cáo thông tin ổ đĩa vật lý.
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	Windows là nhãn hiệu của tập đoàn Microsoft. PearUI là một dự án độc lập.
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	Windows là nhãn hiệu của tập đoàn Microsoft. Mango OS là một dự án độc lập.
 Windows key opens All Apps instead of Start	Phím Windows mở Tất cả ứng dụng thay cho Start
 Windows key opens All Apps instead of the Start menu	Phím Windows mở Tất cả ứng dụng thay cho menu Start
 Windows Terminal set as the default terminal	Đã đặt Windows Terminal làm terminal mặc định
@@ -697,7 +695,7 @@ Disables hibernation and frees the hibernation file (several GB). Also turns off
 svchost.exe splitting	Gộp tiến trình svchost.exe
 Runs services in fewer svchost processes to save a little memory. Best on PCs with 12 GB of RAM or less. Needs a restart. Can interfere with Xbox services.	Chạy các dịch vụ trong ít tiến trình svchost hơn để tiết kiệm RAM. Phù hợp nhất cho máy từ 12 GB RAM trở xuống. Cần khởi động lại. Có thể ảnh hưởng dịch vụ Xbox.
 Windows Search indexing	Lập chỉ mục Tìm kiếm Windows
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	Tắt dịch vụ Windows Search. Giảm hoạt động ổ đĩa trên ổ cứng HDD, nhưng tìm tệp trong Explorer và PearUI sẽ chậm hơn nhiều.
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	Tắt dịch vụ Windows Search. Giảm hoạt động ổ đĩa trên ổ cứng HDD, nhưng tìm tệp trong Explorer và Mango OS sẽ chậm hơn nhiều.
 Clean sidebar: hide Gallery and OneDrive	Thanh bên gọn gàng: ẩn Thư viện và OneDrive
 Takes Gallery and the OneDrive entry out of File Explorer's left sidebar, leaving Home, Desktop, Downloads, Documents, This PC and Network, much like Finder's sidebar.	Ẩn Thư viện (Gallery) và OneDrive khỏi thanh bên trái của File Explorer, chỉ giữ lại Trang chủ, Màn hình nền, Tải xuống, Tài liệu, Máy tính này và Mạng giống thanh bên của Finder.
 Hide file extensions	Ẩn phần mở rộng tệp
@@ -731,12 +729,12 @@ Show the winget version	Hiển thị phiên bản winget
 Alt+Tab shows the Mac app switcher	Alt+Tab hiển thị trình chuyển ứng dụng kiểu Mac
 Hold Alt and press Tab to pick an app, like Cmd+Tab on a Mac. Tab or the arrow keys move the selection, Shift+Tab goes back, Q quits the app, H hides it, Esc cancels. Turn this off to get the Windows window switcher back.	Giữ Alt và nhấn Tab để chọn ứng dụng, giống Cmd+Tab trên Mac. Nhấn Tab hoặc phím mũi tên để di chuyển, Shift+Tab để lùi lại, Q để thoát ứng dụng, H để ẩn, Esc để hủy. Tắt mục này để dùng lại trình chuyển cửa sổ của Windows.
 Ctrl+Shift+Esc opens Activity Monitor instead of Task Manager	Ctrl+Shift+Esc mở Trình giám sát hoạt động thay cho Task Manager
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Trình giám sát hoạt động là trình xem tiến trình của PearUI theo phong cách Mac: theo dõi CPU, bộ nhớ, năng lượng, ổ đĩa và mạng kèm nút thoát tiến trình. Tắt mục này để dùng lại Task Manager của Windows với phím tắt đó.
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Trình giám sát hoạt động là trình xem tiến trình của Mango OS theo phong cách Mac: theo dõi CPU, bộ nhớ, năng lượng, ổ đĩa và mạng kèm nút thoát tiến trình. Tắt mục này để dùng lại Task Manager của Windows với phím tắt đó.
 Mac window buttons: red, yellow and green on every window	Nút cửa sổ kiểu Mac: đỏ, vàng, xanh trên mọi cửa sổ
 Replaces the Windows minimize, maximize and close buttons at the top right of each window with the Mac ones. Turn this off to get the Windows buttons back.	Thay thế các nút thu nhỏ, phóng to và đóng của Windows ở góc trên bên phải mỗi cửa sổ bằng nút kiểu Mac. Tắt mục này để quay về nút Windows mặc định.
 Put them inside each app (recommended)	Gắn trực tiếp vào từng ứng dụng (khuyên dùng)
 Loads a small helper into ordinary apps so every window gets the buttons, not only the one in front. Games are never touched. If an app misbehaves, turn this off for a simpler overlay on the front window only.	Nạp một tệp hỗ trợ nhỏ vào các ứng dụng thông thường để mọi cửa sổ đều có nút kiểu Mac, không chỉ cửa sổ đang mở trên cùng. Không can thiệp vào game. Nếu ứng dụng nào gặp lỗi hiển thị, hãy tắt tùy chọn này để chỉ phủ nút lên cửa sổ đang chọn.
-PearUI App Switcher	Trình chuyển ứng dụng PearUI
+Mango OS App Switcher	Trình chuyển ứng dụng Mango OS
 Activity Monitor	Trình giám sát hoạt động
 All Processes	Tất cả tiến trình
 Quit the selected process	Thoát tiến trình đang chọn
@@ -840,11 +838,11 @@ Quit {0}	Thoát {0}
 {0} Help	Trợ giúp {0}
 App	ứng dụng
 Background apps ({0})	Ứng dụng chạy nền ({0})
-PearUI Dock	Thanh Dock PearUI
-PearUI Search	Tìm kiếm PearUI
-PearUI Menu Bar	Thanh menu PearUI
-PearUI Power	Nguồn PearUI
-PearUI Stage Manager	Quản lý màn hình PearUI
+Mango OS Dock	Thanh Dock Mango OS
+Mango OS Search	Tìm kiếm Mango OS
+Mango OS Menu Bar	Thanh menu Mango OS
+Mango OS Power	Nguồn Mango OS
+Mango OS Stage Manager	Quản lý màn hình Mango OS
 Animate closing and minimizing	Hiệu ứng khi đóng và thu nhỏ
 Closing fades the window out; minimizing pulls it into its Dock icon like the genie effect on a Mac. Turn this off if it ever feels slow.	Khi đóng sẽ làm mờ dần cửa sổ; khi thu nhỏ sẽ hút cửa sổ vào biểu tượng trên Dock giống hiệu ứng Genie trên Mac. Tắt tùy chọn này nếu thấy chậm.
 How long the pointer must stay at the top edge. Raise this if the bar appears by accident.	Thời gian giữ con trỏ ở mép trên màn hình. Tăng lên nếu thanh menu hay tự hiện ngoài ý muốn.
@@ -870,7 +868,7 @@ Empty	Dọn sạch
 Extract	Giải nén
 Extracting “{0}”…	Đang giải nén “{0}”…
 Favorites	Mục yêu thích
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder là trình quản lý tệp riêng của PearUI theo phong cách Mac: thanh bên chứa thư mục và ổ đĩa, chế độ xem biểu tượng và danh sách, thanh đường dẫn, tìm kiếm và Xem nhanh bằng phím Cách. Nhấn Win+E để mở (hoặc ẩn nếu đang mở phía trước). Tắt tùy chọn này để Win+E mở lại File Explorer của Windows.
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder là trình quản lý tệp riêng của Mango OS theo phong cách Mac: thanh bên chứa thư mục và ổ đĩa, chế độ xem biểu tượng và danh sách, thanh đường dẫn, tìm kiếm và Xem nhanh bằng phím Cách. Nhấn Win+E để mở (hoặc ẩn nếu đang mở phía trước). Tắt tùy chọn này để Win+E mở lại File Explorer của Windows.
 Folder	Thư mục
 Forward (Alt+Right)	Đi tiếp (Alt+→)
 Kind	Loại

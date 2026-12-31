@@ -3,8 +3,8 @@ obj/
 *.user
 .vs/
 dist/
-*.pearui-backup
-windows/native/PearHook/out/
+*.mango-backup
+windows/native/MangoHook/out/
 
 # WPF design-time build leftovers
 *_wpftmp.csproj

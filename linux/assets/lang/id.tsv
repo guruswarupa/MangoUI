@@ -6,7 +6,7 @@
 A few extras	Beberapa ekstra
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	Terminal buram yang mengingat perintah Anda, riwayat papan klip yang dapat dicari, dan pratinjau jendela aplikasi saat Anda mengarahkan ke ikonnya di Dock.
 About	Tentang
-About PearUI	Tentang PearUI
+About Mango OS	Tentang Mango OS
 About This PC	Tentang PC Ini
 Accent color	Warna aksen
 Actual Size	Ukuran Sebenarnya
@@ -45,7 +45,7 @@ as Tiles	sebagai Ubin
 Automatic (Bash if installed)	Otomatis (Bash jika terpasang)
 Automatically hide and show the Dock	Sembunyikan dan tampilkan Dock secara otomatis
 Automatically hide and show the menu bar	Sembunyikan dan tampilkan bilah menu secara otomatis
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Tersedia di Terminal PearUI (Win+T), di shell apa pun. Ketik wg saja untuk melihat daftar ini di sana. Apa pun setelah wg diteruskan langsung ke winget.
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Tersedia di Terminal Mango OS (Win+T), di shell apa pun. Ketik wg saja untuk melihat daftar ini di sana. Apa pun setelah wg diteruskan langsung ke winget.
 Back	Kembali
 Back (Left arrow)	Kembali (panah kiri)
 Back to your original wallpaper.	Kembali ke wallpaper asli Anda.
@@ -131,7 +131,7 @@ Couldn't copy	Tidak dapat menyalin
 Couldn't load the contributors. Check your connection and reopen this page.	Tidak dapat memuat kontributor. Periksa koneksi Anda dan buka kembali halaman ini.
 Couldn't load the support links. Check your connection and reopen this page.	Tidak dapat memuat tautan dukungan. Periksa koneksi Anda dan buka kembali halaman ini.
 Couldn't open "{0}".\n\n{1}	Tidak dapat membuka "{0}".\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	Tidak dapat terhubung ke internet. Anda dapat mencoba lagi nanti dari Pengaturan PearUI.
+Couldn't reach the internet. You can try again later from Mango OS Settings.	Tidak dapat terhubung ke internet. Anda dapat mencoba lagi nanti dari Pengaturan Mango OS.
 Couldn't set that one. Check your connection and try again.	Tidak dapat menetapkan yang itu. Periksa koneksi Anda dan coba lagi.
 Couldn't start "{0}" as administrator.\n\n{1}	Tidak dapat memulai "{0}" sebagai administrator.\n\n{1}
 Cut	Potong
@@ -170,7 +170,7 @@ Empty slots	Slot kosong
 Enable the search launcher	Aktifkan peluncur pencarian
 Enclosing Folder	Folder Induk
 Enter Full Screen	Masuk Layar Penuh
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	Semuanya sudah siap. Anda dapat mengubah semua ini nanti dari menu pir → Pengaturan PearUI, dan memunculkan tur ini lagi dari menu yang sama.
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	Semuanya sudah siap. Anda dapat mengubah semua ini nanti dari menu pir → Pengaturan Mango OS, dan memunculkan tur ini lagi dari menu yang sama.
 Expand Selection	Perluas Pilihan
 Explorer	Penjelajah
 Extensions	Ekstensi
@@ -183,7 +183,7 @@ Finding icons…	Mencari ikon…
 Find…	Cari…
 Finish	Selesai
 Focus	Fokus
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	Mengikuti bahasa Windows secara default. Mulai ulang PearUI untuk mengubah bahasa di mana-mana.
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	Mengikuti bahasa Windows secara default. Mulai ulang Mango OS untuk mengubah bahasa di mana-mana.
 Force Quit…	Paksa Keluar…
 Forward	Maju
 Full charge capacity	Kapasitas pengisian penuh
@@ -210,7 +210,7 @@ Help	Bantuan
 Hide	Sembunyikan
 Hide Others	Sembunyikan Lainnya
 Hide the Windows taskbar	Sembunyikan bilah tugas Windows
-Hide the Windows taskbar while PearUI is running	Sembunyikan bilah tugas Windows saat PearUI berjalan
+Hide the Windows taskbar while Mango OS is running	Sembunyikan bilah tugas Windows saat Mango OS berjalan
 History	Riwayat
 Home	Beranda
 HOT CORNERS	SUDUT AKTIF
@@ -222,9 +222,9 @@ Icons from	Ikon dari
 In use by {0}.	Digunakan oleh {0}.
 Include files from your user folder (Windows Search index)	Sertakan file dari folder pengguna Anda (indeks Windows Search)
 Installed on	Dipasang pada
-Installing. PearUI will restart in a moment…	Memasang. PearUI akan dimulai ulang sebentar lagi…
+Installing. Mango OS will restart in a moment…	Memasang. Mango OS akan dimulai ulang sebentar lagi…
 IP address	Alamat IP
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Dibuat di waktu luang, tanpa iklan dan tanpa pelacakan. Jika PearUI membuat desktop Anda lebih bagus, Anda dapat membantu menjaganya terus berjalan dengan sumbangan. Setiap bantuan berguna untuk pengembangan dan fitur baru.
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Dibuat di waktu luang, tanpa iklan dan tanpa pelacakan. Jika Mango OS membuat desktop Anda lebih bagus, Anda dapat membantu menjaganya terus berjalan dengan sumbangan. Setiap bantuan berguna untuk pengembangan dan fitur baru.
 Join	Bergabung
 Jump to window 1–10 on this desktop	Lompat ke jendela 1–10 di desktop ini
 Keep in Dock	Simpan di Dock
@@ -276,7 +276,6 @@ Minimize	Minimalkan
 Minimize window	Minimalkan jendela
 Mission Control (all windows)	Mission Control (semua jendela)
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	Uang bukan satu-satunya cara. Sebuah bintang, laporan bug, atau pull request sama membantunya.
-More apps by Guru Swarupa	Aplikasi lain oleh Guru Swarupa
 Move Down	Pindah ke Bawah
 Move Earlier	Pindah Lebih Awal
 Move Later	Pindah Lebih Akhir
@@ -341,7 +340,7 @@ Open in Terminal	Buka di Terminal
 Open Menu Bar Settings	Buka Pengaturan Bilah Menu
 Open Notification Center	Buka Pusat Notifikasi
 Open Outlook calendar settings	Buka pengaturan kalender Outlook
-Open PearUI Settings	Buka Pengaturan PearUI
+Open Mango OS Settings	Buka Pengaturan Mango OS
 Open Recent…	Buka Terbaru…
 Open search	Buka pencarian
 Open Settings Folder	Buka Folder Pengaturan
@@ -354,7 +353,6 @@ Optional	Opsional
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	Layanan latar belakang Windows opsional yang dapat Anda matikan untuk membebaskan memori dan CPU. Centang layanan lalu tekan Terapkan. Windows meminta izin administrator satu kali. Hapus centang dan Terapkan untuk menyalakan kembali layanan.
 Original	Asli
 Other	Lainnya
-Other free and open source apps from the same developer.	Aplikasi gratis dan sumber terbuka lainnya dari pengembang yang sama.
 Other ways to help	Cara lain untuk membantu
 Outlook settings	Pengaturan Outlook
 Output	Keluaran
@@ -362,20 +360,20 @@ Overview	Ikhtisar
 Paste	Tempel
 Paste and Match Style	Tempel dan Sesuaikan Gaya
 Pay with UPI	Bayar dengan UPI
-Pear menu	Menu pir
-PearUI All Apps	PearUI Semua Aplikasi
-PearUI Control Center	Pusat Kontrol PearUI
-PearUI is free and open source	PearUI gratis dan sumber terbuka
-PearUI is up to date ({0}).	PearUI sudah terbaru ({0}).
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUI memeriksa rilisnya di GitHub beberapa kali sehari. Memperbarui menjaga pengaturan Anda dan memulai ulang PearUI dengan versi baru.
-PearUI Settings	Pengaturan PearUI
-PearUI Settings…	Pengaturan PearUI…
-PearUI Update	Pembaruan PearUI
-PearUI Welcome	Selamat Datang di PearUI
-PearUI will use it for its menus, windows and settings.	PearUI akan memakainya di menu, jendela, dan pengaturannya.
-PearUI Wi‑Fi Password	Kata Sandi Wi‑Fi PearUI
-PearUI {0} is available	PearUI {0} tersedia
-PearUI {0} is available.	PearUI {0} tersedia.
+Mango menu	Menu pir
+Mango OS All Apps	Mango OS Semua Aplikasi
+Mango OS Control Center	Pusat Kontrol Mango OS
+Mango OS is free and open source	Mango OS gratis dan sumber terbuka
+Mango OS is up to date ({0}).	Mango OS sudah terbaru ({0}).
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OS memeriksa rilisnya di GitHub beberapa kali sehari. Memperbarui menjaga pengaturan Anda dan memulai ulang Mango OS dengan versi baru.
+Mango OS Settings	Pengaturan Mango OS
+Mango OS Settings…	Pengaturan Mango OS…
+Mango OS Update	Pembaruan Mango OS
+Mango OS Welcome	Selamat Datang di Mango OS
+Mango OS will use it for its menus, windows and settings.	Mango OS akan memakainya di menu, jendela, dan pengaturannya.
+Mango OS Wi‑Fi Password	Kata Sandi Wi‑Fi Mango OS
+Mango OS {0} is available	Mango OS {0} tersedia
+Mango OS {0} is available.	Mango OS {0} tersedia.
 Performance	Kinerja
 Pick a wallpaper	Pilih wallpaper
 Pick real macOS icons by hand (macOSicons.com)	Pilih ikon macOS asli secara manual (macOSicons.com)
@@ -394,7 +392,7 @@ Push the pointer into a corner of the screen to trigger an action. Mission Contr
 Push the pointer to the bottom edge of the screen	Dorong penunjuk ke tepi bawah layar
 Quick Look: press Space on a file to preview it	Quick Look: tekan Spasi pada file untuk meninjaunya
 Quit	Keluar
-Quit PearUI	Keluar dari PearUI
+Quit Mango OS	Keluar dari Mango OS
 Reading system information…	Membaca informasi sistem…
 Reading the WhiteSur icon list…	Membaca daftar ikon WhiteSur…
 Recent Files	File Terbaru
@@ -418,8 +416,8 @@ Reset All Icons to the Apps' Own	Atur Ulang Semua Ikon ke Ikon Bawaan Aplikasi
 Reset Terminal Shortcuts	Atur Ulang Pintasan Terminal
 Reset to Defaults	Atur Ulang ke Bawaan
 Reset zoom	Atur ulang zoom
-Restart PearUI	Mulai Ulang PearUI
-Restart PearUI to change the language everywhere.	Mulai ulang PearUI untuk mengubah bahasa di mana-mana.
+Restart Mango OS	Mulai Ulang Mango OS
+Restart Mango OS to change the language everywhere.	Mulai ulang Mango OS untuk mengubah bahasa di mana-mana.
 Restart to apply	Mulai ulang untuk menerapkan
 Restart…	Mulai Ulang…
 Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items.	Klik kanan file, folder, atau ruang kosong untuk menu yang lebih sederhana: Buka, Quick Look, Pindahkan ke Tempat Sampah, Dapatkan Info, Folder Baru, dan lainnya. Pilih Tampilkan Opsi Lainnya, atau tahan Shift saat klik kanan, untuk menu Windows lengkap dengan item tambahan setiap aplikasi.
@@ -461,7 +459,7 @@ Show Full History	Tampilkan Riwayat Lengkap
 Show in File Explorer	Tampilkan di File Explorer
 Show in Folder	Tampilkan di Folder
 Show More Options…	Tampilkan Opsi Lainnya…
-Show notifications in PearUI instead of Windows' pop-ups	Tampilkan notifikasi di PearUI, bukan pop-up Windows
+Show notifications in Mango OS instead of Windows' pop-ups	Tampilkan notifikasi di Mango OS, bukan pop-up Windows
 Show on all displays	Tampilkan di semua layar
 Show or Hide Bookmarks Bar	Tampilkan atau Sembunyikan Bilah Markah
 Show or Hide Side Bar	Tampilkan atau Sembunyikan Bilah Samping
@@ -492,8 +490,8 @@ Speed	Kecepatan
 Split Terminal	Pisahkan Terminal
 Stage Manager and gestures	Stage Manager dan gestur
 Star on GitHub	Beri Bintang di GitHub
-Start PearUI as soon as I sign in	Mulai PearUI begitu saya masuk
-Start PearUI when you sign in	Mulai PearUI saat saya masuk
+Start Mango OS as soon as I sign in	Mulai Mango OS begitu saya masuk
+Start Mango OS when you sign in	Mulai Mango OS saat saya masuk
 Startup Disk	Disk Startup
 Startup disk	Disk startup
 STATUS ITEMS	ITEM STATUS
@@ -502,7 +500,7 @@ Storage	Penyimpanan
 styled	bergaya
 Sunday	Minggu
 Support	Dukungan
-Support PearUI	Dukung PearUI
+Support Mango OS	Dukung Mango OS
 Switch to an app, or start it if it isn't running	Beralih ke aplikasi, atau jalankan jika belum berjalan
 Switch to desktop {0}	Beralih ke desktop {0}
 Switch to window {0}	Beralih ke jendela {0}
@@ -515,14 +513,14 @@ TERMINAL COMMANDS	PERINTAH TERMINAL
 Terminal opacity	Opasitas Terminal
 Terminal shell	Shell Terminal
 Terminal shortcuts	Pintasan Terminal
-Thank you to everyone who has helped build PearUI.	Terima kasih kepada semua yang telah membantu membangun PearUI.
+Thank you to everyone who has helped build Mango OS.	Terima kasih kepada semua yang telah membantu membangun Mango OS.
 That shortcut is already used by another app. Pick a different one.	Pintasan itu sudah dipakai aplikasi lain. Pilih yang berbeda.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	Yang terbaik dari Mac, Linux, dan Windows di PC Windows Anda: bilah menu, Dock, pencarian, dan Pusat Kontrol dari Mac, serta pintasan dan shell dari Linux. PearUI berjalan berdampingan dengan File Explorer dan tidak pernah mengubah file sistem.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Yang terbaik dari Mac, Linux, dan Windows di PC Windows Anda: bilah menu, Dock, pencarian, dan Pusat Kontrol dari Mac, serta pintasan dan shell dari Linux. PearUI berjalan berdampingan dengan File Explorer dan tidak pernah mengubah file sistem. Mari kita lihat-lihat sebentar. Tidak sampai satu menit.
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Tombol yang dipakai di dalam Terminal PearUI. Berfungsi saat terminal berada di depan. Untuk mengubah cara terminal dibuka dan disembunyikan (Win+T), edit pintasan “Tampilkan atau sembunyikan Terminal” di atas.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	Yang terbaik dari Mac, Linux, dan Windows di PC Windows Anda: bilah menu, Dock, pencarian, dan Pusat Kontrol dari Mac, serta pintasan dan shell dari Linux. Mango OS berjalan berdampingan dengan File Explorer dan tidak pernah mengubah file sistem.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	Yang terbaik dari Mac, Linux, dan Windows di PC Windows Anda: bilah menu, Dock, pencarian, dan Pusat Kontrol dari Mac, serta pintasan dan shell dari Linux. Mango OS berjalan berdampingan dengan File Explorer dan tidak pernah mengubah file sistem. Mari kita lihat-lihat sebentar. Tidak sampai satu menit.
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Tombol yang dipakai di dalam Terminal Mango OS. Berfungsi saat terminal berada di depan. Untuk mengubah cara terminal dibuka dan disembunyikan (Win+T), edit pintasan “Tampilkan atau sembunyikan Terminal” di atas.
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	Bilah menu di atas menampilkan aplikasi aktif, baterai, Wi‑Fi, volume, dan jam. Dock tersembunyi sampai Anda mendorong penunjuk ke tepi bawah. Arahkan ke sana dan ikon membesar. Klik kanan ikon mana pun untuk opsi lainnya.
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Shell yang dipakai Terminal PearUI saat dimulai. Jika Anda mengetik nama shell lain di terminal (bash, zsh, fish, pwsh…), nama itu diingat di sini untuk lain kali.
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	Bilah tugas kembali otomatis saat Anda keluar dari PearUI. Menu Start tetap terbuka dengan tombol Windows.
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Shell yang dipakai Terminal Mango OS saat dimulai. Jika Anda mengetik nama shell lain di terminal (bash, zsh, fish, pwsh…), nama itu diingat di sini untuk lain kali.
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	Bilah tugas kembali otomatis saat Anda keluar dari Mango OS. Menu Start tetap terbuka dengan tombol Windows.
 The update didn't work:	Pembaruan tidak berhasil:
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	Jendela desktop saat ini diberi nomor menurut urutan Dock, dari kiri ke kanan (aplikasi yang disematkan lebih dulu, lalu aplikasi berjalan lainnya; aplikasi dengan beberapa jendela dihitung per jendela). Alt+1 melompat ke jendela 1 … Alt+9 ke jendela 9, Alt+0 ke jendela 10. Nomor tanpa jendela tidak melakukan apa-apa.
 Theme	Tema
@@ -554,7 +552,7 @@ Try Again	Coba Lagi
 Turn Bluetooth on or off	Hidupkan atau matikan Bluetooth
 Turn off camera for all apps	Matikan kamera untuk semua aplikasi
 Turn off microphone for all apps	Matikan mikrofon untuk semua aplikasi
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	Aktifkan “Tampilkan notifikasi di PearUI” di Pengaturan → Bilah Menu untuk melihatnya di sini.
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	Aktifkan “Tampilkan notifikasi di Mango OS” di Pengaturan → Bilah Menu untuk melihatnya di sini.
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	Aktifkan Stage Manager di Pusat Kontrol untuk menjaga satu aplikasi tetap fokus. Dorong penunjuk ke tepi kiri untuk memunculkan yang lain. Di Semua Aplikasi, gesek dengan dua jari untuk berganti halaman dan seret satu aplikasi ke aplikasi lain untuk membuat folder.
 Turn on Transparency effects	Aktifkan efek Transparansi
 Turn this shortcut on or off	Aktifkan atau nonaktifkan pintasan ini
@@ -584,22 +582,22 @@ Volumes	Volume
 Waiting for administrator permission…	Menunggu izin administrator…
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	Wallpaper dari macOS, Windows, dan Linux, diambil dari internet. Klik salah satu untuk menetapkannya, atau lanjutkan untuk mempertahankan wallpaper Anda.
 Welcome	Selamat Datang
-Welcome to PearUI	Selamat Datang di PearUI
-Welcome to PearUI…	Selamat Datang di PearUI…
+Welcome to Mango OS	Selamat Datang di Mango OS
+Welcome to Mango OS…	Selamat Datang di Mango OS…
 What's new	Yang baru
 WhiteSur (Big Sur tile if no match)	WhiteSur (ubin Big Sur jika tidak cocok)
 WhiteSur Icon (Big Sur tile if it has none)	Ikon WhiteSur (ubin Big Sur jika tidak ada)
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	Goyangkan mouse bolak-balik dengan cepat dan penunjuk membesar sehingga mudah dilihat.
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	Win+1 … Win+0 mengganti desktop, Win+Shift+1 … 0 memindahkan jendela
-Win+S opens PearUI search and Win+T opens the Terminal.	Win+S membuka pencarian PearUI dan Win+T membuka Terminal.
+Win+S opens Mango OS search and Win+T opens the Terminal.	Win+S membuka pencarian Mango OS dan Win+T membuka Terminal.
 Window	Jendela
 Window previews	Pratinjau jendela
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	“Efek transparansi” Windows mati (Penghemat baterai juga dapat mematikannya), sehingga keburaman tidak dapat ditampilkan. PearUI memakai latar belakang transparan sebagai gantinya.
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	“Efek transparansi” Windows mati (Penghemat baterai juga dapat mematikannya), sehingga keburaman tidak dapat ditampilkan. Mango OS memakai latar belakang transparan sebagai gantinya.
 Windows are numbered like the Dock: left to right, pinned apps first	Jendela diberi nomor seperti di Dock: dari kiri ke kanan, aplikasi yang disematkan lebih dulu
 Windows debloat	Pembersihan Windows
 Windows didn't report the memory slots on this PC.	Windows tidak melaporkan slot memori di PC ini.
 Windows didn't report the physical drives.	Windows tidak melaporkan drive fisik.
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	Windows adalah merek dagang grup perusahaan Microsoft. PearUI adalah proyek independen.
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	Windows adalah merek dagang grup perusahaan Microsoft. Mango OS adalah proyek independen.
 Windows key opens All Apps instead of Start	Tombol Windows membuka Semua Aplikasi, bukan Start
 Windows key opens All Apps instead of the Start menu	Tombol Windows membuka Semua Aplikasi, bukan menu Start
 Windows Terminal set as the default terminal	Windows Terminal ditetapkan sebagai terminal bawaan
@@ -626,7 +624,7 @@ AC Power	Daya AC
 About {0}	Tentang {0}
 Activity History	Riwayat aktivitas
 Activity Monitor	Monitor Aktivitas
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Monitor Aktivitas adalah penampil proses milik PearUI sendiri, bergaya seperti di Mac: penggunaan CPU, memori, energi, disk, dan jaringan, dengan tombol untuk menutup proses. Matikan agar pintasan itu kembali membuka Task Manager Windows.
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	Monitor Aktivitas adalah penampil proses milik Mango OS sendiri, bergaya seperti di Mac: penggunaan CPU, memori, energi, disk, dan jaringan, dengan tombol untuk menutup proses. Matikan agar pintasan itu kembali membuka Task Manager Windows.
 All Processes	Semua proses
 Alt+Tab shows the Mac app switcher	Alt+Tab menampilkan pengalih aplikasi ala Mac
 Animate closing and minimizing	Animasikan penutupan dan peminimalan
@@ -750,12 +748,12 @@ Open the winget settings file	Buka file pengaturan winget
 Packets in:	Paket masuk:
 Packets out:	Paket keluar:
 Path:  {0}	Path:  {0}
-PearUI App Switcher	Pengalih Aplikasi PearUI
-PearUI Dock	Dock PearUI
-PearUI Menu Bar	Bilah Menu PearUI
-PearUI Power	Daya PearUI
-PearUI Search	Pencarian PearUI
-PearUI Stage Manager	Stage Manager PearUI
+Mango OS App Switcher	Pengalih Aplikasi Mango OS
+Mango OS Dock	Dock Mango OS
+Mango OS Menu Bar	Bilah Menu Mango OS
+Mango OS Power	Daya Mango OS
+Mango OS Search	Pencarian Mango OS
+Mango OS Stage Manager	Stage Manager Mango OS
 Phone Service	Layanan Telepon
 Physical Memory:	Memori fisik:
 Pin an app so upgrades skip it	Sematkan aplikasi agar pembaruan melewatinya
@@ -807,7 +805,7 @@ Stops Windows from installing extra software or showing ads when you plug in a d
 Stops Windows from recording and uploading your activity history. Clipboard history keeps working.	Mencegah Windows merekam dan mengunggah riwayat aktivitas Anda. Riwayat clipboard tetap berfungsi.
 Stops Windows from silently installing promoted apps (games, social apps) and showing Store suggestions.	Mencegah Windows memasang aplikasi yang dipromosikan (game, aplikasi sosial) secara diam-diam dan menampilkan saran Store.
 Stops Windows from using your bandwidth to upload updates to other PCs. Updates still download normally.	Mencegah Windows memakai bandwidth Anda untuk mengunggah pembaruan ke PC lain. Pembaruan tetap diunduh seperti biasa.
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	Menghentikan layanan Pencarian Windows. Mengurangi aktivitas pada hard disk, tetapi pencarian file di Explorer dan pencarian PearUI (file di folder pengguna) menjadi jauh lebih lambat.
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	Menghentikan layanan Pencarian Windows. Mengurangi aktivitas pada hard disk, tetapi pencarian file di Explorer dan pencarian Mango OS (file di folder pengguna) menjadi jauh lebih lambat.
 Stops web results from Bing appearing in Windows Search.	Mencegah hasil web Bing muncul di Pencarian Windows.
 Stops your PC vendor from running programs or installing software at boot without asking.	Mencegah produsen PC menjalankan program atau memasang perangkat lunak saat boot tanpa bertanya.
 Storage Sense	Storage Sense
@@ -865,7 +863,7 @@ Empty	Kosongkan
 Extract	Ekstrak
 Extracting “{0}”…	Mengekstrak “{0}”…
 Favorites	Favorit
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder adalah penjelajah file milik PearUI sendiri, bergaya seperti di Mac: bilah samping berisi folder dan drive Anda, tampilan ikon dan daftar, bilah path, pencarian, serta Lihat Cepat dengan tombol Spasi. Win+E membukanya dan menyembunyikannya lagi saat ia ada di depan. Matikan agar Win+E kembali membuka File Explorer Windows.
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finder adalah penjelajah file milik Mango OS sendiri, bergaya seperti di Mac: bilah samping berisi folder dan drive Anda, tampilan ikon dan daftar, bilah path, pencarian, serta Lihat Cepat dengan tombol Spasi. Win+E membukanya dan menyembunyikannya lagi saat ia ada di depan. Matikan agar Win+E kembali membuka File Explorer Windows.
 Folder	Folder
 Forward (Alt+Right)	Maju (Alt+→)
 Kind	Jenis

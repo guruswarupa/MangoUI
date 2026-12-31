@@ -1,0 +1,142 @@
+#!/bin/sh
+# Turns on Mango OS's login screen (greetd + mango-greeter) and boot animation (Plymouth).
+#   sudo mango-boot-setup          turn both on
+#   sudo mango-boot-setup --off    go back (the login screen: stops greetd; the boot animation: default theme)
+#   sudo mango-boot-setup --greeter   the login screen is a separate program (pick the user at boot); the default is
+#                                      the smoother one: the desktop starts at once, behind the lock screen, as on a Mac
+#                                      with one user
+set -e
+[ "$(id -u)" = 0 ] || { echo "Run this as root: sudo mango-boot-setup" >&2; exit 1; }
+off=0
+greeter_only=0
+for a in "$@"; do
+    [ "$a" = "--off" ] && off=1
+    [ "$a" = "--greeter" ] && greeter_only=1
+done
+
+if [ "$off" = 1 ]; then
+    systemctl disable greetd 2>/dev/null || true
+    command -v plymouth-set-default-theme >/dev/null 2>&1 && plymouth-set-default-theme --reset || true
+    # the picture built into unified kernel images goes back; rebuild (mkinitcpio -P) to see it
+    for preset in /etc/mkinitcpio.d/*.preset; do
+        [ -f "$preset.mango-backup" ] && mv "$preset.mango-backup" "$preset"
+    done
+    rm -f /etc/systemd/system/plymouth-quit.service.d/mango.conf /etc/systemd/system/greetd.service.d/mango.conf
+    echo "Mango OS's login screen is off. Re-enable your usual display manager with: systemctl enable --now <name>"
+    exit 0
+fi
+
+# the login screen
+if ! command -v greetd >/dev/null 2>&1; then
+    echo "greetd is not installed: install it first (pacman -S greetd, apt install greetd, dnf install greetd)." >&2
+    exit 1
+fi
+id greeter >/dev/null 2>&1 || useradd --system --create-home --shell /usr/sbin/nologin --groups video greeter 2>/dev/null || true
+# the login screen shows your wallpaper: mango-wallpaper leaves a copy here for it
+install -d -m 1777 /var/lib/mango/login-wallpaper
+chmod 1777 /var/lib/mango/login-wallpaper
+install -d /etc/greetd
+[ -f /etc/greetd/config.toml ] && [ ! -f /etc/greetd/config.toml.mango-backup ] && cp /etc/greetd/config.toml /etc/greetd/config.toml.mango-backup
+install -m644 /usr/share/mango/greetd.toml /etc/greetd/config.toml
+# One user: log them in at boot, locked. The lock screen is the login screen, so there is no hand-over between two
+# compositors (no text, no flash) and unlocking goes straight to the desktop. More users, or --greeter: mango-greeter.
+user=${SUDO_USER:-}
+if [ "$greeter_only" = 0 ] && [ -n "$user" ] && [ "$user" != root ] && [ "$(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/' /etc/passwd | wc -l)" = 1 ]; then
+    printf '\n[initial_session]\ncommand = "env MANGO_START_LOCKED=1 mango-session"\nuser = "%s"\n' "$user" >> /etc/greetd/config.toml
+fi
+# A machine without a graphics driver (a virtual machine): MANGO_SOFTWARE_RENDERING=1 sudo -E mango-boot-setup
+if [ -n "$MANGO_SOFTWARE_RENDERING" ]; then
+    sed -i 's|^command = "cage|command = "env WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1 GSK_RENDERER=cairo cage|' /etc/greetd/config.toml
+fi
+for dm in gdm gdm3 sddm lightdm lxdm; do
+    systemctl is-enabled "$dm" >/dev/null 2>&1 && systemctl disable "$dm" || true
+done
+# Whatever the text console would show (between the animation, the login screen and the desktop) is black on black.
+install -d /etc/systemd/system/greetd.service.d
+cat > /etc/systemd/system/greetd.service.d/mango.conf <<'CONF'
+[Service]
+ExecStartPre=-/bin/sh -c 'TERM=linux setterm --foreground black --background black --cursor off --clear all >/dev/tty1 </dev/tty1'
+CONF
+systemctl daemon-reload
+systemctl enable greetd
+echo "Mango OS's login screen is on: it shows from the next boot."
+
+# the boot animation
+if ! command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    echo "Plymouth is not installed, so there is no boot animation (install the 'plymouth' package, then run this again)."
+    exit 0
+fi
+plymouth-set-default-theme mango
+# A fast machine would show the animation for a blink: keep it up for at least a few seconds, as a Mac does.
+install -d /etc/systemd/system/plymouth-quit.service.d
+# ...then let the bar run to the end, and leave the last picture up until the login screen is drawn (no text in between).
+cat > /etc/systemd/system/plymouth-quit.service.d/mango.conf <<'CONF'
+[Service]
+TimeoutStartSec=90
+ExecStartPre=-/usr/bin/sleep 4
+ExecStartPre=-/usr/bin/timeout 3 /usr/bin/plymouth update --status=finish
+ExecStartPre=-/usr/bin/sleep 1.5
+ExecStart=
+ExecStart=-/usr/bin/plymouth quit --retain-splash
+CONF
+
+# Plymouth must be in the initramfs (Arch), and the kernel told to be quiet and show the splash.
+if [ -f /etc/mkinitcpio.conf ] && ! grep -Eq '^HOOKS=.*plymouth' /etc/mkinitcpio.conf; then
+    if grep -Eq '^HOOKS=.*\bsystemd\b' /etc/mkinitcpio.conf; then
+        sed -i -E '/^HOOKS=/ s/\bsystemd\b/systemd plymouth/' /etc/mkinitcpio.conf
+    else
+        sed -i -E '/^HOOKS=/ s/\budev\b/udev plymouth/' /etc/mkinitcpio.conf
+    fi
+fi
+# Early KMS: load the real graphics driver inside the initramfs, so the animation starts at the screen's own resolution
+# and does not jump when the driver loads later.
+if [ -f /etc/mkinitcpio.conf ]; then
+    for card in /sys/class/drm/card[0-9]*; do
+        [ -e "$card/device/driver" ] || continue
+        drv=$(basename "$(readlink -f "$card/device/driver")")
+        case "$drv" in simple-framebuffer|simpledrm|vkms|"") continue ;; esac
+        grep -Eq "^MODULES=\(([^)]* )?$drv( [^)]*)?\)" /etc/mkinitcpio.conf || sed -i -E "s/^MODULES=\(([^)]*)\)/MODULES=(\1 $drv)/" /etc/mkinitcpio.conf
+    done
+fi
+# A unified kernel image has a picture of its own, shown from the boot loader until something draws over it
+# (Arch's logo by default): make it the mango.
+for preset in /etc/mkinitcpio.d/*.preset; do
+    [ -f "$preset" ] && grep -Eq '^[a-z]+_options=.*--splash' "$preset" || continue
+    [ -f "$preset.mango-backup" ] || cp "$preset" "$preset.mango-backup"
+    sed -i -E '/^[a-z]+_options=/ s#--splash[ =][^ "]+#--splash /usr/share/plymouth/themes/mango/splash.bmp#' "$preset"
+done
+# keep the screen free of text from the first frame to the desktop
+if [ -f /etc/default/grub ]; then
+    for param in quiet splash loglevel=3 vt.global_cursor_default=0 rd.udev.log_level=3 systemd.show_status=false; do
+        grep -Eq "^GRUB_CMDLINE_LINUX_DEFAULT=.*[\" ]$param[\" ]" /etc/default/grub || sed -i -E "s/^(GRUB_CMDLINE_LINUX_DEFAULT=\")([^\"]*)\"/\1\2 $param\"/" /etc/default/grub
+    done
+    grep -q '^GRUB_TIMEOUT_STYLE=hidden' /etc/default/grub || NEED_GRUB=1
+fi
+if [ -f /etc/default/grub ]; then
+    # no boot menu and no "Loading Linux..." lines before the animation (hold Shift or Esc at start-up for the menu)
+    sed -i -E '/^GRUB_TIMEOUT_STYLE=/d;/^GRUB_TIMEOUT=/d' /etc/default/grub
+    printf 'GRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=0\n' >> /etc/default/grub
+    if command -v update-grub >/dev/null 2>&1; then update-grub
+    elif command -v grub-mkconfig >/dev/null 2>&1; then grub-mkconfig -o /boot/grub/grub.cfg
+    elif command -v grub2-mkconfig >/dev/null 2>&1; then grub2-mkconfig -o /boot/grub2/grub.cfg; fi
+else
+    # systemd-boot: the kernel command line is in /etc/kernel/cmdline (unified kernel images, rebuilt below) or in the
+    # loader's entries.
+    params="quiet splash loglevel=3 vt.global_cursor_default=0 rd.udev.log_level=3 systemd.show_status=false"
+    found=0
+    for file in /etc/kernel/cmdline /boot/loader/entries/*.conf /efi/loader/entries/*.conf /boot/efi/loader/entries/*.conf; do
+        [ -f "$file" ] || continue
+        found=1
+        [ -f "$file.mango-backup" ] || cp "$file" "$file.mango-backup"
+        # the whole line in cmdline, the "options" line in a loader entry
+        case "$file" in *.conf) line='/^options[[:space:]]/' ;; *) line='1' ;; esac
+        for param in $params; do
+            grep -Eq "(^|[[:space:]])$param([[:space:]]|$)" "$file" || sed -i -E "$line s/[[:space:]]*$/ $param/" "$file"
+        done
+    done
+    [ "$found" = 1 ] || echo "Add 'quiet splash' to your kernel command line for the boot animation to show."
+fi
+if command -v update-initramfs >/dev/null 2>&1; then update-initramfs -u
+elif command -v dracut >/dev/null 2>&1; then dracut -f
+elif command -v mkinitcpio >/dev/null 2>&1; then mkinitcpio -P; fi
+echo "The boot animation is on: it shows from the next boot."

@@ -1,10 +1,10 @@
 name: Linux packages
 
-# Push a tag such as v1.8.0 (the same tag that builds the Windows installer, see release.yml) to build PearUI for
+# Push a tag such as v1.8.0 (the same tag that builds the Windows installer, see release.yml) to build Mango OS for
 # Debian/Ubuntu (.deb), Fedora (.rpm) and Arch (.pkg.tar.zst), attach the packages to that release (the Windows
 # workflow creates it; this one waits for it), and also, for a Linux-only fix, a tag such as linux-v1.8.1 does just this,
 # attach the packages to a release, and publish package repositories (apt, dnf, pacman) on GitHub Pages, so that
-# installing and updating is `apt install pearui`, `dnf install pearui` or `pacman -S pearui`.
+# installing and updating is `apt install mango-os`, `dnf install mango-os` or `pacman -S mango-os`.
 # The tag is the only place the version is written: the programs, the packages and the repositories take it from there.
 # (Run manually from the Actions tab to just build the packages and download them.)
 on:
@@ -23,7 +23,7 @@ permissions:
 env:
   # Every package gets the same version, written into each crate so that "Check for Updates" in the app agrees.
   SET_VERSION: |
-    for f in linux/*/Cargo.toml; do sed -i "0,/^version = \".*\"/s//version = \"$PEARUI_VERSION\"/" "$f"; done
+    for f in linux/*/Cargo.toml; do sed -i "0,/^version = \".*\"/s//version = \"$MANGO_VERSION\"/" "$f"; done
 
 jobs:
   deb:
@@ -42,13 +42,13 @@ jobs:
       - name: Work out the version
         run: |
           if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#linux-v}"; v="${v#v}"; else v="${{ github.event.inputs.version }}"; fi
-          echo "PEARUI_VERSION=$v" >> "$GITHUB_ENV"
+          echo "MANGO_VERSION=$v" >> "$GITHUB_ENV"
       - name: Build
         run: |
           eval "$SET_VERSION"
           cd linux && cargo build --release --workspace
       - name: Package
-        run: sh linux/packaging/debian/build-deb.sh "$PEARUI_VERSION" out
+        run: sh linux/packaging/debian/build-deb.sh "$MANGO_VERSION" out
       - uses: actions/upload-artifact@v4
         with:
           name: deb
@@ -67,15 +67,15 @@ jobs:
       - name: Work out the version
         run: |
           if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#linux-v}"; v="${v#v}"; else v="${{ github.event.inputs.version }}"; fi
-          echo "PEARUI_VERSION=$v" >> "$GITHUB_ENV"
+          echo "MANGO_VERSION=$v" >> "$GITHUB_ENV"
           echo "RPM_VERSION=$(echo "$v" | tr '-' '~')" >> "$GITHUB_ENV"
       - name: Build the package
         run: |
           eval "$SET_VERSION"
           mkdir -p ~/rpmbuild/SOURCES
-          tar czf ~/rpmbuild/SOURCES/pearui-$RPM_VERSION.tar.gz --exclude=.git --exclude=linux/target \
-            --transform "s,^\./,pearui-$RPM_VERSION/," .
-          rpmbuild -ba --define "pearui_version $RPM_VERSION" linux/packaging/fedora/pearui.spec
+          tar czf ~/rpmbuild/SOURCES/mango-$RPM_VERSION.tar.gz --exclude=.git --exclude=linux/target \
+            --transform "s,^\./,mango-$RPM_VERSION/," .
+          rpmbuild -ba --define "mango_version $RPM_VERSION" linux/packaging/fedora/mango.spec
           mkdir -p out && cp ~/rpmbuild/RPMS/*/*.rpm out/
       - uses: actions/upload-artifact@v4
         with:
@@ -95,13 +95,13 @@ jobs:
       - name: Work out the version
         run: |
           if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#linux-v}"; v="${v#v}"; else v="${{ github.event.inputs.version }}"; fi
-          echo "PEARUI_VERSION=$v" >> "$GITHUB_ENV"
+          echo "MANGO_VERSION=$v" >> "$GITHUB_ENV"
           echo "ARCH_VERSION=$(echo "$v" | tr '-' '_')" >> "$GITHUB_ENV"
       - name: Build the package
         run: |
           eval "$SET_VERSION"
           chown -R builder:builder "$GITHUB_WORKSPACE"
-          su builder -c "cd '$GITHUB_WORKSPACE/linux/packaging/arch' && PEARUI_VERSION='$ARCH_VERSION' makepkg -sf --noconfirm"
+          su builder -c "cd '$GITHUB_WORKSPACE/linux/packaging/arch' && MANGO_VERSION='$ARCH_VERSION' makepkg -sf --noconfirm"
           mkdir -p out && cp linux/packaging/arch/*.pkg.tar.zst out/
       - uses: actions/upload-artifact@v4
         with:
@@ -128,7 +128,8 @@ jobs:
           # dnf.
           createrepo_c site/rpm
           # pacman.
-          docker run --rm -v "$PWD/site/arch:/repo" archlinux:latest sh -c 'repo-add /repo/pearui.db.tar.gz /repo/*.pkg.tar.zst'
+          # pearui.db as well: installs made under the old name still have [pearui] in pacman.conf.
+          docker run --rm -v "$PWD/site/arch:/repo" archlinux:latest sh -c 'repo-add /repo/mango.db.tar.gz /repo/*.pkg.tar.zst && repo-add /repo/pearui.db.tar.gz /repo/*.pkg.tar.zst'
           cp linux/packaging/site-index.html site/index.html
       - name: Publish the repositories
         if: github.ref_type == 'tag'
@@ -152,7 +153,7 @@ jobs:
               echo "waiting for the release $tag ($i/60)"; sleep 30
             done
           fi
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes "PearUI for Linux packages."
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes "Mango OS for Linux packages."
           gh release upload "$tag" packages/deb/*.deb packages/rpm/*.rpm packages/arch/*.pkg.tar.zst --clobber
       - name: Keep the packages from a manual run
         if: github.ref_type != 'tag'

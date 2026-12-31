@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MangoOS
+Description=A white mango on black with a progress bar, as a Mac starts up
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mango
+ScriptFile=/usr/share/plymouth/themes/mango/mango.script

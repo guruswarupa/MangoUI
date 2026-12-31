@@ -1,0 +1,36 @@
+# What opens pictures, videos and music inside Mango OS, until you choose something else.
+[Default Applications]
+image/png=org.mango.preview.desktop
+image/jpeg=org.mango.preview.desktop
+image/gif=org.mango.preview.desktop
+image/webp=org.mango.preview.desktop
+image/bmp=org.mango.preview.desktop
+image/tiff=org.mango.preview.desktop
+image/svg+xml=org.mango.preview.desktop
+image/x-icon=org.mango.preview.desktop
+image/vnd.microsoft.icon=org.mango.preview.desktop
+image/avif=org.mango.preview.desktop
+image/heif=org.mango.preview.desktop
+video/mp4=org.mango.player.desktop
+video/x-matroska=org.mango.player.desktop
+video/webm=org.mango.player.desktop
+video/quicktime=org.mango.player.desktop
+video/x-msvideo=org.mango.player.desktop
+video/mpeg=org.mango.player.desktop
+video/x-ms-wmv=org.mango.player.desktop
+video/x-flv=org.mango.player.desktop
+video/3gpp=org.mango.player.desktop
+video/ogg=org.mango.player.desktop
+video/mp2t=org.mango.player.desktop
+video/x-m4v=org.mango.player.desktop
+audio/mpeg=org.mango.player.desktop
+audio/mp4=org.mango.player.desktop
+audio/aac=org.mango.player.desktop
+audio/flac=org.mango.player.desktop
+audio/x-flac=org.mango.player.desktop
+audio/wav=org.mango.player.desktop
+audio/x-wav=org.mango.player.desktop
+audio/ogg=org.mango.player.desktop
+audio/x-vorbis+ogg=org.mango.player.desktop
+audio/x-opus+ogg=org.mango.player.desktop
+audio/x-ms-wma=org.mango.player.desktop

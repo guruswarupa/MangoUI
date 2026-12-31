@@ -1,0 +1,98 @@
+#!/bin/sh
+# Starts the Mango OS desktop. Choose "Mango OS" at the login screen, or run `mango-session` from a text console.
+# (Mango OS's compositor runs on top of `sway`, or of `cage` without it, which talks to the screen, until it has a display
+# backend of its own.) Set MANGO_SOFTWARE_RENDERING=1 in ~/.config/mango/session.env for machines without a GPU driver
+# (a virtual machine, say).
+
+# No text on the console between the login screen and the desktop: black on black until the compositor draws.
+TERM=linux setterm --foreground black --background black --cursor off --clear all >/dev/tty1 </dev/tty1 2>/dev/null || true
+
+# Settings made under the old name (PearUI) come along.
+[ -x /usr/lib/mango/migrate ] && /usr/lib/mango/migrate user
+
+export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=MangoOS XDG_SESSION_DESKTOP=MangoOS
+export GDK_BACKEND=wayland QT_QPA_PLATFORM=wayland MOZ_ENABLE_WAYLAND=1
+export XCURSOR_THEME="${XCURSOR_THEME:-Adwaita}" XCURSOR_SIZE="${XCURSOR_SIZE:-24}"
+export MANGO_FULLSCREEN=1 RUST_LOG="${RUST_LOG:-mango_wm=info}"
+
+# Your own settings for the session (one VAR=value per line).
+if [ -f "$HOME/.config/mango/session.env" ]; then
+    set -a
+    . "$HOME/.config/mango/session.env"
+    set +a
+fi
+if [ -n "$MANGO_SOFTWARE_RENDERING" ]; then
+    export WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1 GSK_RENDERER=cairo
+fi
+
+# GTK's OpenGL renderer. Its default (Vulkan) loads every graphics driver there is each time a program starts, which makes
+# each window and panel slow to appear, most of all on laptops with a second graphics chip asleep.
+export GSK_RENDERER="${GSK_RENDERER:-ngl}"
+
+# The notification service, the clipboard and the rest need a session bus.
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- "$0" "$@"
+fi
+
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}"
+mkdir -p "$log_dir"
+log="$log_dir/mango.log"
+: > "$log" # one login, one log: cage adds to it below
+
+# Mango OS's compositor runs inside another one that talks to the screen and the input devices. `sway` is used when it is
+# there, because it can be told about the trackpad (tap to click, natural scrolling, gestures) and `cage` cannot.
+# MANGO_HOST=cage in session.env skips it.
+run_in_sway() {
+    command -v sway >/dev/null 2>&1 || return 1
+    dir="${XDG_RUNTIME_DIR:?}/mango"
+    mkdir -p "$dir" || return 1
+    rm -f "$dir/started"
+
+    # A setting from Mango OS's own file, as sway spells it. On unless it was turned off.
+    setting() {
+        if grep -Eq "^$1 *= *false" "$HOME/.config/mango/config" 2>/dev/null; then echo disabled; else echo enabled; fi
+    }
+
+    cat > "$dir/start" <<EOF
+touch "$dir/started"
+mango-wm -c /usr/lib/mango/session-inner
+swaymsg exit
+EOF
+    cat > "$dir/gesture" <<'EOF'
+mkdir -p "$XDG_RUNTIME_DIR/mango" && echo "gesture $1" > "$XDG_RUNTIME_DIR/mango/cmd"
+EOF
+    {
+        echo "xwayland disable"
+        echo "default_border none"
+        echo "default_floating_border none"
+        echo "input type:touchpad {"
+        echo "    tap $(setting tap_to_click)"
+        echo "    natural_scroll $(setting natural_scroll)"
+        echo "    tap_button_map lrm"
+        echo "    dwt enabled"
+        echo "}"
+        for fingers in 3 4; do
+            echo "bindgesture swipe:$fingers:up exec sh $dir/gesture mission-control"
+            echo "bindgesture swipe:$fingers:down exec sh $dir/gesture desktop"
+            echo "bindgesture swipe:$fingers:left exec sh $dir/gesture desktop-next"
+            echo "bindgesture swipe:$fingers:right exec sh $dir/gesture desktop-prev"
+        done
+        echo "bindgesture pinch:4:inward exec sh $dir/gesture allapps"
+        echo "bindgesture pinch:4:outward exec sh $dir/gesture desktop"
+        echo "exec sh $dir/start"
+    } > "$dir/sway.conf"
+
+    # NVIDIA's own driver needs to be asked for by name.
+    if [ -e /proc/driver/nvidia/version ]; then
+        sway --unsupported-gpu -c "$dir/sway.conf" > "$log" 2>&1
+    else
+        sway -c "$dir/sway.conf" > "$log" 2>&1
+    fi
+    # Did it get as far as starting Mango OS? If not, cage takes over.
+    [ -e "$dir/started" ]
+}
+
+if [ "${MANGO_HOST:-sway}" = sway ] && run_in_sway; then
+    exit 0
+fi
+exec cage -- mango-wm -c /usr/lib/mango/session-inner >> "$log" 2>&1

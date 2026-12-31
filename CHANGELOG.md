@@ -4,6 +4,15 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Added
+- **Linux: the Support page matches Windows,** with sponsor links, a UPI code, other ways to help and the list of contributors.
+
+### Removed
+- The "More apps" list in Settings, About.
+
+### Changed
+- **PearUI is now Mango UI on Windows and Mango OS on Linux,** with a new mango logo. Updating keeps your settings: they are moved to the new folders, the start-at-sign-in entry is recreated, and the old copy is removed. On Linux the package is now `mango-os`; updating through your package manager switches to it.
+
 ## [1.7.5] - 2026-12-29
 
 ### Added

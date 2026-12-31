@@ -1,6 +1,6 @@
 name: Linux CI
 
-# Builds and tests PearUI for Linux on every change under linux/, in the same Debian image the .deb is built in,
+# Builds and tests Mango OS for Linux on every change under linux/, in the same Debian image the .deb is built in,
 # so a missing library or a too-old Rust shows up here and not at release time.
 on:
   push:
@@ -42,7 +42,7 @@ jobs:
         working-directory: linux
         run: |
           PROFILE=debug sh packaging/stage.sh /tmp/stage
-          test -x /tmp/stage/usr/bin/pear-wm
-          test -x /tmp/stage/usr/bin/pearui-session
-          test -f /tmp/stage/usr/share/wayland-sessions/pearui.desktop
-          test -f /tmp/stage/usr/share/pearui/assets/lang/fr.tsv
+          test -x /tmp/stage/usr/bin/mango-wm
+          test -x /tmp/stage/usr/bin/mango-session
+          test -f /tmp/stage/usr/share/wayland-sessions/mango.desktop
+          test -f /tmp/stage/usr/share/mango/assets/lang/fr.tsv

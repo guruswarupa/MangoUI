@@ -6,7 +6,7 @@
 A few extras	ちょっとした追加機能
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	コマンドを覚えているすりガラスのターミナル、検索できるクリップボード履歴、Dockでアイコンにポインタを合わせると表示されるAppのウインドウのプレビュー。
 About	情報
-About PearUI	PearUIについて
+About Mango OS	Mango OSについて
 About This PC	このPCについて
 Accent color	アクセントカラー
 Actual Size	実際のサイズ
@@ -45,7 +45,7 @@ as Tiles	タイル表示
 Automatic (Bash if installed)	自動（インストール済みならBash）
 Automatically hide and show the Dock	Dockを自動的に隠す／表示する
 Automatically hide and show the menu bar	メニューバーを自動的に隠す／表示する
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	PearUIターミナル（Win+T）で、どのシェルでも使えます。wgだけを入力するとこの一覧が表示されます。wgの後ろに続くものはそのままwingetに渡されます。
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	Mango OSターミナル（Win+T）で、どのシェルでも使えます。wgだけを入力するとこの一覧が表示されます。wgの後ろに続くものはそのままwingetに渡されます。
 Back	戻る
 Back (Left arrow)	戻る（左矢印）
 Back to your original wallpaper.	元の壁紙に戻しました。
@@ -131,7 +131,7 @@ Couldn't copy	コピーできませんでした
 Couldn't load the contributors. Check your connection and reopen this page.	コントリビューターを読み込めませんでした。接続を確認して、このページを開き直してください。
 Couldn't load the support links. Check your connection and reopen this page.	サポートのリンクを読み込めませんでした。接続を確認して、このページを開き直してください。
 Couldn't open "{0}".\n\n{1}	「{0}」を開けませんでした。\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	インターネットに接続できませんでした。あとでPearUI設定からもう一度お試しください。
+Couldn't reach the internet. You can try again later from Mango OS Settings.	インターネットに接続できませんでした。あとでMango OS設定からもう一度お試しください。
 Couldn't set that one. Check your connection and try again.	設定できませんでした。接続を確認して、もう一度お試しください。
 Couldn't start "{0}" as administrator.\n\n{1}	「{0}」を管理者として起動できませんでした。\n\n{1}
 Cut	カット
@@ -176,7 +176,7 @@ Empty slots	空きスロット
 Enable the search launcher	検索ランチャーを有効にする
 Enclosing Folder	親フォルダ
 Enter Full Screen	フルスクリーンにする
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	すべての準備ができました。これらの設定は、あとから梨メニュー → PearUI設定で変更でき、このツアーも同じメニューからもう一度見られます。
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	すべての準備ができました。これらの設定は、あとから梨メニュー → Mango OS設定で変更でき、このツアーも同じメニューからもう一度見られます。
 Expand Selection	選択範囲を拡大
 Explorer	エクスプローラー
 Extensions	拡張機能
@@ -191,7 +191,7 @@ Finding icons…	アイコンを検索中…
 Find…	検索…
 Finish	完了
 Focus	集中モード
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	既定ではWindowsの言語に従います。すべての場所で言語を変更するにはPearUIを再起動してください。
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	既定ではWindowsの言語に従います。すべての場所で言語を変更するにはMango OSを再起動してください。
 Force Quit…	強制終了…
 Forward	進む
 Full charge capacity	満充電容量
@@ -219,7 +219,7 @@ Help	ヘルプ
 Hide	隠す
 Hide Others	ほかを隠す
 Hide the Windows taskbar	Windowsのタスクバーを隠す
-Hide the Windows taskbar while PearUI is running	PearUIの実行中はWindowsのタスクバーを隠す
+Hide the Windows taskbar while Mango OS is running	Mango OSの実行中はWindowsのタスクバーを隠す
 History	履歴
 Home	ホーム
 Host	ホスト
@@ -232,9 +232,9 @@ Icons from	アイコンの提供元：
 In use by {0}.	{0}が使用中です。
 Include files from your user folder (Windows Search index)	ユーザーフォルダのファイルを含める（Windows検索インデックス）
 Installed on	インストール日
-Installing. PearUI will restart in a moment…	インストール中です。まもなくPearUIが再起動します…
+Installing. Mango OS will restart in a moment…	インストール中です。まもなくMango OSが再起動します…
 IP address	IPアドレス
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	PearUIは空いた時間に作られており、広告も追跡もありません。PearUIでデスクトップが快適になったなら、寄付で活動を支えていただけます。ひとつひとつが開発と新機能の力になります。
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	Mango OSは空いた時間に作られており、広告も追跡もありません。Mango OSでデスクトップが快適になったなら、寄付で活動を支えていただけます。ひとつひとつが開発と新機能の力になります。
 Join	参加
 Jump to window 1–10 on this desktop	このデスクトップのウインドウ1〜10へ移動
 Keep in Dock	Dockに残す
@@ -289,7 +289,6 @@ Minimize window	ウインドウを最小化
 Mission Control (all windows)	Mission Control（すべてのウインドウ）
 Model	モデル
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	お金だけが方法ではありません。スター、バグ報告、プルリクエストも同じくらい助けになります。
-More apps by Guru Swarupa	Guru Swarupaのその他のApp
 Move Down	下へ移動
 Move Earlier	前へ移動
 Move Later	後ろへ移動
@@ -354,7 +353,7 @@ Open in Terminal	ターミナルで開く
 Open Menu Bar Settings	メニューバーの設定を開く
 Open Notification Center	通知センターを開く
 Open Outlook calendar settings	Outlookカレンダーの設定を開く
-Open PearUI Settings	PearUI設定を開く
+Open Mango OS Settings	Mango OS設定を開く
 Open Recent…	最近使った項目を開く…
 Open search	検索を開く
 Open Settings Folder	設定フォルダを開く
@@ -367,7 +366,6 @@ Optional	任意
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	メモリとCPUを解放するためにオフにできる、Windowsのオプションのバックグラウンドサービスです。サービスにチェックを入れて「適用」を押してください。Windowsが管理者権限を一度だけ求めます。チェックを外して適用すると、サービスが再びオンになります。
 Original	オリジナル
 Other	その他
-Other free and open source apps from the same developer.	同じ開発者による、ほかの無料のオープンソースApp。
 Other ways to help	ほかの支援方法
 Outlook settings	Outlookの設定
 Output	出力
@@ -375,20 +373,20 @@ Overview	概要
 Paste	ペースト
 Paste and Match Style	ペーストしてスタイルを合わせる
 Pay with UPI	UPIで支払う
-Pear menu	梨メニュー
-PearUI All Apps	PearUI すべてのApp
-PearUI Control Center	PearUI コントロールセンター
-PearUI is free and open source	PearUIは無料のオープンソースです
-PearUI is up to date ({0}).	PearUIは最新です（{0}）。
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUIは1日に数回、GitHubのリリースを確認します。アップデートしても設定は維持され、PearUIが新しいバージョンで再起動します。
-PearUI Settings	PearUI設定
-PearUI Settings…	PearUI設定…
-PearUI Update	PearUIアップデート
-PearUI Welcome	PearUIへようこそ
-PearUI will use it for its menus, windows and settings.	PearUIのメニュー、ウインドウ、設定で使用されます。
-PearUI Wi‑Fi Password	PearUI Wi‑Fiパスワード
-PearUI {0} is available	PearUI {0} が利用可能です
-PearUI {0} is available.	PearUI {0} が利用可能です。
+Mango menu	梨メニュー
+Mango OS All Apps	Mango OS すべてのApp
+Mango OS Control Center	Mango OS コントロールセンター
+Mango OS is free and open source	Mango OSは無料のオープンソースです
+Mango OS is up to date ({0}).	Mango OSは最新です（{0}）。
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OSは1日に数回、GitHubのリリースを確認します。アップデートしても設定は維持され、Mango OSが新しいバージョンで再起動します。
+Mango OS Settings	Mango OS設定
+Mango OS Settings…	Mango OS設定…
+Mango OS Update	Mango OSアップデート
+Mango OS Welcome	Mango OSへようこそ
+Mango OS will use it for its menus, windows and settings.	Mango OSのメニュー、ウインドウ、設定で使用されます。
+Mango OS Wi‑Fi Password	Mango OS Wi‑Fiパスワード
+Mango OS {0} is available	Mango OS {0} が利用可能です
+Mango OS {0} is available.	Mango OS {0} が利用可能です。
 Performance	パフォーマンス
 Pick a wallpaper	壁紙を選択
 Pick real macOS icons by hand (macOSicons.com)	本物のmacOSアイコンを手動で選ぶ（macOSicons.com）
@@ -407,7 +405,7 @@ Push the pointer into a corner of the screen to trigger an action. Mission Contr
 Push the pointer to the bottom edge of the screen	ポインタを画面の下端に動かしてください
 Quick Look: press Space on a file to preview it	Quick Look：ファイルを選んでスペースキーでプレビュー
 Quit	終了
-Quit PearUI	PearUIを終了
+Quit Mango OS	Mango OSを終了
 Reading system information…	システム情報を読み込み中…
 Reading the WhiteSur icon list…	WhiteSurのアイコン一覧を読み込み中…
 Recent Files	最近使った項目
@@ -431,8 +429,8 @@ Reset All Icons to the Apps' Own	すべてのアイコンをAppの標準に戻�
 Reset Terminal Shortcuts	ターミナルのショートカットをリセット
 Reset to Defaults	既定に戻す
 Reset zoom	ズームをリセット
-Restart PearUI	PearUIを再起動
-Restart PearUI to change the language everywhere.	すべての場所で言語を変更するにはPearUIを再起動してください。
+Restart Mango OS	Mango OSを再起動
+Restart Mango OS to change the language everywhere.	すべての場所で言語を変更するにはMango OSを再起動してください。
 Restart to apply	再起動して適用
 Restart…	再起動…
 Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items.	ファイル、フォルダ、空白部分を右クリックすると、開く、Quick Look、ごみ箱に入れる、情報を見る、新規フォルダなどのシンプルなメニューが表示されます。「その他のオプションを表示」を選ぶか、Shiftを押しながら右クリックすると、各Appの追加項目を含む完全なWindowsメニューが表示されます。
@@ -475,7 +473,7 @@ Show Full History	すべての履歴を表示
 Show in File Explorer	エクスプローラーで表示
 Show in Folder	フォルダ内で表示
 Show More Options…	その他のオプションを表示…
-Show notifications in PearUI instead of Windows' pop-ups	Windowsのポップアップの代わりにPearUIで通知を表示する
+Show notifications in Mango OS instead of Windows' pop-ups	Windowsのポップアップの代わりにMango OSで通知を表示する
 Show on all displays	すべてのディスプレイに表示
 Show or Hide Bookmarks Bar	ブックマークバーを表示／非表示
 Show or Hide Side Bar	サイドバーを表示／非表示
@@ -507,8 +505,8 @@ Speed	速度
 Split Terminal	ターミナルを分割
 Stage Manager and gestures	Stage Managerとジェスチャ
 Star on GitHub	GitHubでスターを付ける
-Start PearUI as soon as I sign in	サインインしたらすぐにPearUIを起動する
-Start PearUI when you sign in	サインイン時にPearUIを起動する
+Start Mango OS as soon as I sign in	サインインしたらすぐにMango OSを起動する
+Start Mango OS when you sign in	サインイン時にMango OSを起動する
 Startup Disk	起動ディスク
 Startup disk	起動ディスク
 STATUS ITEMS	ステータス項目
@@ -517,7 +515,7 @@ Storage	ストレージ
 styled	スタイル適用済み
 Sunday	日曜日
 Support	サポート
-Support PearUI	PearUIを応援する
+Support Mango OS	Mango OSを応援する
 Switch to an app, or start it if it isn't running	Appに切り替える（起動していなければ起動する）
 Switch to desktop {0}	デスクトップ{0}に切り替え
 Switch to window {0}	ウインドウ{0}に切り替え
@@ -530,14 +528,14 @@ TERMINAL COMMANDS	ターミナルのコマンド
 Terminal opacity	ターミナルの不透明度
 Terminal shell	ターミナルのシェル
 Terminal shortcuts	ターミナルのショートカット
-Thank you to everyone who has helped build PearUI.	PearUIの開発を支えてくださったすべての方に感謝します。
+Thank you to everyone who has helped build Mango OS.	Mango OSの開発を支えてくださったすべての方に感謝します。
 That shortcut is already used by another app. Pick a different one.	そのショートカットはほかのAppですでに使われています。別のものを選んでください。
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	MacとLinuxとWindowsのいいとこ取りをWindows PCで：Macのメニューバー、Dock、検索、コントロールセンターと、Linuxのショートカットとシェル。PearUIはエクスプローラーと並行して動作し、システムファイルを変更することはありません。
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	MacとLinuxとWindowsのいいとこ取りをWindows PCで：Macのメニューバー、Dock、検索、コントロールセンターと、Linuxのショートカットとシェル。PearUIはエクスプローラーと並行して動作し、システムファイルを変更することはありません。さっそく見てみましょう。1分もかかりません。
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	PearUIターミナルの中で使うキーです。ターミナルが最前面にあるときに動作します。ターミナルの開閉方法（Win+T）を変更するには、上の「ターミナルを表示／非表示」ショートカットを編集してください。
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	MacとLinuxとWindowsのいいとこ取りをWindows PCで：Macのメニューバー、Dock、検索、コントロールセンターと、Linuxのショートカットとシェル。Mango OSはエクスプローラーと並行して動作し、システムファイルを変更することはありません。
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	MacとLinuxとWindowsのいいとこ取りをWindows PCで：Macのメニューバー、Dock、検索、コントロールセンターと、Linuxのショートカットとシェル。Mango OSはエクスプローラーと並行して動作し、システムファイルを変更することはありません。さっそく見てみましょう。1分もかかりません。
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	Mango OSターミナルの中で使うキーです。ターミナルが最前面にあるときに動作します。ターミナルの開閉方法（Win+T）を変更するには、上の「ターミナルを表示／非表示」ショートカットを編集してください。
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	上のメニューバーには、アクティブなApp、バッテリー、Wi‑Fi、音量、時計が表示されます。Dockはポインタを画面の下端に動かすまで隠れています。上にのせるとアイコンが拡大します。アイコンを右クリックすると、さらに操作できます。
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	PearUIターミナルが起動時に使うシェルです。ターミナルでほかのシェルの名前（bash、zsh、fish、pwshなど）を入力すると、次回のためにここに記憶されます。
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	PearUIを終了すると、タスクバーは自動的に戻ります。スタートメニューは引き続きWindowsキーで開きます。
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Mango OSターミナルが起動時に使うシェルです。ターミナルでほかのシェルの名前（bash、zsh、fish、pwshなど）を入力すると、次回のためにここに記憶されます。
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	Mango OSを終了すると、タスクバーは自動的に戻ります。スタートメニューは引き続きWindowsキーで開きます。
 The update didn't work:	アップデートに失敗しました：
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	現在のデスクトップのウインドウは、Dockの順（左から右、固定したAppが先、その後に実行中のほかのApp。複数のウインドウを持つAppはそれぞれを数えます）に番号が付きます。Alt+1でウインドウ1、…、Alt+9でウインドウ9、Alt+0でウインドウ10へ移動します。ウインドウのない番号は何もしません。
 Theme	テーマ
@@ -569,7 +567,7 @@ Try Again	再試行
 Turn Bluetooth on or off	Bluetoothをオン／オフ
 Turn off camera for all apps	すべてのAppでカメラをオフにする
 Turn off microphone for all apps	すべてのAppでマイクをオフにする
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	設定 → メニューバー の「PearUIで通知を表示する」をオンにすると、ここに表示されます。
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	設定 → メニューバー の「Mango OSで通知を表示する」をオンにすると、ここに表示されます。
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	コントロールセンターでStage Managerをオンにすると、1つのAppに集中できます。ポインタを左端に動かすと、ほかのAppが戻ってきます。すべてのAppでは、2本指でスワイプしてページを切り替え、Appをほかのアプリの上にドラッグしてフォルダを作れます。
 Turn on Transparency effects	透明効果をオンにする
 Turn this shortcut on or off	このショートカットをオン／オフ
@@ -602,22 +600,22 @@ Waiting for administrator permission…	管理者権限を待っています…
 Wallpaper	壁紙
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	macOS、Windows、Linuxの壁紙をインターネットから取得します。クリックで設定、または今の壁紙のまま続けることもできます。
 Welcome	ようこそ
-Welcome to PearUI	PearUIへようこそ
-Welcome to PearUI…	PearUIへようこそ…
+Welcome to Mango OS	Mango OSへようこそ
+Welcome to Mango OS…	Mango OSへようこそ…
 What's new	新機能
 WhiteSur (Big Sur tile if no match)	WhiteSur（一致しない場合はBig Surタイル）
 WhiteSur Icon (Big Sur tile if it has none)	WhiteSurアイコン（ない場合はBig Surタイル）
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	マウスをすばやく左右に動かすと、ポインタが大きくなって見つけやすくなります。
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	Win+1 … Win+0 でデスクトップを切り替え、Win+Shift+1 … 0 でウインドウを移動
-Win+S opens PearUI search and Win+T opens the Terminal.	Win+SでPearUI検索、Win+Tでターミナルが開きます。
+Win+S opens Mango OS search and Win+T opens the Terminal.	Win+SでMango OS検索、Win+Tでターミナルが開きます。
 Window	ウインドウ
 Window previews	ウインドウのプレビュー
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	Windowsの「透明効果」がオフのため（バッテリーセーバーでもオフになります）、ぼかしを表示できません。代わりに透明な背景を使用します。
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	Windowsの「透明効果」がオフのため（バッテリーセーバーでもオフになります）、ぼかしを表示できません。代わりに透明な背景を使用します。
 Windows are numbered like the Dock: left to right, pinned apps first	ウインドウはDockと同じ順（左から右、固定したAppが先）に番号が付きます
 Windows debloat	Windowsの不要機能の削除
 Windows didn't report the memory slots on this PC.	WindowsがこのPCのメモリスロットを報告しませんでした。
 Windows didn't report the physical drives.	Windowsが物理ドライブを報告しませんでした。
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	Windowsは、Microsoft企業グループの商標です。PearUIは独立したプロジェクトです。
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	Windowsは、Microsoft企業グループの商標です。Mango OSは独立したプロジェクトです。
 Windows key opens All Apps instead of Start	WindowsキーでスタートではなくすべてのAppを開く
 Windows key opens All Apps instead of the Start menu	WindowsキーでスタートメニューではなくすべてのAppを開く
 Windows Terminal set as the default terminal	Windows Terminalを既定のターミナルに設定しました
@@ -644,7 +642,7 @@ AC Power	AC電源
 About {0}	{0}について
 Activity History	アクティビティ履歴
 Activity Monitor	アクティビティモニタ
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	アクティビティモニタは、Macのものに似せたPearUI独自のプロセスビューアです。CPU、メモリ、エネルギー、ディスク、ネットワークの使用状況を表示し、プロセスを終了するボタンもあります。オフにすると、このショートカットでWindowsのタスクマネージャが開きます。
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	アクティビティモニタは、Macのものに似せたMango OS独自のプロセスビューアです。CPU、メモリ、エネルギー、ディスク、ネットワークの使用状況を表示し、プロセスを終了するボタンもあります。オフにすると、このショートカットでWindowsのタスクマネージャが開きます。
 All Processes	すべてのプロセス
 Alt+Tab shows the Mac app switcher	Alt+TabでMac風のアプリスイッチャを表示
 Animate closing and minimizing	閉じる/最小化をアニメーションで表示
@@ -755,12 +753,12 @@ Open the winget settings file	wingetの設定ファイルを開く
 Packets in:	受信パケット:
 Packets out:	送信パケット:
 Path:  {0}	パス:  {0}
-PearUI App Switcher	PearUI アプリスイッチャ
-PearUI Dock	PearUI Dock
-PearUI Menu Bar	PearUI メニューバー
-PearUI Power	PearUI 電源
-PearUI Search	PearUI 検索
-PearUI Stage Manager	PearUI ステージマネージャ
+Mango OS App Switcher	Mango OS アプリスイッチャ
+Mango OS Dock	Mango OS Dock
+Mango OS Menu Bar	Mango OS メニューバー
+Mango OS Power	Mango OS 電源
+Mango OS Search	Mango OS 検索
+Mango OS Stage Manager	Mango OS ステージマネージャ
 Phone Service	電話サービス
 Physical Memory:	物理メモリ:
 Pin an app so upgrades skip it	アプリを固定して、アップグレードの対象から外す
@@ -811,7 +809,7 @@ Stops Windows from installing extra software or showing ads when you plug in a d
 Stops Windows from recording and uploading your activity history. Clipboard history keeps working.	Windowsがアクティビティ履歴を記録・アップロードしないようにします。クリップボードの履歴は引き続き使えます。
 Stops Windows from silently installing promoted apps (games, social apps) and showing Store suggestions.	Windowsがプロモーションアプリ（ゲーム、ソーシャルアプリ）を黙ってインストールしたり、ストアのおすすめを表示したりしないようにします。
 Stops Windows from using your bandwidth to upload updates to other PCs. Updates still download normally.	Windowsが帯域幅を使って他のPCに更新プログラムをアップロードしないようにします。更新プログラムは通常どおりダウンロードされます。
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	Windows Searchサービスを停止します。ハードディスクのアクセスは減りますが、エクスプローラーでのファイル検索とPearUI検索（ユーザーフォルダ内のファイル）がかなり遅くなります。
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	Windows Searchサービスを停止します。ハードディスクのアクセスは減りますが、エクスプローラーでのファイル検索とMango OS検索（ユーザーフォルダ内のファイル）がかなり遅くなります。
 Stops web results from Bing appearing in Windows Search.	BingのWeb検索結果がWindows検索に表示されないようにします。
 Stops your PC vendor from running programs or installing software at boot without asking.	PCメーカーが起動時に確認なしでプログラムを実行したりソフトをインストールしたりしないようにします。
 Storage Sense	ストレージセンサー
@@ -866,7 +864,7 @@ Empty	空にする
 Extract	展開
 Extracting “{0}”…	“{0}”を展開中…
 Favorites	お気に入り
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finderは、Macのものに似せたPearUI独自のファイルブラウザです。フォルダやドライブが並ぶサイドバー、アイコン表示とリスト表示、パスバー、検索、スペースキーでのクイックルックを備えています。Win+Eで開き、最前面にあるときにもう一度押すと隠れます。オフにすると、Win+EでWindowsのエクスプローラーが開きます。
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	Finderは、Macのものに似せたMango OS独自のファイルブラウザです。フォルダやドライブが並ぶサイドバー、アイコン表示とリスト表示、パスバー、検索、スペースキーでのクイックルックを備えています。Win+Eで開き、最前面にあるときにもう一度押すと隠れます。オフにすると、Win+EでWindowsのエクスプローラーが開きます。
 Folder	フォルダ
 Forward (Alt+Right)	進む (Alt+→)
 Kind	種類

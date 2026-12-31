@@ -6,7 +6,7 @@
 A few extras	עוד כמה תוספות
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	מסוף במראה זכוכית חלבית שזוכר את הפקודות שלך, חיפוש בהיסטוריית הלוח ותצוגה מקדימה של חלונות כשמרחפים מעל סמל היישום ב-Dock.
 About	אודות
-About PearUI	אודות PearUI
+About Mango OS	אודות Mango OS
 About This PC	אודות המחשב הזה
 Accent color	צבע הדגשה
 Actual Size	גודל בפועל
@@ -45,7 +45,7 @@ as Tiles	כאריחים
 Automatic (Bash if installed)	אוטומטי (Bash אם מותקן)
 Automatically hide and show the Dock	הסתרה והצגה אוטומטיות של ה-Dock
 Automatically hide and show the menu bar	הסתרה והצגה אוטומטיות של שורת התפריטים
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	זמין במסוף PearUI ‏(Win+T), בכל מעטפת פקודות. הצגת הרשימה באמצעות הפקודה wg. כל מה שמופיע אחרי wg מועבר ישירות אל winget.
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	זמין במסוף Mango OS ‏(Win+T), בכל מעטפת פקודות. הצגת הרשימה באמצעות הפקודה wg. כל מה שמופיע אחרי wg מועבר ישירות אל winget.
 Back	חזרה
 Back (Left arrow)	חזרה (חץ שמאלה)
 Back to your original wallpaper.	חזרה לתמונת הרקע המקורית.
@@ -132,7 +132,7 @@ Couldn't copy	ההעתקה נכשלה
 Couldn't load the contributors. Check your connection and reopen this page.	לא ניתן לטעון את רשימת התורמים. בדקו את החיבור ופתחו מחדש את הדף.
 Couldn't load the support links. Check your connection and reopen this page.	לא ניתן לטעון את קישורי התמיכה. בדקו את החיבור ופתחו מחדש את הדף.
 Couldn't open "{0}".\n\n{1}	לא ניתן לפתוח את ״{0}״.\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	לא ניתן להתחבר לאינטרנט. אפשר לנסות שוב מאוחר יותר בהגדרות PearUI.
+Couldn't reach the internet. You can try again later from Mango OS Settings.	לא ניתן להתחבר לאינטרנט. אפשר לנסות שוב מאוחר יותר בהגדרות Mango OS.
 Couldn't set that one. Check your connection and try again.	לא ניתן להחיל את הבחירה. בדקו את החיבור ונסו שוב.
 Couldn't start "{0}" as administrator.\n\n{1}	לא ניתן להפעיל את ״{0}״ כמנהל מערכת.\n\n{1}
 Cut	גזירה
@@ -179,7 +179,7 @@ Empty slots	מקומות פנויים
 Enable the search launcher	הפעלת חלון החיפוש
 Enclosing Folder	תיקיית אב
 Enter Full Screen	מעבר למסך מלא
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	הכול מוכן. אפשר לשנות את ההגדרות בהמשך דרך תפריט האגס ← הגדרות PearUI, ולפתוח שוב את הסיור מאותו תפריט.
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	הכול מוכן. אפשר לשנות את ההגדרות בהמשך דרך תפריט האגס ← הגדרות Mango OS, ולפתוח שוב את הסיור מאותו תפריט.
 Expand Selection	הרחבת הבחירה
 Explorer	סייר הקבצים
 Extensions	תוספים
@@ -194,7 +194,7 @@ Finding icons…	מתבצע חיפוש סמלים…
 Find…	חיפוש…
 Finish	סיום
 Focus	מיקוד
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	כברירת מחדל נעשה שימוש בשפה של Windows. כדי להחיל את השפה בכל הממשק, הפעילו את PearUI מחדש.
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	כברירת מחדל נעשה שימוש בשפה של Windows. כדי להחיל את השפה בכל הממשק, הפעילו את Mango OS מחדש.
 Force Quit…	סגירה כפויה…
 Forward	קדימה
 Full charge capacity	קיבולת בטעינה מלאה
@@ -222,7 +222,7 @@ Help	עזרה
 Hide	הסתרה
 Hide Others	הסתרת שאר היישומים
 Hide the Windows taskbar	הסתרת שורת המשימות של Windows
-Hide the Windows taskbar while PearUI is running	הסתרת שורת המשימות של Windows בזמן ש-PearUI פועל
+Hide the Windows taskbar while Mango OS is running	הסתרת שורת המשימות של Windows בזמן ש-Mango OS פועל
 History	היסטוריה
 Home	בית
 Host	מארח
@@ -235,9 +235,9 @@ Icons from	סמלים מאת
 In use by {0}.	בשימוש של {0}.
 Include files from your user folder (Windows Search index)	כלילת קבצים מתיקיית המשתמש (אינדקס החיפוש של Windows)
 Installed on	תאריך התקנה
-Installing. PearUI will restart in a moment…	מתבצעת התקנה. PearUI יופעל מחדש בעוד רגע…
+Installing. Mango OS will restart in a moment…	מתבצעת התקנה. Mango OS יופעל מחדש בעוד רגע…
 IP address	כתובת IP
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	הפרויקט מפותח בזמן הפנוי, ללא פרסומות וללא מעקב. אם PearUI משפר את שולחן העבודה שלך, אפשר לתרום להמשך הפיתוח. כל תרומה מסייעת בפיתוח ובהוספת תכונות.
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	הפרויקט מפותח בזמן הפנוי, ללא פרסומות וללא מעקב. אם Mango OS משפר את שולחן העבודה שלך, אפשר לתרום להמשך הפיתוח. כל תרומה מסייעת בפיתוח ובהוספת תכונות.
 Join	הצטרפות
 Jump to window 1–10 on this desktop	מעבר לחלון 1–10 בשולחן העבודה הנוכחי
 Keep in Dock	השארה ב-Dock
@@ -294,7 +294,6 @@ Mission Control	סקירת חלונות
 Mission Control (all windows)	סקירת חלונות (כל החלונות)
 Model	דגם
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	אפשר לעזור גם בלי לתרום כסף. סימון כוכב, דיווח על תקלה או הגשת בקשת משיכה מועילים באותה מידה.
-More apps by Guru Swarupa	יישומים נוספים מאת Guru Swarupa
 Move Down	העברה למטה
 Move Earlier	הקדמה
 Move Later	דחייה
@@ -359,7 +358,7 @@ Open in Terminal	פתיחה במסוף
 Open Menu Bar Settings	פתיחת הגדרות שורת התפריטים
 Open Notification Center	פתיחת מרכז ההתראות
 Open Outlook calendar settings	פתיחת הגדרות לוח השנה של Outlook
-Open PearUI Settings	פתיחת הגדרות PearUI
+Open Mango OS Settings	פתיחת הגדרות Mango OS
 Open Recent…	פתיחת פריטים אחרונים…
 Open search	פתיחת החיפוש
 Open Settings Folder	פתיחת תיקיית ההגדרות
@@ -372,7 +371,6 @@ Optional	אופציונלי
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	שירותי רקע אופציונליים של Windows שאפשר לכבות כדי לפנות זיכרון ומשאבי מעבד. סמנו שירות ולחצו על ״החלה״. Windows יבקש הרשאת מנהל פעם אחת. להפעלת השירות מחדש בטלו את הסימון ולחצו על ״החלה״.
 Original	מקורי
 Other	אחר
-Other free and open source apps from the same developer.	יישומים חינמיים נוספים בקוד פתוח מאותו מפתח.
 Other ways to help	דרכים נוספות לעזור
 Outlook settings	הגדרות Outlook
 Output	פלט
@@ -380,20 +378,20 @@ Overview	סקירה כללית
 Paste	הדבקה
 Paste and Match Style	הדבקה והתאמה לסגנון
 Pay with UPI	תשלום באמצעות UPI
-Pear menu	תפריט האגס
-PearUI All Apps	כל היישומים של PearUI
-PearUI Control Center	מרכז הבקרה של PearUI
-PearUI is free and open source	PearUI חינמי ובקוד פתוח
-PearUI is up to date ({0}).	PearUI מעודכן ({0}).
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUI בודק אם פורסמו גרסאות חדשות ב-GitHub כמה פעמים ביום. העדכון שומר את ההגדרות ומפעיל מחדש את PearUI בגרסה החדשה.
-PearUI Settings	הגדרות PearUI
-PearUI Settings…	הגדרות PearUI…
-PearUI Update	עדכון PearUI
-PearUI Welcome	ברוכים הבאים ל-PearUI
-PearUI will use it for its menus, windows and settings.	PearUI ישתמש בשפה הזו בתפריטים, בחלונות ובהגדרות.
-PearUI Wi‑Fi Password	סיסמת Wi‑Fi ב-PearUI
-PearUI {0} is available	גרסה {0} של PearUI זמינה
-PearUI {0} is available.	גרסה {0} של PearUI זמינה.
+Mango menu	תפריט האגס
+Mango OS All Apps	כל היישומים של Mango OS
+Mango OS Control Center	מרכז הבקרה של Mango OS
+Mango OS is free and open source	Mango OS חינמי ובקוד פתוח
+Mango OS is up to date ({0}).	Mango OS מעודכן ({0}).
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OS בודק אם פורסמו גרסאות חדשות ב-GitHub כמה פעמים ביום. העדכון שומר את ההגדרות ומפעיל מחדש את Mango OS בגרסה החדשה.
+Mango OS Settings	הגדרות Mango OS
+Mango OS Settings…	הגדרות Mango OS…
+Mango OS Update	עדכון Mango OS
+Mango OS Welcome	ברוכים הבאים ל-Mango OS
+Mango OS will use it for its menus, windows and settings.	Mango OS ישתמש בשפה הזו בתפריטים, בחלונות ובהגדרות.
+Mango OS Wi‑Fi Password	סיסמת Wi‑Fi ב-Mango OS
+Mango OS {0} is available	גרסה {0} של Mango OS זמינה
+Mango OS {0} is available.	גרסה {0} של Mango OS זמינה.
 Performance	ביצועים
 Pick a wallpaper	בחירת תמונת רקע
 Pick real macOS icons by hand (macOSicons.com)	בחירה ידנית של סמלי macOS מקוריים (macOSicons.com)
@@ -413,7 +411,7 @@ Push the pointer to the bottom edge of the screen	הזיזו את הסמן לק�
 Quick Look	תצוגה מהירה
 Quick Look: press Space on a file to preview it	תצוגה מהירה: בחרו קובץ ולחצו על מקש הרווח לתצוגה מקדימה
 Quit	יציאה
-Quit PearUI	יציאה מ-PearUI
+Quit Mango OS	יציאה מ-Mango OS
 Reading system information…	נקרא מידע על המערכת…
 Reading the WhiteSur icon list…	נקראת רשימת הסמלים של WhiteSur…
 Recent Files	קבצים אחרונים
@@ -437,8 +435,8 @@ Reset All Icons to the Apps' Own	שחזור הסמלים המקוריים של �
 Reset Terminal Shortcuts	איפוס קיצורי המסוף
 Reset to Defaults	שחזור ברירות המחדל
 Reset zoom	איפוס מרחק התצוגה
-Restart PearUI	הפעלה מחדש של PearUI
-Restart PearUI to change the language everywhere.	כדי להחיל את השפה בכל הממשק, הפעילו את PearUI מחדש.
+Restart Mango OS	הפעלה מחדש של Mango OS
+Restart Mango OS to change the language everywhere.	כדי להחיל את השפה בכל הממשק, הפעילו את Mango OS מחדש.
 Restart to apply	הפעלה מחדש להחלת השינוי
 Restart…	הפעלה מחדש…
 Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items.	לחצו בלחצן הימני על קובץ, תיקייה או מקום ריק כדי לפתוח תפריט פשוט יותר עם ״פתיחה״, ״תצוגה מהירה״, ״העברה לסל המיחזור״, ״מידע״, ״תיקייה חדשה״ ועוד. בחרו ״הצגת אפשרויות נוספות״ או החזיקו Shift בזמן הלחיצה הימנית כדי לפתוח את התפריט המלא של Windows, עם האפשרויות הנוספות של כל יישום.
@@ -481,7 +479,7 @@ Show Full History	הצגת ההיסטוריה המלאה
 Show in File Explorer	הצגה בסייר הקבצים
 Show in Folder	הצגה בתיקייה
 Show More Options…	הצגת אפשרויות נוספות…
-Show notifications in PearUI instead of Windows' pop-ups	הצגת התראות ב-PearUI במקום בחלונות הקופצים של Windows
+Show notifications in Mango OS instead of Windows' pop-ups	הצגת התראות ב-Mango OS במקום בחלונות הקופצים של Windows
 Show on all displays	הצגה בכל המסכים
 Show or Hide Bookmarks Bar	הצגה או הסתרה של סרגל הסימניות
 Show or Hide Side Bar	הצגה או הסתרה של סרגל הצד
@@ -514,8 +512,8 @@ Split Terminal	פיצול המסוף
 Stage Manager	מנהל החלונות
 Stage Manager and gestures	מנהל החלונות ומחוות
 Star on GitHub	סימון כוכב ב-GitHub
-Start PearUI as soon as I sign in	הפעלת PearUI מיד בכניסה לחשבון
-Start PearUI when you sign in	הפעלת PearUI בעת הכניסה לחשבון
+Start Mango OS as soon as I sign in	הפעלת Mango OS מיד בכניסה לחשבון
+Start Mango OS when you sign in	הפעלת Mango OS בעת הכניסה לחשבון
 Startup Disk	דיסק אתחול
 Startup disk	דיסק אתחול
 STATUS ITEMS	פריטי מצב
@@ -524,7 +522,7 @@ Storage	אחסון
 styled	הסגנון הוחל
 Sunday	יום ראשון
 Support	תמיכה
-Support PearUI	תמיכה ב-PearUI
+Support Mango OS	תמיכה ב-Mango OS
 Switch to an app, or start it if it isn't running	מעבר ליישום או הפעלתו אם אינו פועל
 Switch to desktop {0}	מעבר לשולחן עבודה {0}
 Switch to window {0}	מעבר לחלון {0}
@@ -538,14 +536,14 @@ TERMINAL COMMANDS	פקודות מסוף
 Terminal opacity	אטימות המסוף
 Terminal shell	מעטפת הפקודות במסוף
 Terminal shortcuts	קיצורי מקלדת במסוף
-Thank you to everyone who has helped build PearUI.	תודה לכל מי שעזר לפתח את PearUI.
+Thank you to everyone who has helped build Mango OS.	תודה לכל מי שעזר לפתח את Mango OS.
 That shortcut is already used by another app. Pick a different one.	הקיצור כבר בשימוש ביישום אחר. בחרו קיצור אחר.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	המיטב של Mac, ‏Linux ו-Windows במחשב Windows שלך: שורת תפריטים, Dock, חיפוש ומרכז בקרה בסגנון Mac, וקיצורים ומעטפת פקודות בסגנון Linux. ‏PearUI פועל לצד סייר הקבצים ואינו משנה קובצי מערכת.
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	המיטב של Mac, ‏Linux ו-Windows במחשב Windows שלך: שורת תפריטים, Dock, חיפוש ומרכז בקרה בסגנון Mac, וקיצורים ומעטפת פקודות בסגנון Linux. ‏PearUI פועל לצד סייר הקבצים ואינו משנה קובצי מערכת. הסיור הקצר יימשך פחות מדקה.
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	קיצורים לשימוש בתוך מסוף PearUI. הם פועלים כשהמסוף בחזית. כדי לשנות את הקיצור להצגה ולהסתרה של המסוף (Win+T), ערכו את הקיצור ״הצגה או הסתרה של המסוף״ שמופיע למעלה.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	המיטב של Mac, ‏Linux ו-Windows במחשב Windows שלך: שורת תפריטים, Dock, חיפוש ומרכז בקרה בסגנון Mac, וקיצורים ומעטפת פקודות בסגנון Linux. ‏Mango OS פועל לצד סייר הקבצים ואינו משנה קובצי מערכת.
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	המיטב של Mac, ‏Linux ו-Windows במחשב Windows שלך: שורת תפריטים, Dock, חיפוש ומרכז בקרה בסגנון Mac, וקיצורים ומעטפת פקודות בסגנון Linux. ‏Mango OS פועל לצד סייר הקבצים ואינו משנה קובצי מערכת. הסיור הקצר יימשך פחות מדקה.
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	קיצורים לשימוש בתוך מסוף Mango OS. הם פועלים כשהמסוף בחזית. כדי לשנות את הקיצור להצגה ולהסתרה של המסוף (Win+T), ערכו את הקיצור ״הצגה או הסתרה של המסוף״ שמופיע למעלה.
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	שורת התפריטים בראש המסך מציגה את היישום הפעיל, הסוללה, Wi‑Fi, עוצמת הקול והשעון. ה-Dock מוסתר עד להזזת הסמן לקצה התחתון. כשמרחפים מעליו הסמלים גדלים. לחיצה ימנית על כל סמל מציגה אפשרויות נוספות.
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	מעטפת הפקודות שנפתחת עם מסוף PearUI. אם תקלידו במסוף שם של מעטפת אחרת (bash, zsh, fish, pwsh…), הבחירה תישמר לפעם הבאה.
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	שורת המשימות חוזרת אוטומטית כשיוצאים מ-PearUI. עדיין אפשר לפתוח את תפריט ״התחל״ עם מקש Windows.
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	מעטפת הפקודות שנפתחת עם מסוף Mango OS. אם תקלידו במסוף שם של מעטפת אחרת (bash, zsh, fish, pwsh…), הבחירה תישמר לפעם הבאה.
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	שורת המשימות חוזרת אוטומטית כשיוצאים מ-Mango OS. עדיין אפשר לפתוח את תפריט ״התחל״ עם מקש Windows.
 The update didn't work:	העדכון נכשל:
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	חלונות שולחן העבודה הנוכחי ממוספרים לפי הסדר ב-Dock, משמאל לימין: תחילה יישומים מוצמדים ואחריהם יישומים פועלים אחרים. אם ליישום יש כמה חלונות, כל חלון נספר בנפרד. Alt+1 עובר לחלון 1, וכן הלאה עד Alt+9 לחלון 9 ו-Alt+0 לחלון 10. אם למספר אין חלון, לא מתבצעת פעולה.
 Theme	ערכת נושא
@@ -577,7 +575,7 @@ Try Again	ניסיון נוסף
 Turn Bluetooth on or off	הפעלה או כיבוי של Bluetooth
 Turn off camera for all apps	כיבוי המצלמה לכל היישומים
 Turn off microphone for all apps	כיבוי המיקרופון לכל היישומים
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	כדי לראות התראות כאן, הפעילו את ״הצגת התראות ב-PearUI״ תחת הגדרות ← שורת התפריטים.
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	כדי לראות התראות כאן, הפעילו את ״הצגת התראות ב-Mango OS״ תחת הגדרות ← שורת התפריטים.
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	הפעילו את מנהל החלונות במרכז הבקרה כדי להתמקד ביישום אחד. הזיזו את הסמן לקצה השמאלי כדי להציג את שאר היישומים. במסך ״כל היישומים״ החליקו בשתי אצבעות כדי לעבור דף, וגררו יישום אחד על יישום אחר כדי ליצור תיקייה.
 Turn on Transparency effects	הפעלת אפקטי שקיפות
 Turn this shortcut on or off	הפעלה או כיבוי של קיצור זה
@@ -606,24 +604,24 @@ Waiting for administrator permission…	ממתין להרשאת מנהל…
 Wallpaper	תמונת רקע
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	תמונות רקע של macOS, ‏Windows ו-Linux, שנטענות מהאינטרנט. לחצו על תמונה כדי להגדיר אותה, או המשיכו כדי לשמור על תמונת הרקע הנוכחית.
 Welcome	ברוכים הבאים
-Welcome to PearUI	ברוכים הבאים ל-PearUI
-Welcome to PearUI…	ברוכים הבאים ל-PearUI…
+Welcome to Mango OS	ברוכים הבאים ל-Mango OS
+Welcome to Mango OS…	ברוכים הבאים ל-Mango OS…
 What's new	מה חדש
 WhiteSur (Big Sur tile if no match)	WhiteSur (אריח Big Sur כשאין סמל מתאים)
 WhiteSur Icon (Big Sur tile if it has none)	סמל WhiteSur (אריח Big Sur כשאין סמל מתאים)
 Wi-Fi	Wi‑Fi
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	הזיזו את העכבר במהירות מצד לצד כדי להגדיל את הסמן ולאתר אותו בקלות.
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	מעבר בין שולחנות עבודה באמצעות Win+1 עד Win+0, והעברת החלון באמצעות Win+Shift+1 עד Win+Shift+0
-Win+S opens PearUI search and Win+T opens the Terminal.	הקיצור Win+S פותח את החיפוש של PearUI, והקיצור Win+T פותח את המסוף.
+Win+S opens Mango OS search and Win+T opens the Terminal.	הקיצור Win+S פותח את החיפוש של Mango OS, והקיצור Win+T פותח את המסוף.
 Window	חלון
 Window previews	תצוגות מקדימות של חלונות
 Windows	חלונות
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	אפקטי השקיפות ב-Windows כבויים (גם חיסכון בסוללה יכול לכבות אותם), ולכן אי אפשר להציג טשטוש. PearUI משתמש ברקעים שקופים במקום זאת.
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	אפקטי השקיפות ב-Windows כבויים (גם חיסכון בסוללה יכול לכבות אותם), ולכן אי אפשר להציג טשטוש. Mango OS משתמש ברקעים שקופים במקום זאת.
 Windows are numbered like the Dock: left to right, pinned apps first	החלונות ממוספרים לפי ה-Dock: משמאל לימין, כשהיישומים המוצמדים ראשונים
 Windows debloat	צמצום עומס ב-Windows
 Windows didn't report the memory slots on this PC.	‏Windows לא דיווח על חריצי הזיכרון במחשב זה.
 Windows didn't report the physical drives.	‏Windows לא דיווח על הכוננים הפיזיים.
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	‏Windows הוא סימן מסחרי של קבוצת החברות Microsoft. ‏PearUI הוא פרויקט עצמאי.
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	‏Windows הוא סימן מסחרי של קבוצת החברות Microsoft. ‏Mango OS הוא פרויקט עצמאי.
 Windows key opens All Apps instead of Start	מקש Windows פותח את ״כל היישומים״ במקום את ״התחל״
 Windows key opens All Apps instead of the Start menu	מקש Windows פותח את ״כל היישומים״ במקום את תפריט ״התחל״
 Windows Terminal set as the default terminal	המסוף של Windows הוגדר כמסוף ברירת המחדל
@@ -654,7 +652,7 @@ AC Power	חיבור לחשמל
 About {0}	אודות {0}
 Activity History	היסטוריית פעילות
 Activity Monitor	צג הפעילות
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	צג הפעילות מציג את התהליכים ב-PearUI בסגנון Mac: שימוש במעבד, בזיכרון, באנרגיה, בדיסק וברשת, עם כפתור לסגירת תהליך. כבו אפשרות זו כדי לחזור לפתוח את מנהל המשימות של Windows באותו קיצור.
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	צג הפעילות מציג את התהליכים ב-Mango OS בסגנון Mac: שימוש במעבד, בזיכרון, באנרגיה, בדיסק וברשת, עם כפתור לסגירת תהליך. כבו אפשרות זו כדי לחזור לפתוח את מנהל המשימות של Windows באותו קיצור.
 All Processes	כל התהליכים
 Alt+Tab shows the Mac app switcher	‏Alt+Tab מציג את מחליף היישומים בסגנון Mac
 Animate closing and minimizing	הנפשה בסגירה ובמזעור
@@ -759,12 +757,12 @@ Open the winget settings file	פתיחת קובץ ההגדרות של winget
 Packets in:	מנות שהתקבלו:
 Packets out:	מנות שנשלחו:
 Path:  {0}	נתיב:  {0}
-PearUI App Switcher	מחליף היישומים של PearUI
-PearUI Dock	‏Dock של PearUI
-PearUI Menu Bar	שורת התפריטים של PearUI
-PearUI Power	אפשרויות צריכת חשמל של PearUI
-PearUI Search	חיפוש PearUI
-PearUI Stage Manager	מנהל החלונות של PearUI
+Mango OS App Switcher	מחליף היישומים של Mango OS
+Mango OS Dock	‏Dock של Mango OS
+Mango OS Menu Bar	שורת התפריטים של Mango OS
+Mango OS Power	אפשרויות צריכת חשמל של Mango OS
+Mango OS Search	חיפוש Mango OS
+Mango OS Stage Manager	מנהל החלונות של Mango OS
 Phone Service	שירות טלפון
 Physical Memory:	זיכרון פיזי:
 Pin an app so upgrades skip it	הצמדת יישום לגרסה כדי לדלג עליו בעדכונים
@@ -813,7 +811,7 @@ Stops Windows from installing extra software or showing ads when you plug in a d
 Stops Windows from recording and uploading your activity history. Clipboard history keeps working.	מונע מ-Windows לתעד ולהעלות את היסטוריית הפעילות שלך. היסטוריית הלוח ממשיכה לפעול.
 Stops Windows from silently installing promoted apps (games, social apps) and showing Store suggestions.	מונע מ-Windows להתקין בשקט יישומים מקודמים (משחקים ויישומים חברתיים) ולהציג הצעות מהחנות.
 Stops Windows from using your bandwidth to upload updates to other PCs. Updates still download normally.	מונע מ-Windows להשתמש בחיבור שלך להעלאת עדכונים למחשבים אחרים. הורדת העדכונים ממשיכה כרגיל.
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	עוצר את שירות החיפוש של Windows. מפחית פעילות בכוננים קשיחים, אך מאט מאוד את חיפוש הקבצים בסייר ובתיקיית המשתמש בחיפוש של PearUI.
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	עוצר את שירות החיפוש של Windows. מפחית פעילות בכוננים קשיחים, אך מאט מאוד את חיפוש הקבצים בסייר ובתיקיית המשתמש בחיפוש של Mango OS.
 Stops web results from Bing appearing in Windows Search.	מונע מתוצאות אינטרנט של Bing להופיע בחיפוש של Windows.
 Stops your PC vendor from running programs or installing software at boot without asking.	מונע מיצרן המחשב להפעיל תוכניות או להתקין תוכנות בזמן האתחול ללא אישור.
 Storage Sense	חיישן האחסון
@@ -865,7 +863,7 @@ Empty	ריק
 Extract	חילוץ
 Extracting “{0}”…	מתבצע חילוץ של ״{0}״…
 Favorites	מועדפים
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	‏Finder הוא דפדפן הקבצים של PearUI בסגנון Mac, עם סרגל צד לתיקיות ולכוננים, תצוגת סמלים ורשימה, סרגל נתיב, חיפוש ותצוגה מהירה בלחיצה על מקש הרווח. Win+E פותח אותו, ולחיצה נוספת מסתירה אותו כשהוא בחזית. כבו אפשרות זו כדי לפתוח שוב את סייר הקבצים של Windows באמצעות Win+E.
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	‏Finder הוא דפדפן הקבצים של Mango OS בסגנון Mac, עם סרגל צד לתיקיות ולכוננים, תצוגת סמלים ורשימה, סרגל נתיב, חיפוש ותצוגה מהירה בלחיצה על מקש הרווח. Win+E פותח אותו, ולחיצה נוספת מסתירה אותו כשהוא בחזית. כבו אפשרות זו כדי לפתוח שוב את סייר הקבצים של Windows באמצעות Win+E.
 Folder	תיקייה
 Forward (Alt+Right)	קדימה (Alt+Right)
 Kind	סוג

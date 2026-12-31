@@ -1,14 +1,14 @@
-# Maintainer: PearUI
+# Maintainer: Mango OS
 # Built by CI from a checkout of the repository (this file sits in linux/packaging/arch). For the AUR, swap `source`
-# for  source=("git+https://github.com/guruswarupa/PearUI.git#tag=linux-v$pkgver")  and `cd` into its linux/ folder.
-pkgname=pearui
-pkgver=${PEARUI_VERSION:-0.0.0}
+# for  source=("git+https://github.com/guruswarupa/MangoUI.git#tag=linux-v$pkgver")  and `cd` into its linux/ folder.
+pkgname=mango-os
+pkgver=${MANGO_VERSION:-0.0.0}
 pkgrel=1
-pkgdesc='PearUI: a macOS-style desktop (compositor, menu bar, Dock, Finder, Terminal, settings)'
+pkgdesc='Mango OS: a macOS-style desktop (compositor, menu bar, Dock, Finder, Terminal, settings)'
 arch=('x86_64' 'aarch64')
-url='https://github.com/guruswarupa/PearUI'
+url='https://github.com/guruswarupa/MangoUI'
 license=('MIT')
-# Everything the desktop uses is a dependency, so installing PearUI is enough to use it.
+# Everything the desktop uses is a dependency, so installing Mango OS is enough to use it.
 depends=(
   'gtk4' 'gtk4-layer-shell' 'vte4' 'cage' 'sway' 'greetd' 'plymouth' 'dbus' 'xwayland-satellite'
   'libxkbcommon' 'mesa' 'librsvg' 'pciutils'
@@ -21,7 +21,10 @@ depends=(
   'papirus-icon-theme' 'adwaita-icon-theme' 'adwaita-cursors'
 )
 makedepends=('rust' 'cargo' 'pkgconf' 'wayland' 'libinput' 'seatd' 'systemd-libs')
-provides=('pearui')
+provides=('mango' 'pearui')
+replaces=('pearui')
+conflicts=('pearui')
+install=mango-os.install
 options=('!lto')
 _root="$startdir/../.."   # the linux/ folder of the checkout
 
@@ -33,5 +36,5 @@ build() {
 package() {
   cd "$_root"
   PROFILE=release sh packaging/stage.sh "$pkgdir"
-  install -Dm644 packaging/README.md "$pkgdir/usr/share/doc/pearui/README.md"
+  install -Dm644 packaging/README.md "$pkgdir/usr/share/doc/mango/README.md"
 }

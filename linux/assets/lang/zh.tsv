@@ -6,7 +6,7 @@
 A few extras	一些附加功能
 A frosted Terminal that remembers your commands, a clipboard history you can search, and previews of an app's windows when you hover its icon in the Dock.	一个能记住你的命令的磨砂终端，一个可搜索的剪贴板历史记录，以及在程序坞中悬停应用图标时显示的应用窗口预览。
 About	关于
-About PearUI	关于 PearUI
+About Mango OS	关于 Mango OS
 About This PC	关于本机
 Accent color	强调色
 Actual Size	实际大小
@@ -45,7 +45,7 @@ as Tiles	平铺视图
 Automatic (Bash if installed)	自动（已安装则使用 Bash）
 Automatically hide and show the Dock	自动隐藏和显示程序坞
 Automatically hide and show the menu bar	自动隐藏和显示菜单栏
-Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	在 PearUI 终端（Win+T）中可用，适用于任何 shell。单独输入 wg 可在其中查看此列表。wg 之后的任何内容都会原样传递给 winget。
+Available in Mango OS Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget.	在 Mango OS 终端（Win+T）中可用，适用于任何 shell。单独输入 wg 可在其中查看此列表。wg 之后的任何内容都会原样传递给 winget。
 Back	返回
 Back (Left arrow)	返回（左箭头）
 Back to your original wallpaper.	已恢复为你原来的壁纸。
@@ -131,7 +131,7 @@ Couldn't copy	无法拷贝
 Couldn't load the contributors. Check your connection and reopen this page.	无法加载贡献者。请检查网络连接并重新打开此页面。
 Couldn't load the support links. Check your connection and reopen this page.	无法加载支持链接。请检查网络连接并重新打开此页面。
 Couldn't open "{0}".\n\n{1}	无法打开“{0}”。\n\n{1}
-Couldn't reach the internet. You can try again later from PearUI Settings.	无法连接到互联网。你可以稍后在 PearUI 设置中重试。
+Couldn't reach the internet. You can try again later from Mango OS Settings.	无法连接到互联网。你可以稍后在 Mango OS 设置中重试。
 Couldn't set that one. Check your connection and try again.	无法设置该项。请检查网络连接后重试。
 Couldn't start "{0}" as administrator.\n\n{1}	无法以管理员身份启动“{0}”。\n\n{1}
 Cut	剪切
@@ -176,7 +176,7 @@ Empty slots	空插槽
 Enable the search launcher	启用搜索启动器
 Enclosing Folder	上级文件夹
 Enter Full Screen	进入全屏幕
-Everything is ready. You can change any of this later from the pear menu → PearUI Settings, and bring this tour back from the same menu.	一切就绪。你之后可以通过梨菜单 → PearUI 设置更改这些内容，也可以从同一菜单重新打开此导览。
+Everything is ready. You can change any of this later from the mango menu → Mango OS Settings, and bring this tour back from the same menu.	一切就绪。你之后可以通过梨菜单 → Mango OS 设置更改这些内容，也可以从同一菜单重新打开此导览。
 Expand Selection	扩大选择范围
 Explorer	资源管理器
 Extensions	扩展
@@ -191,7 +191,7 @@ Finding icons…	正在查找图标…
 Find…	查找…
 Finish	完成
 Focus	专注模式
-Follows the language of Windows by default. Restart PearUI to change the language everywhere.	默认跟随 Windows 的语言。重新启动 PearUI 即可在所有位置更改语言。
+Follows the language of Windows by default. Restart Mango OS to change the language everywhere.	默认跟随 Windows 的语言。重新启动 Mango OS 即可在所有位置更改语言。
 Force Quit…	强制退出…
 Forward	前进
 Full charge capacity	完全充电容量
@@ -219,7 +219,7 @@ Help	帮助
 Hide	隐藏
 Hide Others	隐藏其他
 Hide the Windows taskbar	隐藏 Windows 任务栏
-Hide the Windows taskbar while PearUI is running	PearUI 运行时隐藏 Windows 任务栏
+Hide the Windows taskbar while Mango OS is running	Mango OS 运行时隐藏 Windows 任务栏
 History	历史记录
 Home	主页
 Host	主机
@@ -232,9 +232,9 @@ Icons from	图标来源：
 In use by {0}.	{0} 正在使用。
 Include files from your user folder (Windows Search index)	包含你的用户文件夹中的文件（Windows 搜索索引）
 Installed on	安装日期
-Installing. PearUI will restart in a moment…	正在安装。PearUI 即将重新启动…
+Installing. Mango OS will restart in a moment…	正在安装。Mango OS 即将重新启动…
 IP address	IP 地址
-It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	它是利用业余时间制作的，没有广告，也没有跟踪。如果 PearUI 让你的桌面更好看，欢迎捐助来支持它持续发展。每一份心意都有助于开发和新功能。
+It is built in spare time, with no ads and no tracking. If Mango OS makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features.	它是利用业余时间制作的，没有广告，也没有跟踪。如果 Mango OS 让你的桌面更好看，欢迎捐助来支持它持续发展。每一份心意都有助于开发和新功能。
 Join	加入
 Jump to window 1–10 on this desktop	跳转到此桌面上的窗口 1–10
 Keep in Dock	保留在程序坞
@@ -290,7 +290,6 @@ Mission Control	调度中心
 Mission Control (all windows)	调度中心（所有窗口）
 Model	型号
 Money isn't the only way. A star, a bug report or a pull request helps just as much.	金钱不是唯一的方式。一个星标、一份错误报告或一个拉取请求同样有帮助。
-More apps by Guru Swarupa	Guru Swarupa 的更多应用
 Move Down	下移
 Move Earlier	前移
 Move Later	后移
@@ -355,7 +354,7 @@ Open in Terminal	在终端中打开
 Open Menu Bar Settings	打开菜单栏设置
 Open Notification Center	打开通知中心
 Open Outlook calendar settings	打开 Outlook 日历设置
-Open PearUI Settings	打开 PearUI 设置
+Open Mango OS Settings	打开 Mango OS 设置
 Open Recent…	打开最近使用…
 Open search	打开搜索
 Open Settings Folder	打开设置文件夹
@@ -368,7 +367,6 @@ Optional	可选
 Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on.	Windows 的可选后台服务，可以关闭以释放内存和 CPU。勾选某个服务并点按“应用”。Windows 会请求一次管理员权限。取消勾选并应用即可重新开启该服务。
 Original	原始
 Other	其他
-Other free and open source apps from the same developer.	同一位开发者的其他免费开源应用。
 Other ways to help	其他帮助方式
 Outlook settings	Outlook 设置
 Output	输出
@@ -376,20 +374,20 @@ Overview	概览
 Paste	粘贴
 Paste and Match Style	粘贴并匹配样式
 Pay with UPI	使用 UPI 支付
-Pear menu	梨菜单
-PearUI All Apps	PearUI 所有应用
-PearUI Control Center	PearUI 控制中心
-PearUI is free and open source	PearUI 是免费开源的
-PearUI is up to date ({0}).	PearUI 已是最新版本（{0}）。
-PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version.	PearUI 每天会几次查看其 GitHub 发布版本。更新会保留你的设置，并以新版本重新启动 PearUI。
-PearUI Settings	PearUI 设置
-PearUI Settings…	PearUI 设置…
-PearUI Update	PearUI 更新
-PearUI Welcome	欢迎使用 PearUI
-PearUI will use it for its menus, windows and settings.	PearUI 将在其菜单、窗口和设置中使用该语言。
-PearUI Wi‑Fi Password	PearUI Wi‑Fi 密码
-PearUI {0} is available	PearUI {0} 现已推出
-PearUI {0} is available.	PearUI {0} 现已推出。
+Mango menu	梨菜单
+Mango OS All Apps	Mango OS 所有应用
+Mango OS Control Center	Mango OS 控制中心
+Mango OS is free and open source	Mango OS 是免费开源的
+Mango OS is up to date ({0}).	Mango OS 已是最新版本（{0}）。
+Mango OS looks at its GitHub releases a few times a day. Updating keeps your settings and restarts Mango OS on the new version.	Mango OS 每天会几次查看其 GitHub 发布版本。更新会保留你的设置，并以新版本重新启动 Mango OS。
+Mango OS Settings	Mango OS 设置
+Mango OS Settings…	Mango OS 设置…
+Mango OS Update	Mango OS 更新
+Mango OS Welcome	欢迎使用 Mango OS
+Mango OS will use it for its menus, windows and settings.	Mango OS 将在其菜单、窗口和设置中使用该语言。
+Mango OS Wi‑Fi Password	Mango OS Wi‑Fi 密码
+Mango OS {0} is available	Mango OS {0} 现已推出
+Mango OS {0} is available.	Mango OS {0} 现已推出。
 Performance	性能
 Pick a wallpaper	选择壁纸
 Pick real macOS icons by hand (macOSicons.com)	手动选择真正的 macOS 图标（macOSicons.com）
@@ -408,7 +406,7 @@ Push the pointer into a corner of the screen to trigger an action. Mission Contr
 Push the pointer to the bottom edge of the screen	将指针移到屏幕底部边缘
 Quick Look: press Space on a file to preview it	快速查看：在文件上按空格键即可预览
 Quit	退出
-Quit PearUI	退出 PearUI
+Quit Mango OS	退出 Mango OS
 Reading system information…	正在读取系统信息…
 Reading the WhiteSur icon list…	正在读取 WhiteSur 图标列表…
 Recent Files	最近使用的文件
@@ -432,8 +430,8 @@ Reset All Icons to the Apps' Own	将所有图标重置为应用自带的
 Reset Terminal Shortcuts	重置终端快捷键
 Reset to Defaults	恢复默认设置
 Reset zoom	重置缩放
-Restart PearUI	重新启动 PearUI
-Restart PearUI to change the language everywhere.	重新启动 PearUI 即可在所有位置更改语言。
+Restart Mango OS	重新启动 Mango OS
+Restart Mango OS to change the language everywhere.	重新启动 Mango OS 即可在所有位置更改语言。
 Restart to apply	重新启动以应用
 Restart…	重新启动…
 Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items.	右键单击文件、文件夹或空白处可获得更简洁的菜单：打开、快速查看、移到回收站、显示简介、新建文件夹等。选择“显示更多选项”，或在右键单击时按住 Shift，即可看到包含每个应用额外项目的完整 Windows 菜单。
@@ -475,7 +473,7 @@ Show Full History	显示完整历史记录
 Show in File Explorer	在文件资源管理器中显示
 Show in Folder	在文件夹中显示
 Show More Options…	显示更多选项…
-Show notifications in PearUI instead of Windows' pop-ups	在 PearUI 中显示通知，而不是 Windows 弹出窗口
+Show notifications in Mango OS instead of Windows' pop-ups	在 Mango OS 中显示通知，而不是 Windows 弹出窗口
 Show on all displays	在所有显示器上显示
 Show or Hide Bookmarks Bar	显示或隐藏书签栏
 Show or Hide Side Bar	显示或隐藏侧边栏
@@ -507,8 +505,8 @@ Speed	速度
 Split Terminal	拆分终端
 Stage Manager and gestures	台前调度和手势
 Star on GitHub	在 GitHub 上加星标
-Start PearUI as soon as I sign in	登录后立即启动 PearUI
-Start PearUI when you sign in	登录时启动 PearUI
+Start Mango OS as soon as I sign in	登录后立即启动 Mango OS
+Start Mango OS when you sign in	登录时启动 Mango OS
 Startup Disk	启动磁盘
 Startup disk	启动磁盘
 STATUS ITEMS	状态项目
@@ -517,7 +515,7 @@ Storage	存储
 styled	已设置样式
 Sunday	星期日
 Support	支持
-Support PearUI	支持 PearUI
+Support Mango OS	支持 Mango OS
 Switch to an app, or start it if it isn't running	切换到某个应用，若未运行则启动它
 Switch to desktop {0}	切换到桌面 {0}
 Switch to window {0}	切换到窗口 {0}
@@ -530,14 +528,14 @@ TERMINAL COMMANDS	终端命令
 Terminal opacity	终端不透明度
 Terminal shell	终端 shell
 Terminal shortcuts	终端快捷键
-Thank you to everyone who has helped build PearUI.	感谢所有帮助构建 PearUI 的人。
+Thank you to everyone who has helped build Mango OS.	感谢所有帮助构建 Mango OS 的人。
 That shortcut is already used by another app. Pick a different one.	该快捷键已被其他应用使用。请选择其他快捷键。
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files.	把 Mac、Linux 和 Windows 的优点带到你的 Windows 电脑上：来自 Mac 的菜单栏、程序坞、搜索和控制中心，以及来自 Linux 的快捷键和 shell。PearUI 与文件资源管理器并行运行，绝不修改系统文件。
-The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	把 Mac、Linux 和 Windows 的优点带到你的 Windows 电脑上：来自 Mac 的菜单栏、程序坞、搜索和控制中心，以及来自 Linux 的快捷键和 shell。PearUI 与文件资源管理器并行运行，绝不修改系统文件。我们来快速看一看，用不了一分钟。
-The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	在 PearUI 终端内使用的按键。终端位于前台时有效。若要更改终端的打开和隐藏方式（Win+T），请编辑上面的“显示或隐藏终端”快捷键。
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files.	把 Mac、Linux 和 Windows 的优点带到你的 Windows 电脑上：来自 Mac 的菜单栏、程序坞、搜索和控制中心，以及来自 Linux 的快捷键和 shell。Mango OS 与文件资源管理器并行运行，绝不修改系统文件。
+The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. Mango OS runs alongside File Explorer and never modifies system files. Let's take a quick look around. It takes less than a minute.	把 Mac、Linux 和 Windows 的优点带到你的 Windows 电脑上：来自 Mac 的菜单栏、程序坞、搜索和控制中心，以及来自 Linux 的快捷键和 shell。Mango OS 与文件资源管理器并行运行，绝不修改系统文件。我们来快速看一看，用不了一分钟。
+The keys used inside Mango OS Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the "Show or hide Terminal" shortcut above.	在 Mango OS 终端内使用的按键。终端位于前台时有效。若要更改终端的打开和隐藏方式（Win+T），请编辑上面的“显示或隐藏终端”快捷键。
 The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. Right-click any icon for more.	顶部的菜单栏会显示当前应用、电池、Wi‑Fi、音量和时钟。程序坞在你把指针移到屏幕底部边缘之前一直隐藏。把指针悬停在上面，图标就会放大。右键单击任意图标可查看更多。
-The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	PearUI 终端启动时使用的 shell。如果你在终端中输入另一个 shell 的名称（bash、zsh、fish、pwsh…），它会被记在这里供下次使用。
-The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key.	退出 PearUI 时任务栏会自动恢复。开始菜单仍然可以通过 Windows 键打开。
+The shell Mango OS Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time.	Mango OS 终端启动时使用的 shell。如果你在终端中输入另一个 shell 的名称（bash、zsh、fish、pwsh…），它会被记在这里供下次使用。
+The taskbar comes back automatically when you quit Mango OS. The Start menu still opens with the Windows key.	退出 Mango OS 时任务栏会自动恢复。开始菜单仍然可以通过 Windows 键打开。
 The update didn't work:	更新未成功：
 The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing.	当前桌面的窗口按程序坞顺序从左到右编号（先是固定的应用，然后是其他运行中的应用；有多个窗口的应用每个窗口都计数）。Alt+1 跳转到窗口 1 … Alt+9 跳转到窗口 9，Alt+0 跳转到窗口 10。没有窗口的编号不会有任何作用。
 Theme	主题
@@ -569,7 +567,7 @@ Try Again	重试
 Turn Bluetooth on or off	打开或关闭蓝牙
 Turn off camera for all apps	对所有应用关闭摄像头
 Turn off microphone for all apps	对所有应用关闭麦克风
-Turn on "Show notifications in PearUI" in Settings → Menu Bar to see them here.	在“设置 → 菜单栏”中打开“在 PearUI 中显示通知”，即可在此处查看。
+Turn on "Show notifications in Mango OS" in Settings → Menu Bar to see them here.	在“设置 → 菜单栏”中打开“在 Mango OS 中显示通知”，即可在此处查看。
 Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.	在控制中心中打开台前调度，让一个应用保持专注。把指针移到左侧边缘即可唤回其他应用。在“所有应用”中，用两根手指滑动可换页，把一个应用拖到另一个应用上可创建文件夹。
 Turn on Transparency effects	打开透明效果
 Turn this shortcut on or off	打开或关闭此快捷键
@@ -602,22 +600,22 @@ Waiting for administrator permission…	正在等待管理员权限…
 Wallpaper	壁纸
 Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.	来自 macOS、Windows 和 Linux 的壁纸，从互联网获取。点击其中一张即可设置，或直接继续以保留你的壁纸。
 Welcome	欢迎
-Welcome to PearUI	欢迎使用 PearUI
-Welcome to PearUI…	欢迎使用 PearUI…
+Welcome to Mango OS	欢迎使用 Mango OS
+Welcome to Mango OS…	欢迎使用 Mango OS…
 What's new	新增功能
 WhiteSur (Big Sur tile if no match)	WhiteSur（无匹配时使用 Big Sur 图块）
 WhiteSur Icon (Big Sur tile if it has none)	WhiteSur 图标（没有时使用 Big Sur 图块）
 Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot.	快速左右晃动鼠标，指针就会变大，方便找到。
 Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window	Win+1 … Win+0 切换桌面，Win+Shift+1 … 0 移动窗口
-Win+S opens PearUI search and Win+T opens the Terminal.	Win+S 打开 PearUI 搜索，Win+T 打开终端。
+Win+S opens Mango OS search and Win+T opens the Terminal.	Win+S 打开 Mango OS 搜索，Win+T 打开终端。
 Window	窗口
 Window previews	窗口预览
-Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead.	Windows 的“透明效果”已关闭（节电模式也可能将其关闭），因此无法显示模糊效果。PearUI 将改用透明背景。
+Windows "Transparency effects" is off (Battery saver can also turn it off), so blur can't be shown. Mango OS uses transparent backgrounds instead.	Windows 的“透明效果”已关闭（节电模式也可能将其关闭），因此无法显示模糊效果。Mango OS 将改用透明背景。
 Windows are numbered like the Dock: left to right, pinned apps first	窗口像程序坞一样编号：从左到右，固定的应用在前
 Windows debloat	Windows 精简
 Windows didn't report the memory slots on this PC.	Windows 没有报告这台电脑的内存插槽。
 Windows didn't report the physical drives.	Windows 没有报告物理驱动器。
-Windows is a trademark of the Microsoft group of companies. PearUI is an independent project.	Windows 是 Microsoft 公司集团的商标。PearUI 是一个独立项目。
+Windows is a trademark of the Microsoft group of companies. Mango OS is an independent project.	Windows 是 Microsoft 公司集团的商标。Mango OS 是一个独立项目。
 Windows key opens All Apps instead of Start	用 Windows 键打开“所有应用”，而不是开始菜单
 Windows key opens All Apps instead of the Start menu	用 Windows 键打开“所有应用”，而不是开始菜单
 Windows Terminal set as the default terminal	已将 Windows Terminal 设为默认终端
@@ -646,7 +644,7 @@ AC Power	交流电源
 About {0}	关于 {0}
 Activity History	活动历史记录
 Activity Monitor	活动监视器
-Activity Monitor is PearUI's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	活动监视器是 PearUI 自带的进程查看器，样式仿照 Mac 版：显示 CPU、内存、能耗、磁盘和网络使用情况，并带有退出进程的按钮。关闭此选项后，该快捷键将重新打开 Windows 任务管理器。
+Activity Monitor is Mango OS's own process viewer, styled after the Mac one: CPU, memory, energy, disk and network use, with a button to quit a process. Turn this off to get the Windows Task Manager back on that shortcut.	活动监视器是 Mango OS 自带的进程查看器，样式仿照 Mac 版：显示 CPU、内存、能耗、磁盘和网络使用情况，并带有退出进程的按钮。关闭此选项后，该快捷键将重新打开 Windows 任务管理器。
 All Processes	所有进程
 Alt+Tab shows the Mac app switcher	Alt+Tab 显示 Mac 风格的应用切换器
 Animate closing and minimizing	关闭和最小化时显示动画
@@ -757,12 +755,12 @@ Open the winget settings file	打开 winget 设置文件
 Packets in:	接收数据包：
 Packets out:	发送数据包：
 Path:  {0}	路径：  {0}
-PearUI App Switcher	PearUI 应用切换器
-PearUI Dock	PearUI 程序坞
-PearUI Menu Bar	PearUI 菜单栏
-PearUI Power	PearUI 电源
-PearUI Search	PearUI 搜索
-PearUI Stage Manager	PearUI 台前调度
+Mango OS App Switcher	Mango OS 应用切换器
+Mango OS Dock	Mango OS 程序坞
+Mango OS Menu Bar	Mango OS 菜单栏
+Mango OS Power	Mango OS 电源
+Mango OS Search	Mango OS 搜索
+Mango OS Stage Manager	Mango OS 台前调度
 Phone Service	电话服务
 Physical Memory:	物理内存：
 Pin an app so upgrades skip it	固定应用，使升级时跳过它
@@ -814,7 +812,7 @@ Stops Windows from installing extra software or showing ads when you plug in a d
 Stops Windows from recording and uploading your activity history. Clipboard history keeps working.	阻止 Windows 记录并上传你的活动历史记录。剪贴板历史记录仍可使用。
 Stops Windows from silently installing promoted apps (games, social apps) and showing Store suggestions.	阻止 Windows 静默安装推广应用（游戏、社交应用）并显示应用商店建议。
 Stops Windows from using your bandwidth to upload updates to other PCs. Updates still download normally.	阻止 Windows 占用你的带宽向其他电脑上传更新。更新仍可正常下载。
-Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and PearUI search (user-folder files) gets much slower.	停止 Windows 搜索服务。可减少机械硬盘的磁盘活动，但资源管理器中的文件搜索和 PearUI 搜索（用户文件夹中的文件）会慢很多。
+Stops the Windows Search service. Cuts disk activity on hard drives, but file search in Explorer and Mango OS search (user-folder files) gets much slower.	停止 Windows 搜索服务。可减少机械硬盘的磁盘活动，但资源管理器中的文件搜索和 Mango OS 搜索（用户文件夹中的文件）会慢很多。
 Stops web results from Bing appearing in Windows Search.	阻止 Bing 网页结果出现在 Windows 搜索中。
 Stops your PC vendor from running programs or installing software at boot without asking.	阻止电脑厂商在开机时未经询问就运行程序或安装软件。
 Storage Sense	存储感知
@@ -870,7 +868,7 @@ Empty	清倒
 Extract	解压缩
 Extracting “{0}”…	正在解压“{0}”…
 Favorites	个人收藏
-Finder is PearUI's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	访达是 PearUI 自带的文件浏览器，样式仿照 Mac 版：侧边栏列出你的文件夹和驱动器，支持图标和列表两种视图、路径栏、搜索，以及按空格键快速查看。Win+E 打开它，在它位于最前时再按一次会隐藏它。关闭此选项后，Win+E 将重新打开 Windows 文件资源管理器。
+Finder is Mango OS's own file browser, styled after the Mac one: a sidebar with your folders and drives, icon and list views, a path bar, search, and Quick Look on Space. Win+E opens it and hides it again when it is in front. Turn this off to get the Windows File Explorer back on Win+E.	访达是 Mango OS 自带的文件浏览器，样式仿照 Mac 版：侧边栏列出你的文件夹和驱动器，支持图标和列表两种视图、路径栏、搜索，以及按空格键快速查看。Win+E 打开它，在它位于最前时再按一次会隐藏它。关闭此选项后，Win+E 将重新打开 Windows 文件资源管理器。
 Folder	文件夹
 Forward (Alt+Right)	前进 (Alt+→)
 Kind	种类

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=MangoOS
+Comment=A calm desktop with a menu bar and a Dock
+Exec=/usr/bin/mango-session
+TryExec=/usr/bin/mango-session
+Type=Application
+DesktopNames=MangoOS

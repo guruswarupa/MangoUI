@@ -1,4 +1,4 @@
-# Builds the Microsoft Store package: dist\PearUI-<version>.msix
+# Builds the Microsoft Store package: dist\MangoUI-<version>.msix
 #
 # Needs: .NET 10 SDK, the Windows 10/11 SDK (makeappx.exe, signtool.exe) and the Visual Studio C++ build tools for the native hook.
 #
@@ -24,7 +24,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $here    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root    = Split-Path -Parent $here
-$project = Join-Path $root 'src\PearUI\PearUI.csproj'
+$project = Join-Path $root 'src\MangoUI\MangoUI.csproj'
 $layout  = Join-Path $root 'dist\msix-layout'
 
 if (-not $Version) { $Version = (git -C $root describe --tags --abbrev=0 --match 'v*' 2>$null) }
@@ -35,7 +35,7 @@ if ($parts.Count -gt 3) { throw "Pass a three-part version (1.2.3); the Store bu
 while ($parts.Count -lt 3) { $parts += '0' }
 $msixVersion = ($parts -join '.') + '.0'
 $appVersion  = $parts -join '.'
-Write-Host "Building PearUI $msixVersion as an MSIX package" -ForegroundColor Cyan
+Write-Host "Building Mango UI $msixVersion as an MSIX package" -ForegroundColor Cyan
 
 # Tools from the newest installed Windows SDK.
 $kits = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
@@ -46,22 +46,22 @@ $makeappx = Join-Path $sdk.FullName 'x64\makeappx.exe'
 $signtool = Join-Path $sdk.FullName 'x64\signtool.exe'
 
 # The native part of the window buttons.
-if ($SkipNative) { Write-Warning 'Skipping the native hook build: using native\PearHook\out\PearHook64.dll as it is.' }
+if ($SkipNative) { Write-Warning 'Skipping the native hook build: using native\MangoHook\out\MangoHook64.dll as it is.' }
 else
 {
-    & (Join-Path $root 'native\PearHook\build.ps1')
-    if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { throw 'Building PearHook failed.' }
+    & (Join-Path $root 'native\MangoHook\build.ps1')
+    if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { throw 'Building MangoHook failed.' }
 }
-if (-not (Test-Path (Join-Path $root 'native\PearHook\out\PearHook64.dll'))) { throw 'PearHook64.dll is missing: the window buttons would not work.' }
+if (-not (Test-Path (Join-Path $root 'native\MangoHook\out\MangoHook64.dll'))) { throw 'MangoHook64.dll is missing: the window buttons would not work.' }
 
 Remove-Item $layout -Recurse -Force -ErrorAction SilentlyContinue
 dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true `
-    -p:Version=$appVersion -p:PearUIVersionLocked=true -p:DebugType=none -p:DebugSymbols=false -o $layout --nologo
+    -p:Version=$appVersion -p:MangoUIVersionLocked=true -p:DebugType=none -p:DebugSymbols=false -o $layout --nologo
 if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 
-$built = (Get-Item (Join-Path $layout 'PearUI.exe')).VersionInfo.FileVersion
-if (-not $built.StartsWith($appVersion)) { throw "Version mismatch: asked for $appVersion but PearUI.exe is $built." }
-if (-not (Test-Path (Join-Path $layout 'PearHook64.dll'))) { throw 'PearHook64.dll did not reach the package folder.' }
+$built = (Get-Item (Join-Path $layout 'MangoUI.exe')).VersionInfo.FileVersion
+if (-not $built.StartsWith($appVersion)) { throw "Version mismatch: asked for $appVersion but MangoUI.exe is $built." }
+if (-not (Test-Path (Join-Path $layout 'MangoHook64.dll'))) { throw 'MangoHook64.dll did not reach the package folder.' }
 
 # Logos and manifest.
 New-Item -ItemType Directory -Force (Join-Path $layout 'Assets') | Out-Null
@@ -71,7 +71,7 @@ $manifest = $manifest.Replace('{{IDENTITY_NAME}}', $IdentityName).Replace('{{PUB
     Replace('{{PUBLISHER_DISPLAY_NAME}}', $PublisherDisplayName).Replace('{{VERSION}}', $msixVersion)
 [IO.File]::WriteAllText((Join-Path $layout 'AppxManifest.xml'), $manifest, (New-Object Text.UTF8Encoding $false))
 
-$out = Join-Path $root "dist\PearUI-$msixVersion.msix"
+$out = Join-Path $root "dist\MangoUI-$msixVersion.msix"
 Remove-Item $out -ErrorAction SilentlyContinue
 & $makeappx pack /d $layout /p $out /o
 if ($LASTEXITCODE -ne 0) { throw 'makeappx failed.' }

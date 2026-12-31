@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["pear-core", "pear-ui", "pear-wm", "pear-bar", "pear-wallpaper", "pear-dock", "pear-launcher", "pear-settings", "pear-search", "pear-clipd", "pear-terminal", "pear-system", "pear-finder", "pear-notify", "pear-stage", "pear-genie", "pear-snap", "pear-activity", "pear-lock", "pear-mission", "pear-shelf", "pear-snapassist", "pear-widgets", "pear-preview", "pear-player"]
+members = ["mango-core", "mango-ui", "mango-wm", "mango-bar", "mango-wallpaper", "mango-dock", "mango-launcher", "mango-settings", "mango-search", "mango-clipd", "mango-terminal", "mango-system", "mango-finder", "mango-notify", "mango-stage", "mango-genie", "mango-snap", "mango-activity", "mango-lock", "mango-mission", "mango-shelf", "mango-snapassist", "mango-widgets", "mango-preview", "mango-player"]
 
 # winit-wayland (nested backend) does `key + 8` on a host-provided u32; WSLg can send
 # out-of-range codes, which panics in debug builds. Keep checks on for our own code only.
