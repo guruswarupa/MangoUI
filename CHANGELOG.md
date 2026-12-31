@@ -4,7 +4,7 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
-## [1.8.0] - 2026-12-31
+## [1.7.6] - 2026-12-31
 
 ### Linux: if you installed PearUI, do this once
 The package repository moved, and the old address no longer works, so your package manager cannot see this update until you point it at the new one:
