@@ -6,7 +6,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 linux=$(cd "$here/.." && pwd)
 dest=${1:?usage: stage.sh DESTDIR}
 profile=${PROFILE:-release}
-bins="mango-wm mango-bar mango-wallpaper mango-dock mango-launcher mango-settings mango-search mango-clipd mango-terminal mango-system mango-finder mango-notify mango-stage mango-genie mango-snap mango-activity mango-lock mango-greeter mango-mission mango-shelf mango-snapassist mango-widgets mango-preview mango-player"
+bins="mango-wm mango-bar mango-wallpaper mango-dock mango-launcher mango-settings mango-search mango-clipd mango-terminal mango-system mango-finder mango-notify mango-stage mango-genie mango-snap mango-activity mango-lock mango-greeter mango-mission mango-shelf mango-snapassist mango-widgets mango-preview mango-player mango-polkit"
 
 install -d "$dest/usr/bin" "$dest/usr/lib/mango" "$dest/usr/share/mango" "$dest/usr/share/wayland-sessions" "$dest/usr/share/doc/mango"
 for b in $bins; do

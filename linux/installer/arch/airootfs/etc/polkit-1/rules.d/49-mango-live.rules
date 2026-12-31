@@ -1,0 +1,4 @@
+// Live USB only: its user has no password, so there is nothing to ask. The installer leaves this file out.
+polkit.addRule(function(action, subject) {
+    if (subject.user == "mango") return polkit.Result.YES;
+});

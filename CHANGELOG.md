@@ -4,8 +4,15 @@ All notable changes to PearUI are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Added
+- **Linux: an installer on a live USB (Arch)** that works without internet, where you choose your browsers and apps (more download from Flathub as it installs), install next to Windows, encrypt the disk and add NVIDIA's driver. Printing works out of the box.
+- **Linux: Mango OS's own password box** for anything that asks to run as administrator, in place of MATE's.
+
 ### Fixed
 - **Windows: maximized windows could stop short of the bottom edge.** The hidden taskbar kept its strip of the screen when auto-hide did not take.
+- **Linux: the Player and Preview icons** showed as warnings without GNOME's apps installed.
+- **Linux: the boot animation came out missing after upgrading from PearUI.** The boot theme stayed set to the removed one.
+- **Linux: the Terminal's `info` still drew a pear.** It now draws the mango, in the same colours as on Windows.
 - **Linux: the genie goes into the app's Dock icon.** It poured into a point near the top of the screen. It now moves as on macOS: the sides bend into curves and the window slides into the icon, no second title bar on apps that draw their own, and no flash of the window at either end.
 - **Linux: Mission Control opens at once** from a trackpad swipe or shortcut; it now starts with the desktop and waits hidden.
 - **Linux: upgrading an install made as PearUI now renames its package repository to `mango`** and points it at the new address.

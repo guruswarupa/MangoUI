@@ -16,11 +16,11 @@ depends=(
   'pipewire' 'pipewire-pulse' 'wireplumber'
   'networkmanager' 'bluez' 'bluez-utils'
   'curl' 'zip' 'unzip' 'libarchive'
-  'polkit' 'mate-polkit' 'xdg-desktop-portal-gtk' 'udisks2' 'poppler' 'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
+  'polkit' 'xdg-desktop-portal-gtk' 'udisks2' 'poppler' 'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
   'inter-font' 'noto-fonts' 'noto-fonts-cjk' 'noto-fonts-emoji'
   'papirus-icon-theme' 'adwaita-icon-theme' 'adwaita-cursors'
 )
-makedepends=('rust' 'cargo' 'pkgconf' 'wayland' 'libinput' 'seatd' 'systemd-libs')
+makedepends=('rust' 'cargo' 'pkgconf' 'wayland' 'libinput' 'seatd' 'systemd-libs' 'polkit')
 provides=('mango' 'pearui')
 replaces=('pearui')
 conflicts=('pearui')

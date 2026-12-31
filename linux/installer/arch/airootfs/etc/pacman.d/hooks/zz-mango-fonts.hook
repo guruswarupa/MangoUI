@@ -1,0 +1,11 @@
+# Image building gives every folder the same time, so a font cache written while few fonts were installed still
+# looks current and the other fonts are never seen. Rebuild it from scratch once everything is in.
+[Trigger]
+Operation = Install
+Type = Package
+Target = *
+
+[Action]
+Description = Rebuilding the font cache...
+When = PostTransaction
+Exec = /usr/bin/fc-cache --really-force --system-only

@@ -1,0 +1,11 @@
+[package]
+name = "mango-polkit"
+version = "0.1.0"
+edition = "2024"
+description = "Mango OS for Linux: the password box for anything that asks to run as administrator"
+license = "MIT"
+
+[dependencies]
+mango-core = { path = "../mango-core" }
+mango-ui = { path = "../mango-ui" }
+gtk4 = { version = "0.10", features = ["v4_12"] }

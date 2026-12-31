@@ -26,7 +26,7 @@ Architecture: $arch
 Installed-Size: $size
 Maintainer: Mango OS <https://github.com/guruswarupa/MangoUI>
 Homepage: https://github.com/guruswarupa/MangoUI
-Depends: libgtk-4-1 (>= 4.12), libgtk4-layer-shell0, libvte-2.91-gtk4-0, cage, sway, greetd, plymouth, dbus-user-session, libxkbcommon0, libegl1, libgles2, libwayland-client0, librsvg2-common, pciutils, wl-clipboard, playerctl, brightnessctl, grim, slurp, pipewire-pulse, wireplumber, network-manager, bluez, curl, zip, unzip, libarchive-tools, polkitd | policykit-1, mate-polkit, xdg-desktop-portal-gtk, udisks2, poppler-utils, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav, fonts-inter, fonts-noto-core, fonts-noto-cjk, fonts-noto-color-emoji, papirus-icon-theme, adwaita-icon-theme
+Depends: libgtk-4-1 (>= 4.12), libgtk4-layer-shell0, libvte-2.91-gtk4-0, cage, sway, greetd, plymouth, dbus-user-session, libxkbcommon0, libegl1, libgles2, libwayland-client0, librsvg2-common, pciutils, wl-clipboard, playerctl, brightnessctl, grim, slurp, pipewire-pulse, wireplumber, network-manager, bluez, curl, zip, unzip, libarchive-tools, polkitd | policykit-1, libpolkit-agent-1-0, xdg-desktop-portal-gtk, udisks2, poppler-utils, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav, fonts-inter, fonts-noto-core, fonts-noto-cjk, fonts-noto-color-emoji, papirus-icon-theme, adwaita-icon-theme
 Description: Mango OS, a macOS-style desktop
  A Wayland desktop with its own compositor, a menu bar, a Dock with window
  previews, All Apps, Finder, Terminal, Control Center, notifications, Stage

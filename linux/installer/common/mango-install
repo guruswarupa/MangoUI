@@ -1,0 +1,174 @@
+#!/bin/sh
+# Installs the running live system to a disk. Used by mango-installer; UEFI only.
+#   mango-install --disk /dev/sdX --user NAME --fullname TEXT --hostname NAME --timezone Area/City --locale xx_XX.UTF-8 --keymap us [--apps id,id]
+# --apps names the offered apps wanted (first package or Flathub id, see the apps file); without it those on the ISO
+# are all kept and nothing is downloaded.
+#   --mode erase       the whole disk (the default)
+#   --mode alongside   only the disk's unpartitioned space, next to what is there (GPT with an EFI system partition)
+#   --encrypt yes      encrypt Mango OS's partition (LUKS); its passphrase is the second line of standard input
+#   --nvidia yes       install NVIDIA's driver (GTX 16xx, RTX and newer)
+# The password is read from standard input. Progress is printed as "STEP n/N text" lines.
+set -eu
+
+die() { echo "ERROR $*"; exit 1; }
+step() { n=$((n + 1)); echo "STEP $n/$total $*"; }
+
+disk= user= fullname= host= zone=UTC locale=en_US.UTF-8 keymap=us apps=all mode=erase encrypt=no nvidia=no
+while [ $# -gt 0 ]; do
+    [ $# -ge 2 ] || die "missing value for $1"
+    case "$1" in
+        --disk) disk=$2 ;; --user) user=$2 ;; --fullname) fullname=$2 ;; --hostname) host=$2 ;;
+        --timezone) zone=$2 ;; --locale) locale=$2 ;; --keymap) keymap=$2 ;; --apps) apps=$2 ;;
+        --mode) mode=$2 ;; --encrypt) encrypt=$2 ;; --nvidia) nvidia=$2 ;;
+        *) die "unknown option $1" ;;
+    esac
+    shift 2
+done
+
+# Never on an installed system: this erases a disk.
+media=/run/archiso/bootmnt
+[ -d "$media" ] || die "this only runs from the Mango OS live system"
+[ "$(id -u)" = 0 ] || die "this has to run as root"
+[ -d /sys/firmware/efi ] || die "this computer started in legacy BIOS mode; turn on UEFI in its firmware settings"
+[ -b "$disk" ] || die "no such disk: $disk"
+[ "$(lsblk -dno TYPE "$disk")" = disk ] || die "$disk is not a whole disk"
+live=$(lsblk -no PKNAME "$(findmnt -no SOURCE "$media")" 2>/dev/null | head -n1)
+[ "/dev/$live" != "$disk" ] || die "$disk is the drive Mango OS is running from"
+[ -z "$(lsblk -nro MOUNTPOINTS "$disk" | tr -d '[:space:]')" ] || die "$disk is in use (mounted or swapping); free it first"
+case "$encrypt$nvidia" in yesyes | yesno | noyes | nono) ;; *) die "--encrypt and --nvidia are yes or no" ;; esac
+. /usr/local/lib/mango-install/disk.sh
+case "$mode" in
+    erase) [ "$(lsblk -dnbo SIZE "$disk")" -ge 17000000000 ] || die "$disk is too small (16 GB or more is needed)" ;;
+    alongside)
+        [ -n "$(esp_partition "$disk")" ] || die "$disk has no EFI system partition; installing alongside needs a UEFI system there"
+        set -- $(largest_free "$disk")
+        [ $# = 3 ] && [ $(($2 * $3)) -ge "$NEEDED_FREE" ] || die "$disk needs 20 GB or more of unpartitioned space (shrink a partition first)"
+        ;;
+    *) die "unknown mode $mode" ;;
+esac
+echo "$user" | grep -Eq '^[a-z_][a-z0-9_-]{0,30}$' || die "user names are lower-case letters, digits, - and _"
+[ "$user" != root ] || die "choose a user name other than root"
+echo "$host" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9-]{0,62}$' || die "computer names are letters, digits and -"
+[ -f "/usr/share/X11/xkb/symbols/$keymap" ] || die "unknown keyboard layout $keymap"
+[ -f "/usr/share/zoneinfo/$zone" ] || die "unknown time zone $zone"
+echo "$locale" | grep -Eq '^[a-z]{2,3}_[A-Z]{2}\.UTF-8$' || die "unknown language $locale"
+echo "$keymap" | grep -Eq '^[A-Za-z0-9_-]+$' || die "unknown keyboard layout $keymap"
+echo "$apps" | grep -Eq '^[A-Za-z0-9@._+,-]*$' || die "bad list of apps"
+# The packages of the apps on the ISO that were not chosen, and the Flathub apps that were.
+unwanted= flathub=
+if [ "$apps" != all ]; then
+    unwanted=$(awk -F'|' -v keep=",$apps," '!/^#/ && NF == 5 && $2 ~ /iso/ { split($3, p, " "); if (!index(keep, "," p[1] ",")) printf "%s ", $3 }' /usr/local/lib/mango-install/apps)
+    flathub=$(awk -F'|' -v keep=",$apps," '!/^#/ && NF == 5 && $2 ~ /flathub/ { split($3, p, " "); if (index(keep, "," p[1] ",")) printf "%s ", p[1] }' /usr/local/lib/mango-install/apps)
+fi
+IFS= read -r password || true
+[ -n "$password" ] || die "a password is needed"
+passphrase=
+if [ "$encrypt" = yes ]; then
+    IFS= read -r passphrase || true
+    [ ${#passphrase} -ge 8 ] || die "the disk passphrase needs 8 characters or more"
+fi
+
+n=0 total=7
+[ -z "$flathub" ] || total=8
+target=/run/mango-install
+cleanup() {
+    umount -R "$target" 2>/dev/null || true
+    [ ! -e /dev/mapper/mango-root ] || cryptsetup close mango-root 2>/dev/null || true
+}
+trap cleanup EXIT
+
+step "Preparing the disk"
+if [ "$mode" = erase ]; then
+    wipefs -aq "$disk"
+    printf 'label: gpt\nsize=1GiB, type=uefi\ntype=linux\n' | sfdisk -q "$disk"
+    udevadm settle
+    case "$disk" in *[0-9]) p="${disk}p" ;; *) p=$disk ;; esac
+    boot_part=${p}1 root_part=${p}2 esp_mount=/boot
+else
+    sfdisk -d "$disk" > /run/mango-partitions.before # kept in the new system, in case it is ever needed
+    esp=$(esp_partition "$disk")
+    esp_mount=/efi
+    add_partitions "$disk" || die "the new partitions could not be made; nothing was changed"
+    partx -u "$disk" 2>/dev/null || true
+    udevadm settle
+    wipefs -aq "$boot_part" "$root_part" # the new ones only
+fi
+mkfs.fat -F32 -n MANGOBOOT "$boot_part" >/dev/null
+root_dev=$root_part
+if [ "$encrypt" = yes ]; then
+    printf '%s' "$passphrase" | cryptsetup luksFormat --batch-mode --key-file - "$root_part"
+    printf '%s' "$passphrase" | cryptsetup open --key-file - "$root_part" mango-root
+    root_dev=/dev/mapper/mango-root
+fi
+mkfs.ext4 -qF -L mango "$root_dev"
+mkdir -p "$target"
+mount "$root_dev" "$target"
+mkdir -p "$target/boot"
+mount -o umask=0077 "$boot_part" "$target/boot"
+if [ "$mode" = alongside ]; then
+    mkdir -p "$target/efi"
+    mount -o umask=0077 "$esp" "$target/efi" # shared with the other system: never formatted
+fi
+
+step "Copying Mango OS"
+unsquashfs -f -n -q -d "$target" "$media/arch/x86_64/airootfs.sfs"
+
+. /usr/local/lib/mango-install/distro.sh
+
+step "Creating your account"
+printf '%s\n' "$host" > "$target/etc/hostname"
+ln -sfn "/usr/share/zoneinfo/$zone" "$target/etc/localtime"
+sed -i "s/^#\($locale UTF-8\)/\1/" "$target/etc/locale.gen"
+grep -q "^$locale UTF-8" "$target/etc/locale.gen" || echo "$locale UTF-8" >> "$target/etc/locale.gen"
+printf 'LANG=%s\n' "$locale" > "$target/etc/locale.conf"
+chroot_run locale-gen >/dev/null
+chroot_run useradd -m -G wheel -s /bin/bash -c "$(printf '%s' "$fullname" | tr -d ':,\n')" "$user"
+printf '%s:%s\n' "$user" "$password" | chroot_run chpasswd
+chroot_run passwd -l root >/dev/null
+install -m440 /dev/null "$target/etc/sudoers.d/10-wheel"
+echo '%wheel ALL=(ALL:ALL) ALL' > "$target/etc/sudoers.d/10-wheel"
+genfstab -U "$target" > "$target/etc/fstab"
+# The desktop's keyboard; the console and the passphrase prompt have their own names for some layouts.
+printf 'XKB_DEFAULT_LAYOUT=%s\n' "$keymap" >> "$target/etc/environment"
+case "$keymap" in gb) console=uk ;; br) console=br-abnt2 ;; latam) console=la-latin1 ;; se) console=sv-latin1 ;; jp) console=jp106 ;; ch) console=de_CH-latin1 ;; *) console=$keymap ;; esac
+printf 'KEYMAP=%s\n' "$console" > "$target/etc/vconsole.conf"
+# Swap in compressed memory.
+printf '[zram0]\n' > "$target/etc/systemd/zram-generator.conf"
+# Windows keeps the computer's clock in local time.
+if [ "$mode" = alongside ]; then
+    printf '0.0 0 0.0\n0\nLOCAL\n' > "$target/etc/adjtime"
+    cp /run/mango-partitions.before "$target/var/log/mango-partitions.before"
+fi
+
+step "Setting up packages"
+# shellcheck disable=SC2086  # a list of package names
+[ -z "$unwanted" ] || remove_packages $unwanted
+setup_packages
+
+step "Installing the boot loader"
+setup_boot
+
+step "Turning on the login screen and boot animation"
+chroot_run env SUDO_USER="$user" mango-boot-setup
+
+# Downloaded by the live system straight into the new one: from inside a chroot, apps that fetch part of themselves from
+# their maker (Chrome, Spotify...) cannot finish. A download that fails leaves a working system without that app.
+if [ -n "$flathub" ]; then
+    step "Downloading your apps"
+    export FLATPAK_SYSTEM_DIR="$target/var/lib/flatpak"
+    if flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo; then
+        for app in $flathub; do
+            echo "Downloading $app"
+            flatpak install --system --noninteractive -y flathub "$app" || echo "WARNING $app could not be installed"
+        done
+    else
+        echo "WARNING Flathub could not be reached, so these were not installed: $flathub"
+    fi
+    unset FLATPAK_SYSTEM_DIR
+fi
+
+step "Finishing"
+sync
+cleanup
+trap - EXIT
+echo DONE

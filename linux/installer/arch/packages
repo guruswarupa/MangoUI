@@ -1,0 +1,35 @@
+# The live system, and so the installed one (installing copies it). One package per line.
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+arch-install-scripts
+dosfstools
+e2fsprogs
+efibootmgr
+squashfs-tools
+sudo
+mango-os
+networkmanager
+bluez
+mesa
+vulkan-intel
+vulkan-radeon
+sof-firmware
+pipewire
+pipewire-pulse
+wireplumber
+flatpak
+# Printing, swap in memory and disk encryption.
+cups
+cups-filters
+cups-pdf
+system-config-printer
+avahi
+nss-mdns
+ipp-usb
+zram-generator
+cryptsetup

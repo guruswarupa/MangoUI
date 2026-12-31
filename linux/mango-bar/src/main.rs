@@ -316,8 +316,8 @@ fn build(app: &gtk::Application) {
         });
     }
 
-    // The first time Mango OS runs, the Welcome tour opens by itself.
-    if !mango_core::Config::load().welcome_done {
+    // The first time Mango OS runs, the Welcome tour opens by itself (not on the live USB, where the installer does).
+    if !mango_core::Config::load().welcome_done && !std::path::Path::new("/run/archiso").exists() {
         glib::timeout_add_local_once(std::time::Duration::from_millis(2500), || mango_core::spawn_sibling_with("mango-system", &["welcome"]));
     }
 

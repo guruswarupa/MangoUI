@@ -1,0 +1,84 @@
+# The apps the installer offers.
+#   iso:     on the live USB, so installing them needs no internet; unticked ones are removed from the installed system.
+#   flathub: downloaded from Flathub while installing. Apps whose licence does not let others hand out copies
+#            (Chrome, Edge, Opera, Vivaldi, Spotify...) must stay here, never on the ISO.
+# Ticked (on/off) | Source | Packages or Flathub id | Group | Name
+on  | iso     | firefox                             | Web browsers    | Firefox
+off | iso     | chromium                            | Web browsers    | Chromium
+off | flathub | com.google.Chrome                   | Web browsers    | Google Chrome
+off | flathub | com.microsoft.Edge                  | Web browsers    | Microsoft Edge
+off | flathub | com.brave.Browser                   | Web browsers    | Brave
+off | flathub | com.opera.Opera                     | Web browsers    | Opera
+off | flathub | com.vivaldi.Vivaldi                 | Web browsers    | Vivaldi
+off | flathub | app.zen_browser.zen                 | Web browsers    | Zen
+off | flathub | io.gitlab.librewolf-community       | Web browsers    | LibreWolf
+off | flathub | one.ablaze.floorp                   | Web browsers    | Floorp
+off | flathub | net.waterfox.waterfox               | Web browsers    | Waterfox
+off | flathub | org.gnome.Epiphany                  | Web browsers    | GNOME Web
+off | flathub | org.torproject.torbrowser-launcher  | Web browsers    | Tor Browser
+on  | iso     | libreoffice-fresh                   | Office and mail | LibreOffice (documents, sheets, slides)
+off | iso     | thunderbird                         | Office and mail | Thunderbird (email)
+off | flathub | md.obsidian.Obsidian                | Office and mail | Obsidian (notes)
+off | flathub | org.onlyoffice.desktopeditors       | Office and mail | ONLYOFFICE
+off | flathub | com.discordapp.Discord              | Chat            | Discord
+off | flathub | org.telegram.desktop                | Chat            | Telegram
+off | flathub | org.signal.Signal                   | Chat            | Signal
+off | flathub | com.slack.Slack                     | Chat            | Slack
+off | flathub | us.zoom.Zoom                        | Chat            | Zoom
+off | flathub | com.rtosta.zapzap                   | Chat            | ZapZap (WhatsApp, unofficial)
+off | iso     | artcraft-launcher                   | Create          | ArtCraft Launcher
+off | iso     | gimp                                | Create          | GIMP (photo editing)
+off | flathub | org.inkscape.Inkscape               | Create          | Inkscape (vector drawing)
+off | flathub | org.blender.Blender                 | Create          | Blender (3D)
+off | flathub | org.kde.kdenlive                    | Create          | Kdenlive (video editing)
+off | flathub | org.audacityteam.Audacity           | Create          | Audacity (audio editing)
+off | flathub | com.obsproject.Studio               | Create          | OBS Studio (recording)
+off | iso     | vlc vlc-plugins-all                 | Media           | VLC (video and music)
+off | flathub | com.spotify.Client                  | Media           | Spotify
+off | flathub | com.valvesoftware.Steam             | Games           | Steam
+off | flathub | net.lutris.Lutris                   | Games           | Lutris
+off | flathub | com.heroicgameslauncher.hgl         | Games           | Heroic (Epic, GOG)
+off | flathub | org.prismlauncher.PrismLauncher     | Games           | Prism Launcher (Minecraft)
+off | flathub | org.libretro.RetroArch              | Games           | RetroArch (emulators)
+off | flathub | com.visualstudio.code               | Code editors and IDEs | Visual Studio Code
+off | flathub | com.vscodium.codium                 | Code editors and IDEs | VSCodium
+off | flathub | dev.zed.Zed                         | Code editors and IDEs | Zed
+off | flathub | org.kde.kate                        | Code editors and IDEs | Kate
+off | flathub | org.geany.Geany                     | Code editors and IDEs | Geany
+off | flathub | io.neovim.nvim                      | Code editors and IDEs | Neovim
+off | flathub | org.vim.Vim                         | Code editors and IDEs | Vim
+off | flathub | com.helix_editor.Helix              | Code editors and IDEs | Helix
+off | flathub | org.gnu.emacs                       | Code editors and IDEs | GNU Emacs
+off | flathub | com.google.AndroidStudio            | Code editors and IDEs | Android Studio
+off | flathub | com.jetbrains.IntelliJ-IDEA-Community| Code editors and IDEs | IntelliJ IDEA Community (Java, Kotlin)
+off | flathub | com.jetbrains.IntelliJ-IDEA-Ultimate| Code editors and IDEs | IntelliJ IDEA (paid)
+off | flathub | com.jetbrains.PyCharm-Community     | Code editors and IDEs | PyCharm Community (Python)
+off | flathub | com.jetbrains.PyCharm-Professional  | Code editors and IDEs | PyCharm (paid)
+off | flathub | com.jetbrains.CLion                 | Code editors and IDEs | CLion (C, C++)
+off | flathub | com.jetbrains.WebStorm              | Code editors and IDEs | WebStorm (web)
+off | flathub | com.jetbrains.Rider                 | Code editors and IDEs | Rider (.NET)
+off | flathub | com.jetbrains.GoLand                | Code editors and IDEs | GoLand (Go)
+off | flathub | org.eclipse.Java                    | Code editors and IDEs | Eclipse
+off | flathub | org.apache.netbeans                 | Code editors and IDEs | NetBeans
+off | flathub | org.gnome.Builder                   | Code editors and IDEs | GNOME Builder
+off | flathub | io.qt.QtCreator                     | Code editors and IDEs | Qt Creator
+off | flathub | org.codeblocks.codeblocks           | Code editors and IDEs | Code::Blocks
+off | flathub | org.thonny.Thonny                   | Code editors and IDEs | Thonny (learning Python)
+off | flathub | cc.arduino.IDE2                     | Code editors and IDEs | Arduino IDE
+off | iso     | git                                 | Developer tools | Git
+off | iso     | docker docker-compose               | Developer tools | Docker (use with sudo)
+off | iso     | nodejs npm                          | Developer tools | Node.js and npm
+off | iso     | python-pip python-pipx              | Developer tools | Python tools (pip, pipx)
+off | iso     | jdk-openjdk                         | Developer tools | Java (OpenJDK)
+off | flathub | com.bitwarden.desktop               | Security        | Bitwarden
+off | flathub | org.keepassxc.KeePassXC             | Security        | KeePassXC
+off | flathub | com.protonvpn.www                   | Security        | Proton VPN
+off | flathub | org.qbittorrent.qBittorrent         | Utilities       | qBittorrent
+off | iso     | gparted                             | Utilities       | GParted (partitions)
+off | iso     | timeshift                           | Utilities       | Timeshift (backups)
+off | flathub | org.gnome.Boxes                     | Utilities       | Boxes (virtual machines)
+off | flathub | com.anydesk.Anydesk                 | Remote access   | AnyDesk
+off | flathub | org.remmina.Remmina                 | Remote access   | Remmina
+off | flathub | com.rustdesk.RustDesk               | Remote access   | RustDesk
+on  | iso     | gnome-text-editor                   | Tools           | Text Editor
+on  | iso     | gnome-calculator                    | Tools           | Calculator

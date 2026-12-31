@@ -1,0 +1,7 @@
+# The live USB goes straight to the desktop.
+[terminal]
+vt = 1
+
+[default_session]
+command = "mango-live-session"
+user = "mango"

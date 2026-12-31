@@ -970,6 +970,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "mango-installer"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
 name = "mango-launcher"
 version = "0.1.0"
 dependencies = [
@@ -1012,6 +1021,15 @@ dependencies = [
 
 [[package]]
 name = "mango-player"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "mango-core",
+ "mango-ui",
+]
+
+[[package]]
+name = "mango-polkit"
 version = "0.1.0"
 dependencies = [
  "gtk4",

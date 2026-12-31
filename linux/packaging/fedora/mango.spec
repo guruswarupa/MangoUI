@@ -28,6 +28,7 @@ BuildRequires:  libinput-devel
 BuildRequires:  libseat-devel
 BuildRequires:  libdrm-devel
 BuildRequires:  systemd-devel
+BuildRequires:  polkit-devel
 
 # Everything the desktop uses is a requirement, so installing Mango OS is enough to use it.
 Requires:       gtk4
@@ -59,7 +60,6 @@ Requires:       zip
 Requires:       unzip
 Requires:       bsdtar
 Requires:       polkit
-Requires:       mate-polkit
 Requires:       xdg-desktop-portal-gtk
 Requires:       udisks2
 Requires:       poppler-utils

@@ -35,7 +35,7 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config dpkg-dev \
             libgtk-4-dev libgtk4-layer-shell-dev libvte-2.91-gtk4-dev libwayland-dev libxkbcommon-dev \
-            libegl-dev libgles-dev libgbm-dev libinput-dev libudev-dev libseat-dev libdrm-dev
+            libegl-dev libgles-dev libgbm-dev libinput-dev libudev-dev libseat-dev libdrm-dev libpolkit-agent-1-dev
           curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
@@ -62,7 +62,7 @@ jobs:
         run: |
           dnf install -y git tar gzip curl rpm-build gcc pkgconf-pkg-config gtk4-devel gtk4-layer-shell-devel vte291-gtk4-devel \
             wayland-devel libxkbcommon-devel mesa-libEGL-devel mesa-libGLES-devel mesa-libgbm-devel libinput-devel \
-            libseat-devel libdrm-devel systemd-devel cargo rust
+            libseat-devel libdrm-devel systemd-devel polkit-devel cargo rust
       - uses: actions/checkout@v4
       - name: Work out the version
         run: |
