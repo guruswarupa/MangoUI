@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/icon.png" alt="Mango UI icon" width="120" height="120">
+<img src="docs/icon.png?v=mango" alt="Mango UI icon" width="120" height="120">
 
 # Mango UI and Mango OS
 
