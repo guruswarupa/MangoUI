@@ -43,37 +43,11 @@ jobs:
         shell: pwsh
         run: ./windows/installer/build-installer.ps1 -Version '${{ steps.ver.outputs.version }}'
 
-      - name: Upload unsigned installer
-        id: upload-unsigned
-        uses: actions/upload-artifact@v4
-        with:
-          name: MangoUI-Setup-unsigned
-          path: windows/dist/MangoUI-Setup-*.exe
-
-      # Code signing by SignPath (tagged builds only). SignPath downloads the artifact above straight from this run, checks that it was
-      # built by this repository's workflow, signs it and hands back the signed installer in dist-signed/.
-      # One-time setup: the repository secret SIGNPATH_API_TOKEN (Settings → Secrets and variables → Actions). The organization, project and
-      # policy below are identifiers, not secrets. The artifact configuration is the project's default one in SignPath.
-      - name: Sign installer with SignPath
-        if: github.ref_type == 'tag'
-        uses: signpath/github-action-submit-signing-request@v1
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: 'b8bc1b38-eb37-4478-b328-8831e490cf02'
-          project-slug: 'PearUI'
-          # TEMPORARY: the self-signed test certificate, until SignPath imports the production certificate. Windows does not trust it, so
-          # SmartScreen still warns. When the production certificate is in, change this back to 'release-signing'.
-          signing-policy-slug: 'test-signing'
-          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: dist-signed
-
-      - name: Upload signed installer
-        if: github.ref_type == 'tag'
+      - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: MangoUI-Setup
-          path: dist-signed/*.exe
+          path: windows/dist/MangoUI-Setup-*.exe
 
       # The Microsoft Store package. It stays unsigned: upload it to Partner Center, which signs it. A tagged build also attaches it to the
       # release next to the installer, so the file for the Store is one download away. Set the three repository variables from Partner
@@ -126,8 +100,8 @@ jobs:
         shell: pwsh
         run: |
           # Copies installed as PearUI only accept an update named PearUI-Setup-*: publish that name too.
-          Get-ChildItem dist-signed/MangoUI-Setup-*.exe | ForEach-Object { Copy-Item $_ (Join-Path $_.DirectoryName ($_.Name -replace '^MangoUI', 'PearUI')) }
-          $files = Get-ChildItem dist-signed/MangoUI-Setup-*.exe, dist-signed/PearUI-Setup-*.exe, windows/dist/MangoUI-*.msix
+          Get-ChildItem windows/dist/MangoUI-Setup-*.exe | ForEach-Object { Copy-Item $_ (Join-Path $_.DirectoryName ($_.Name -replace '^MangoUI', 'PearUI')) }
+          $files = Get-ChildItem windows/dist/MangoUI-Setup-*.exe, windows/dist/PearUI-Setup-*.exe, windows/dist/MangoUI-*.msix
           $sums = $files | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
           Set-Content -Path SHA256SUMS.txt -Value $sums -Encoding ascii
           $notes = "`n`n**SHA-256**`n`n" + '```' + "`n" + ($sums -join "`n") + "`n" + '```'
@@ -138,8 +112,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist-signed/MangoUI-Setup-*.exe
-            dist-signed/PearUI-Setup-*.exe
+            windows/dist/MangoUI-Setup-*.exe
+            windows/dist/PearUI-Setup-*.exe
             windows/dist/MangoUI-*.msix
             SHA256SUMS.txt
           body_path: release-notes.md
