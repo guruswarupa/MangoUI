@@ -27,7 +27,8 @@ mango-genie &
 mango-snap &
 mango-shelf &
 mango-widgets &
-# All Apps and Search wait hidden, so they open at once.
+# All Apps, Search and Mission Control wait hidden, so they open at once.
+mango-mission --daemon &
 mango-launcher --daemon &
 mango-search --daemon &
 wait

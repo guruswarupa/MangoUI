@@ -1,6 +1,7 @@
 //! mango-mission: Mission Control. Every window of the desktop you are on, as a picture you can click, with the virtual
 //! desktops in a strip along the top: click one to go there, drag a window onto one to send it there, "+" for a new one.
-//! Open it with Super+Tab, Ctrl+Up, F3 or a hot corner; the same again, or Esc, closes it.
+//! Open it with Super+Tab, Ctrl+Up, F3, a trackpad swipe or a hot corner; the same again, or Esc, closes it. It starts
+//! with the desktop and waits hidden (`--daemon`), so it opens at once.
 //!
 //! The compositor publishes `$XDG_RUNTIME_DIR/mango/desktops` (`current TAB n`, then `id TAB desktop TAB minimized TAB app_id
 //! TAB title` per window), makes `thumbs/<id>.ppm` when asked with `thumb <ids>`, and obeys `focus <id>`, `desk <n>` and
@@ -346,22 +347,35 @@ fn build(app: &gtk::Application) {
         last: None,
         pictures: Vec::new(),
     }));
-    rebuild(&m);
     {
         let m2 = Rc::clone(&m);
         glib::timeout_add_local(Duration::from_millis(350), move || {
-            rebuild(&m2);
-            refresh_pictures(&m2);
+            // Nothing to keep up to date (and no pictures to ask the compositor for) while it waits hidden.
+            let open = m2.borrow().window.is_visible();
+            if open {
+                rebuild(&m2);
+                refresh_pictures(&m2);
+            }
             glib::ControlFlow::Continue
         });
     }
-    window.present();
+    // Each time it is shown: what is open now, on the desktop you are on now.
+    {
+        let m2 = Rc::clone(&m);
+        window.connect_map(move |_| {
+            m2.borrow_mut().last = None;
+            rebuild(&m2);
+        });
+    }
+    // Closing only hides it, so the next swipe or shortcut shows it at once.
+    mango_ui::stay_resident(app, &window, &scroll, || {});
 }
 
 fn main() -> glib::ExitCode {
     mango_ui::quiet_gpu();
-    // Running it again while it is open closes it, so the shortcut toggles Mission Control.
-    let Some(_toggle) = mango_core::toggle_instance("mission") else { return glib::ExitCode::SUCCESS };
+    mango_ui::listen_for_toggle();
+    // Running it again shows or hides the one already running, so one swipe or shortcut toggles Mission Control.
+    let Some(_lock) = mango_core::resident_instance("mission") else { return glib::ExitCode::SUCCESS };
     let app = gtk::Application::builder().application_id("org.mango.mission").flags(gio::ApplicationFlags::NON_UNIQUE).build();
     app.connect_startup(|_| {
         mango_ui::install_css(CSS);
