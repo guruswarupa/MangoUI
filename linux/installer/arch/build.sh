@@ -50,7 +50,7 @@ cp -r "$here/airootfs" "$profile/"
 a=$profile/airootfs
 mkdir -p "$a/etc/mkinitcpio.conf.d" "$a/etc/pacman.d/hooks"
 cp "$releng/airootfs/etc/mkinitcpio.conf.d/archiso.conf" "$a/etc/mkinitcpio.conf.d/"
-sed -i 's/ archiso_pxe_[a-z]*//g' "$a/etc/mkinitcpio.conf.d/archiso.conf"   # this image does not boot over a network
+sed -i 's/ archiso_pxe_[a-z]*//g; s/ memdisk//' "$a/etc/mkinitcpio.conf.d/archiso.conf"   # neither network nor BIOS (memdisk) boot
 cp "$releng/airootfs/etc/pacman.d/hooks/uncomment-mirrors.hook" "$a/etc/pacman.d/hooks/"
 cp "$releng/airootfs/etc/shadow" "$releng/airootfs/etc/passwd" "$a/etc/"
 sed -i 's|/usr/bin/zsh|/usr/bin/bash|' "$a/etc/passwd"   # releng's root shell is not on this image
