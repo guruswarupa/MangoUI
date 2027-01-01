@@ -38,7 +38,8 @@ remove_packages() {
 
 setup_packages() {
     if [ "$nvidia" = yes ]; then
-        chroot_run sh -c 'pacman -U --noconfirm --needed /var/tmp/nvidia/*.pkg.tar.zst' >/dev/null
+        chroot_run sh -c 'pacman -U --noconfirm --needed /var/tmp/nvidia/*.pkg.tar.zst' >/dev/null \
+            || echo "WARNING NVIDIA's driver could not be installed; the built-in one is used"
         rm -rf "$target/var/tmp/nvidia"
     fi
     # Printers on the network are found by name.

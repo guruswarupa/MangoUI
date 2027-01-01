@@ -23,10 +23,16 @@ ln -s "$target" "$src/linux/target"
 rm -f "$work"/repo/*
 (cd "$src/linux/packaging/arch" && env -u CARGO_TARGET_DIR MANGO_VERSION="$version" PKGDEST="$work/repo" BUILDDIR="$work/makepkg" makepkg -f --nodeps --noconfirm)
 # Packages that are not in Arch's repositories, from the recipes kept (and checksummed) here.
+# Built once for each version of a recipe: compiling them is slow.
 for recipe in "$here"/pkgs/*/; do
-    rm -rf "$work/aur"
-    cp -r "$recipe" "$work/aur"
-    (cd "$work/aur" && env -u CARGO_TARGET_DIR PKGDEST="$work/repo" makepkg -f --nodeps --noconfirm)
+    built=$work/pkgcache/$(sha256sum "$recipe/PKGBUILD" | cut -c1-16)
+    if ! ls "$built"/*.pkg.tar.zst >/dev/null 2>&1; then
+        rm -rf "$work/aur"
+        cp -r "$recipe" "$work/aur"
+        (cd "$work/aur" && env -u CARGO_TARGET_DIR PKGDEST="$built" makepkg -f --nodeps --noconfirm)
+        rm -f "$built"/*-debug-*
+    fi
+    cp "$built"/*.pkg.tar.zst "$work/repo/"
 done
 rm -f "$work"/repo/*-debug-*
 repo-add -q "$work/repo/mangoiso.db.tar.gz" "$work"/repo/*.pkg.tar.zst
@@ -44,6 +50,7 @@ cp -r "$here/airootfs" "$profile/"
 a=$profile/airootfs
 mkdir -p "$a/etc/mkinitcpio.conf.d" "$a/etc/pacman.d/hooks"
 cp "$releng/airootfs/etc/mkinitcpio.conf.d/archiso.conf" "$a/etc/mkinitcpio.conf.d/"
+sed -i 's/ archiso_pxe_[a-z]*//g' "$a/etc/mkinitcpio.conf.d/archiso.conf"   # this image does not boot over a network
 cp "$releng/airootfs/etc/pacman.d/hooks/uncomment-mirrors.hook" "$a/etc/pacman.d/hooks/"
 cp "$releng/airootfs/etc/shadow" "$releng/airootfs/etc/passwd" "$a/etc/"
 sed -i 's|/usr/bin/zsh|/usr/bin/bash|' "$a/etc/passwd"   # releng's root shell is not on this image
@@ -55,7 +62,7 @@ install -m644 "$here/../common/disk.sh" "$a/usr/local/lib/mango-install/disk.sh"
 nvidia=$a/usr/local/share/mango-install/nvidia
 mkdir -p "$nvidia" "$work/nvdb"
 fakeroot pacman --config "$releng/pacman.conf" --dbpath "$work/nvdb" --cachedir "$nvidia" --logfile "$work/nvdb/log" \
-    --disable-sandbox --noconfirm -Syw -dd nvidia-open nvidia-utils egl-wayland egl-wayland2 egl-gbm egl-x11 >/dev/null
+    --disable-sandbox --noconfirm -Syw -dd nvidia-open nvidia-utils egl-wayland egl-wayland2 egl-gbm egl-x11 eglexternalplatform >/dev/null
 rm -f "$nvidia"/*.sig
 grep -v '^#' "$here/packages" > "$profile/packages.x86_64"
 # The apps the installer offers are all on the image; it removes the ones left unticked.
